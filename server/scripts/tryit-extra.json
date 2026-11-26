@@ -1,0 +1,14 @@
+{
+  "First Python Program (Hello World)": [
+    {
+      "task": "Change the message to greet yourself, then run it again",
+      "lang": "Python",
+      "code": "print(\"Hello, World!\")\nprint(\"My name is Kalvi\")\nprint(\"I am learning Python\")"
+    },
+    {
+      "task": "Add one more print() line with your favourite subject and run it",
+      "lang": "Python",
+      "code": "# Each print() shows one line\nprint(\"Line 1: Hello\")\nprint(\"Line 2: Python is fun\")\nprint(\"Line 3:\", 2 + 3)"
+    }
+  ]
+}

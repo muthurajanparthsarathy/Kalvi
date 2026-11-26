@@ -1,0 +1,2806 @@
+// Kalvi — multi-tenant college platform.
+// Every tenant-owned table carries college_id. Tenant scoping is enforced by
+// the tenant Prisma extension (src/db/tenant.ts) — never by client input.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum CollegeStage {
+  DRAFT
+  INVITED
+  INVITE_EXPIRED
+  SETTING_UP
+  READY
+  LIVE
+  SUSPENDED
+}
+
+enum SubscriptionStatus {
+  DRAFT
+  TRIAL
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+enum BillingCycle {
+  ANNUAL
+  SEMESTER
+  MONTHLY
+}
+
+enum PricingModel {
+  PER_STUDENT
+  PER_PERSON
+  PER_RESIDENT
+  FLAT
+}
+
+enum SubscriptionItemStatus {
+  TRIAL
+  ACTIVE
+  REQUESTED
+  DECLINED
+  CANCELLED
+}
+
+enum PersonKind {
+  STUDENT
+  FACULTY
+  STAFF
+}
+
+enum AccountStatus {
+  NOT_INVITED
+  INVITED
+  ACTIVE
+  BOUNCED
+  DISABLED
+}
+
+enum Gender {
+  FEMALE
+  MALE
+  OTHER
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+}
+
+enum DataScope {
+  OWN
+  SECTION
+  DEPARTMENT
+  DEGREE
+  COLLEGE
+}
+
+enum AccessLevel {
+  NONE
+  VIEW
+  CONTRIBUTE
+  MANAGE
+  FULL
+}
+
+enum BatchStatus {
+  UPCOMING
+  ACTIVE
+  GRADUATED
+}
+
+enum TokenPurpose {
+  ACCOUNT_INVITE
+  PASSWORD_RESET
+  COLLEGE_ADMIN_INVITE
+}
+
+enum EmailStatus {
+  QUEUED
+  SENT
+  DELIVERED
+  OPENED
+  BOUNCED
+  FAILED
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  DONE
+  FAILED
+  CANCELLED
+}
+
+enum ImportStatus {
+  UPLOADED
+  MAPPED
+  VALIDATED
+  IMPORTING
+  DONE
+  FAILED
+}
+
+enum ParticipationStatus {
+  NOT_DECIDED
+  INTERESTED
+  NOT_INTERESTED
+  REGISTERED
+  VERIFIED
+  APPROVED
+}
+
+enum ResponseSource {
+  EMAIL_LINK
+  STUDENT_APP
+  WEB_PORTAL
+  STAFF_ON_BEHALF
+  BULK_UPDATE
+  SYSTEM
+}
+
+enum NotInterestedReason {
+  HIGHER_STUDIES
+  GOVT_EXAM
+  ENTREPRENEURSHIP
+  ALREADY_EMPLOYED
+  GOING_ABROAD
+  PERSONAL
+  OTHER
+}
+
+enum InvitationState {
+  QUEUED
+  SENT
+  DELIVERED
+  OPENED
+  BOUNCED
+  ANSWERED
+  EXPIRED
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
+// ───────────────────────────── Platform ─────────────────────────────
+
+model College {
+  id                String       @id @default(cuid())
+  code              String       @unique
+  slug              String       @unique
+  name              String
+  shortName         String       @map("short_name")
+  type              String       @default("Engineering")
+  city              String?
+  state             String?
+  timezone          String       @default("Asia/Kolkata")
+  academicYear      String       @default("2026–27") @map("academic_year")
+  logoKey           String?      @map("logo_key")
+  brandColor        String       @default("#1F3B6E") @map("brand_color")
+  emailDomain       String?      @map("email_domain")
+  stage             CollegeStage @default(DRAFT)
+  stageChangedAt    DateTime     @default(now()) @map("stage_changed_at")
+  studentsLicensed  Int          @default(0) @map("students_licensed")
+  activeUsers7d     Int          @default(0) @map("active_users_7d") // usage rollup (nightly job)
+  enrolledStudents  Int          @default(0) @map("enrolled_students") // usage rollup
+  setupDone         Int          @default(0) @map("setup_done") // of 8 setup steps (rollup)
+  accountOwner      String?      @map("account_owner")
+  terminologyPreset String       @default("default") @map("terminology_preset")
+  affiliation       String?
+  draft             Json? // composer state while DRAFT (admin, modules, commercials)
+  activatedAt       DateTime?    @map("activated_at")
+  liveAt            DateTime?    @map("live_at")
+  createdById       String?      @map("created_by_id")
+  createdAt         DateTime     @default(now()) @map("created_at")
+  updatedAt         DateTime     @updatedAt @map("updated_at")
+
+  subscriptions      Subscription[]
+  invoices           Invoice[]
+  invoicePayments    InvoicePayment[]
+  users              User[]
+  roles              Role[]
+  degrees            Degree[]
+  departments        Department[]
+  batches            Batch[]
+  batchTerms         BatchTerm[]
+  departmentTerms    DepartmentTerm[]
+  departmentBatches  DepartmentBatch[]
+  userPermissions    UserPermission[]
+  sections           Section[]
+  sectionStudents    SectionStudent[]
+  semesters          Semester[]
+  courses            Course[]
+  terminology        Terminology[]
+  auditLogs          AuditLog[]
+  notifications      Notification[]
+  moduleAccess       ModuleAccess[]
+  moduleSettings     ModuleSetting[]
+  seasons            PlacementSeason[]
+  drives             PlacementDrive[]
+  placementCompanies PlacementCompany[]
+  fieldOptions       FieldOption[]
+  provisioningRuns   ProvisioningRun[]
+  regulations        Regulation[]
+  curricula          Curriculum[]
+  areaAccess         AreaAccess[]
+  halls              Hall[]
+  hallSlots          HallSlot[]
+  hallClosures       HallClosure[]
+  hallBookings       HallBooking[]
+  calendarEntries    CollegeCalendarEntry[]
+  lmsCourses         LmsCourse[]
+  lmsBankQuestions   LmsBankQuestion[]
+
+  @@index([stage])
+  @@map("colleges")
+}
+
+/**
+ * Live progress of a college activation (written outside the provisioning transaction).
+ */
+model ProvisioningRun {
+  id         String    @id @default(cuid())
+  collegeId  String    @map("college_id")
+  step       Int       @default(0) // 0..5 — steps completed
+  status     String    @default("RUNNING") // RUNNING | DONE | FAILED
+  error      String?
+  actorId    String?   @map("actor_id")
+  startedAt  DateTime  @map("started_at")
+  finishedAt DateTime? @map("finished_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId, startedAt])
+  @@map("provisioning_runs")
+}
+
+model ModuleCatalog {
+  key          String       @id
+  name         String
+  shortName    String       @map("short_name")
+  description  String
+  color        String
+  icon         String
+  pricingModel PricingModel @default(PER_STUDENT) @map("pricing_model")
+  unitPrice    Int          @map("unit_price") // rupees per unit per year (or flat per year)
+  available    Boolean      @default(true)
+  built        Boolean      @default(false) // false = registered stub
+  sortOrder    Int          @default(0) @map("sort_order")
+
+  @@map("module_catalog")
+}
+
+model Subscription {
+  id           String             @id @default(cuid())
+  collegeId    String             @map("college_id")
+  status       SubscriptionStatus @default(DRAFT)
+  billingCycle BillingCycle       @default(ANNUAL) @map("billing_cycle")
+  studentCount Int                @map("student_count")
+  platformFee  Int                @default(50000) @map("platform_fee")
+  discountPct  Decimal            @default(0) @map("discount_pct") @db.Decimal(5, 2)
+  gstPct       Decimal            @default(18) @map("gst_pct") @db.Decimal(5, 2)
+  /// The current term: its first and last day (business dates, IST).
+  startsOn     DateTime           @map("starts_on")
+  renewsOn     DateTime           @map("renews_on")
+  trialEndsOn  DateTime?          @map("trial_ends_on")
+  poNumber     String?            @map("po_number")
+  /// A renewal agreed before the current term ends: the next term, kept apart from the current one until its first
+  /// day — then it becomes the current term (platform/terms.ts). Its PO is its own; it is billed from its first day.
+  nextStartsOn DateTime?          @map("next_starts_on")
+  nextRenewsOn DateTime?          @map("next_renews_on")
+  nextPoNumber String?            @map("next_po_number")
+  previousAcv  Int?               @map("previous_acv") // ACV at the previous renewal (for NRR)
+  /// The plan it was sold on (Plan.key) — null = priced module by module.
+  planKey      String?            @map("plan_key")
+  notes        String?
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime           @updatedAt @map("updated_at")
+
+  college  College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  items    SubscriptionItem[]
+  invoices Invoice[]
+
+  @@index([collegeId, status])
+  @@index([renewsOn])
+  @@map("subscriptions")
+}
+
+model SubscriptionItem {
+  id               String                 @id @default(cuid())
+  collegeId        String                 @map("college_id")
+  subscriptionId   String                 @map("subscription_id")
+  moduleKey        String                 @map("module_key")
+  status           SubscriptionItemStatus @default(ACTIVE)
+  pricingModel     PricingModel           @default(PER_STUDENT) @map("pricing_model")
+  unitPrice        Int                    @map("unit_price")
+  quantity         Int
+  trialEndsOn      DateTime?              @map("trial_ends_on")
+  proratedAmount   Int?                   @map("prorated_amount")
+  requestedById    String?                @map("requested_by_id")
+  requestedAt      DateTime?              @map("requested_at")
+  decidedAt        DateTime?              @map("decided_at")
+  decisionNote     String?                @map("decision_note")
+  enabledAt        DateTime?              @map("enabled_at")
+  /// The module's features (resource keys, e.g. "reports") switched off for this college — gone for everyone there.
+  disabledFeatures String[]               @default([]) @map("disabled_features")
+  createdAt        DateTime               @default(now()) @map("created_at")
+  updatedAt        DateTime               @updatedAt @map("updated_at")
+
+  subscription Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@unique([subscriptionId, moduleKey])
+  @@index([collegeId, status])
+  @@index([moduleKey, status])
+  @@map("subscription_items")
+}
+
+/// Settings the Kalvi team keeps in the platform console (key → JSON). "billing": Kalvi's details on every invoice.
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedBy String?  @map("updated_by")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("platform_settings")
+}
+
+enum InvoiceStatus {
+  ISSUED
+  PAID
+  VOID
+}
+
+/// A tax invoice to a college: one billing period of its subscription (by its billing cycle), or a module added mid-term.
+/// Whole rupees. Seller and buyer are copied in when it is issued, so later edits don't change an issued invoice.
+model Invoice {
+  id             String        @id @default(cuid())
+  /// KAL/2026-27/0001 — numbered per financial year (April to March).
+  number         String        @unique
+  /// What it bills, so it is never billed twice: "period:<subscriptionId>:<YYYY-MM-DD>" or "addon:<itemId>:<YYYY-MM-DD>".
+  key            String        @unique
+  collegeId      String        @map("college_id")
+  subscriptionId String        @map("subscription_id")
+  /// PERIOD (a billing period) or ADDON (a module added mid-term, prorated).
+  kind           String        @default("PERIOD")
+  status         InvoiceStatus @default(ISSUED)
+  issuedOn       DateTime      @map("issued_on")
+  dueOn          DateTime      @map("due_on")
+  periodStart    DateTime      @map("period_start")
+  periodEnd      DateTime      @map("period_end")
+  /// [{ description, sac, quantity, rate, amount }]
+  lines          Json
+  subtotal       Int
+  discount       Int
+  taxable        Int
+  gstPct         Decimal       @map("gst_pct") @db.Decimal(5, 2)
+  cgst           Int           @default(0)
+  sgst           Int           @default(0)
+  igst           Int           @default(0)
+  total          Int
+  seller         Json
+  buyer          Json
+  /// The day it was settled (the last payment's date) — set once received + TDS reach the total.
+  paidOn         DateTime?     @map("paid_on")
+  paymentRef     String?       @map("payment_ref")
+  /// Received so far (the payments' amounts) and tax deducted at source by the college; together they settle it.
+  /// ISSUED with something received shows as "Partially paid" (worked out, like Overdue — not a stored status).
+  amountPaid     Int           @default(0) @map("amount_paid")
+  tdsAmount      Int           @default(0) @map("tds_amount")
+  voidReason     String?       @map("void_reason")
+  createdById    String?       @map("created_by_id")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+
+  college      College          @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  subscription Subscription     @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  payments     InvoicePayment[]
+
+  @@index([collegeId, issuedOn])
+  @@index([status, dueOn])
+  @@map("invoices")
+}
+
+/// One payment received against an invoice — part or all of it, with any TDS the college deducted. The last one can
+/// be undone (a wrong entry); the audit log keeps what was recorded and undone.
+model InvoicePayment {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  invoiceId   String   @map("invoice_id")
+  /// Received, whole rupees.
+  amount      Int
+  /// Tax deducted at source — counts towards settling the invoice, not received.
+  tds         Int      @default(0)
+  /// NEFT, RTGS, UPI, CHEQUE, CASH or OTHER.
+  mode        String
+  reference   String?
+  /// The day it was received (business date, never after today).
+  paidOn      DateTime @map("paid_on")
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId, paidOn])
+  @@index([collegeId])
+  @@map("invoice_payments")
+}
+
+// ───────────────────────────── Auth (Better Auth) ─────────────────────────────
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false) @map("email_verified")
+  image         String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  // Kalvi fields
+  collegeId          String?         @map("college_id")
+  isPlatformAdmin    Boolean         @default(false) @map("is_platform_admin")
+  /// Signed in with a temporary password (set by the Super Admin) — must choose their own before anything else.
+  mustChangePassword Boolean         @default(false) @map("must_change_password")
+  platformTitle      String?         @map("platform_title")
+  kind               PersonKind?
+  status             AccountStatus   @default(NOT_INVITED)
+  initial            String?
+  rollNumber         String?         @map("roll_number")
+  employeeId         String?         @map("employee_id")
+  designation        String?
+  /// Staff: full time or part time (null = not said).
+  employment         EmploymentType?
+  /// Hall tasks this person can do (INCHARGE, CLEANING, AC, … — thing codes); pre-fills the hall support-team picker.
+  hallThings         String[]        @default([]) @map("hall_things")
+  mobile             String?
+  gender             Gender?
+  degreeId           String?         @map("degree_id")
+  departmentId       String?         @map("department_id")
+  sectionId          String?         @map("section_id")
+  batchId            String?         @map("batch_id")
+  admissionYear      Int?            @map("admission_year")
+  alternateEmail     String?         @map("alternate_email")
+  invitedAt          DateTime?       @map("invited_at")
+  activatedAt        DateTime?       @map("activated_at")
+  lastActiveAt       DateTime?       @map("last_active_at")
+  deletedAt          DateTime?       @map("deleted_at")
+
+  college        College?         @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  degree         Degree?          @relation(fields: [degreeId], references: [id], onDelete: SetNull)
+  department     Department?      @relation("UserDepartment", fields: [departmentId], references: [id], onDelete: SetNull)
+  section        Section?         @relation("UserSection", fields: [sectionId], references: [id], onDelete: SetNull)
+  sectionHistory SectionStudent[]
+  batch          Batch?           @relation(fields: [batchId], references: [id], onDelete: SetNull)
+
+  sessions            Session[]
+  accounts            Account[]
+  userRoles           UserRole[]
+  permissionOverrides UserPermission[]
+  moduleAccess        ModuleAccess[]
+  notifications       Notification[]
+  participations      PlacementParticipation[]
+  advisedSections     Section[]                @relation("SectionAdvisor")
+  headedDepts         Department[]             @relation("DepartmentHead")
+  placementReviews    PlacementReviewer[]
+  areaAccess          AreaAccess[]
+  hallTeams           HallTeamMember[]
+  hallBookings        HallBooking[]            @relation("HallBookedBy")
+  hallDecisions       HallBooking[]            @relation("HallDecidedBy")
+  hallDutiesReady     HallDuty[]               @relation("HallDutyReadyBy")
+  hallDutiesDone      HallDuty[]               @relation("HallDutyDoneBy")
+  lmsEnrolments       LmsEnrolment[]
+  lmsSubmissions      LmsSubmission[]
+  lmsAttendance       LmsAttendance[]
+  lmsFeedback         LmsFeedbackResponse[]
+  lmsResourceProgress LmsResourceProgress[]
+  lmsResourceMcqAnswers LmsResourceMcqAnswer[]
+  lmsNotes            LmsNote[]
+  lmsBankQuestions    LmsBankQuestion[]
+
+  @@unique([collegeId, rollNumber])
+  @@unique([collegeId, employeeId])
+  @@index([collegeId, kind, status])
+  @@index([collegeId, departmentId])
+  @@index([collegeId, sectionId])
+  @@index([collegeId, batchId])
+  @@index([collegeId, name])
+  @@index([collegeId, status, lastActiveAt])
+  @@index([collegeId, kind, name])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime @map("expires_at")
+  token     String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  userId                String    @map("user_id")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+// ───────────────────────────── Roles & access ─────────────────────────────
+
+model Role {
+  id          String      @id @default(cuid())
+  collegeId   String      @map("college_id")
+  key         String
+  name        String
+  description String      @default("")
+  group       String      @default("Institution")
+  isSystem    Boolean     @default(false) @map("is_system")
+  isLocked    Boolean     @default(false) @map("is_locked")
+  moduleKey   String?     @map("module_key") // role activates with this module
+  /// Extra modules the role belongs to (its categories); a role's categories are these plus its moduleKey.
+  categories  String[]    @default([])
+  templateKey String?     @map("template_key")
+  scope       DataScope   @default(OWN)
+  personKind  PersonKind? @map("person_kind") // default role for new people of this kind
+  updatedById String?     @map("updated_by_id")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  college      College           @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  permissions  RolePermission[]
+  moduleLevels RoleModuleLevel[]
+  userRoles    UserRole[]
+
+  @@unique([collegeId, key])
+  @@map("roles")
+}
+
+model Permission {
+  id        String @id @default(cuid())
+  key       String @unique // e.g. "placement.participation.approve"
+  moduleKey String @map("module_key")
+  resource  String
+  action    String
+  label     String
+
+  roles RolePermission[]
+
+  @@index([moduleKey])
+  @@map("permissions")
+}
+
+model RolePermission {
+  id           String  @id @default(cuid())
+  collegeId    String  @map("college_id")
+  roleId       String  @map("role_id")
+  permissionId String  @map("permission_id")
+  custom       Boolean @default(false) // differs from the role's template
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([collegeId])
+  @@map("role_permissions")
+}
+
+model RoleModuleLevel {
+  id        String      @id @default(cuid())
+  collegeId String      @map("college_id")
+  roleId    String      @map("role_id")
+  moduleKey String      @map("module_key")
+  level     AccessLevel @default(NONE)
+  custom    Boolean     @default(false) // individual actions differ from the level
+
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, moduleKey])
+  @@index([collegeId])
+  @@map("role_module_levels")
+}
+
+/// Per-person permission changes on top of their roles: GRANT adds an action, REVOKE removes one the roles give.
+model UserPermission {
+  id            String   @id @default(cuid())
+  collegeId     String   @map("college_id")
+  userId        String   @map("user_id")
+  permissionKey String   @map("permission_key") // "module.resource.action"
+  effect        String // GRANT | REVOKE
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, permissionKey])
+  @@index([collegeId])
+  @@map("user_permissions")
+}
+
+model UserRole {
+  id           String   @id @default(cuid())
+  collegeId    String   @map("college_id")
+  userId       String   @map("user_id")
+  roleId       String   @map("role_id")
+  // Optional scope anchors; default to the user's own academic mapping.
+  departmentId String?  @map("department_id")
+  degreeId     String?  @map("degree_id")
+  sectionIds   String[] @default([]) @map("section_ids")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@index([collegeId, roleId])
+  @@map("user_roles")
+}
+
+model ModuleAccess {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  userId    String   @map("user_id")
+  moduleKey String   @map("module_key")
+  enabled   Boolean  @default(true)
+  source    String   @default("role_default") // role_default | manual | bulk | not_added (new person, not added to the module yet)
+  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleKey])
+  @@index([collegeId, moduleKey])
+  @@index([collegeId, moduleKey, enabled])
+  @@map("module_access")
+}
+
+model ModuleSetting {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  moduleKey String   @map("module_key")
+  settings  Json     @default("{}")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@unique([collegeId, moduleKey])
+  @@map("module_settings")
+}
+
+// ───────────────────────────── Academic structure ─────────────────────────────
+
+model Degree {
+  id            String   @id @default(cuid())
+  collegeId     String   @map("college_id")
+  code          String
+  name          String
+  shortName     String   @map("short_name")
+  durationYears Int      @map("duration_years")
+  level         String   @default("UG")
+  regulation    String   @default("2021")
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  college     College      @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  departments Department[]
+  batches     Batch[]
+  semesters   Semester[]
+  users       User[]
+  areaAccess  AreaAccess[]
+  lmsCourses  LmsCourse[]
+  lmsBankQuestions LmsBankQuestion[]
+
+  @@unique([collegeId, code])
+  @@map("degrees")
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  /// Null: a department of its own, with no degree (Office, Library …) — for non-teaching staff.
+  degreeId  String?  @map("degree_id")
+  code      String
+  name      String
+  hodId     String?  @map("hod_id")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  college    College           @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  degree     Degree?           @relation(fields: [degreeId], references: [id], onDelete: Cascade)
+  hod        User?             @relation("DepartmentHead", fields: [hodId], references: [id], onDelete: SetNull)
+  sections   Section[]
+  courses    Course[]
+  users      User[]            @relation("UserDepartment")
+  batchLinks DepartmentBatch[]
+  curricula  Curriculum[]
+  terms      DepartmentTerm[]
+  areaAccess AreaAccess[]
+  halls      Hall[]
+  lmsCourses LmsCourse[]
+  lmsBankQuestions LmsBankQuestion[]
+
+  @@unique([collegeId, degreeId, code])
+  @@index([collegeId, code])
+  @@index([degreeId])
+  @@map("departments")
+}
+
+model Semester {
+  id        String @id @default(cuid())
+  collegeId String @map("college_id")
+  degreeId  String @map("degree_id")
+  number    Int
+  term      String // ODD | EVEN
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  degree  Degree  @relation(fields: [degreeId], references: [id], onDelete: Cascade)
+
+  @@unique([degreeId, number])
+  @@index([collegeId])
+  @@map("semesters")
+}
+
+model Batch {
+  id            String      @id @default(cuid())
+  collegeId     String      @map("college_id")
+  degreeId      String      @map("degree_id")
+  admissionYear Int         @map("admission_year")
+  endYear       Int         @map("end_year")
+  label         String // "2023–2027" — derived, never typed
+  status        BatchStatus @default(ACTIVE)
+  createdAt     DateTime    @default(now()) @map("created_at")
+
+  college         College           @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  degree          Degree            @relation(fields: [degreeId], references: [id], onDelete: Cascade)
+  sections        Section[]
+  users           User[]
+  terms           BatchTerm[]
+  departmentTerms DepartmentTerm[]
+  departmentLinks DepartmentBatch[]
+  areaAccess      AreaAccess[]
+  lmsCourses      LmsCourse[]
+
+  @@unique([collegeId, degreeId, admissionYear])
+  @@index([degreeId, status])
+  @@map("batches")
+}
+
+/// A department runs a batch (it may have no sections yet). Removing sections never removes this.
+model DepartmentBatch {
+  id           String   @id @default(cuid())
+  collegeId    String   @map("college_id")
+  departmentId String   @map("department_id")
+  batchId      String   @map("batch_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  college    College    @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  batch      Batch      @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([departmentId, batchId])
+  @@index([collegeId])
+  @@index([batchId])
+  @@map("department_batches")
+}
+
+/// Start / end date of one semester for one batch (defaults are derived until set).
+model BatchTerm {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  batchId   String   @map("batch_id")
+  semester  Int
+  startsOn  DateTime @map("starts_on") @db.Date
+  endsOn    DateTime @map("ends_on") @db.Date
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  batch   Batch   @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, semester])
+  @@index([collegeId])
+  @@map("batch_terms")
+}
+
+/// A semester's own dates for some departments of a batch (the rest follow the batch's dates, if any).
+model DepartmentTerm {
+  id           String   @id @default(cuid())
+  collegeId    String   @map("college_id")
+  batchId      String   @map("batch_id")
+  departmentId String   @map("department_id")
+  semester     Int
+  startsOn     DateTime @map("starts_on") @db.Date
+  endsOn       DateTime @map("ends_on") @db.Date
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  college    College    @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  batch      Batch      @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, departmentId, semester])
+  @@index([collegeId])
+  @@map("department_terms")
+}
+
+/// Who manages (or may only view) one area of the academic structure: a whole degree, one department, one
+/// department's batch, or one section. The most specific id set names the area (section ⊂ batch ⊂ department ⊂ degree).
+model AreaAccess {
+  id           String   @id @default(cuid())
+  collegeId    String   @map("college_id")
+  userId       String   @map("user_id")
+  degreeId     String   @map("degree_id")
+  departmentId String?  @map("department_id")
+  batchId      String?  @map("batch_id")
+  sectionId    String?  @map("section_id")
+  access       String   @default("MANAGE") // MANAGE | VIEW
+  createdById  String?  @map("created_by_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  college    College     @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  degree     Degree      @relation(fields: [degreeId], references: [id], onDelete: Cascade)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  batch      Batch?      @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  section    Section?    @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@index([userId])
+  @@map("area_access")
+}
+
+model Section {
+  id           String   @id @default(cuid())
+  collegeId    String   @map("college_id")
+  departmentId String   @map("department_id")
+  batchId      String   @map("batch_id")
+  /**
+   * Semester this section runs in — a batch can have different sections each semester.
+   */
+  semester     Int      @default(1)
+  name         String // "A"
+  capacity     Int      @default(60)
+  advisorId    String?  @map("advisor_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  college    College          @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  department Department       @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  batch      Batch            @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  advisor    User?            @relation("SectionAdvisor", fields: [advisorId], references: [id], onDelete: SetNull)
+  students   User[]           @relation("UserSection")
+  areaAccess AreaAccess[]
+  lmsCourses LmsCourse[]
+  roster     SectionStudent[]
+
+  @@unique([departmentId, batchId, semester, name])
+  @@index([collegeId])
+  @@index([batchId])
+  @@index([departmentId, batchId, semester])
+  @@map("sections")
+}
+
+/// Which section a student sat in, semester by semester: one row per semester they were placed in (a section belongs to
+/// one semester). users.section_id stays as the latest of these, for everything that asks where a student is now.
+model SectionStudent {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  userId    String   @map("user_id")
+  sectionId String   @map("section_id")
+  semester  Int
+  createdAt DateTime @default(now()) @map("created_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  section Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, semester])
+  @@index([collegeId])
+  @@index([sectionId])
+  @@map("section_students")
+}
+
+model Course {
+  id             String   @id @default(cuid())
+  collegeId      String   @map("college_id")
+  departmentId   String   @map("department_id")
+  semesterNumber Int      @map("semester_number")
+  code           String
+  name           String
+  credits        Int      @default(3)
+  kind           String   @default("THEORY") // THEORY | LAB | PRACTICAL | INTEGRATED | ELECTIVE | PROJECT
+  regulation     String   @default("2021")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  college    College     @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  department Department  @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  lmsCourses LmsCourse[]
+
+  @@unique([collegeId, code])
+  @@index([collegeId, departmentId, semesterNumber])
+  @@map("courses")
+}
+
+// ───────────────────────────── Regulations & curricula ─────────────────────────────
+
+/// A regulation the college's students follow, picked by the year they join (Anna University R2025 — joined 2025 onwards).
+model Regulation {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  body        String   @default("UNIVERSITY") // UNIVERSITY (the affiliating university's) | COLLEGE (an autonomous college's own)
+  authority   String // "Anna University" / the college's name
+  code        String // "R2025"
+  name        String // "Regulations 2025"
+  level       String   @default("UG") // UG | PG
+  mode        String   @default("FT") // FT | PT
+  fromYear    Int      @map("from_year") // students joining from this year …
+  toYear      Int?     @map("to_year") // … up to this one (null = still current)
+  sourceUrl   String?  @map("source_url") // the official page listing its curricula
+  notes       String?
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  college   College      @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  curricula Curriculum[]
+
+  @@unique([collegeId, code, level, mode])
+  @@index([collegeId])
+  @@map("regulations")
+}
+
+/// One programme's curriculum under a regulation (B.E. CSE under R2025), linked to the college's department.
+model Curriculum {
+  id            String    @id @default(cuid())
+  collegeId     String    @map("college_id")
+  regulationId  String    @map("regulation_id")
+  departmentId  String?   @map("department_id")
+  programme     String // "B.E. Computer Science and Engineering"
+  source        String    @default("MANUAL") // OFFICIAL | PDF | EXCEL | COPY | MANUAL
+  sourceUrl     String?   @map("source_url") // the official PDF it was read from
+  fileName      String?   @map("file_name")
+  fingerprint   String? // sha256 of the file it was read from
+  etag          String? // the official file's ETag / Last-Modified then (the nightly check compares it first)
+  statedCredits Float?    @map("stated_credits") // "Total credits for the programme" printed in the source
+  statedTotals  Json?     @map("stated_totals") // { "1": 23, … } — each semester's TOTAL line in the source
+  semesterCount Int       @default(8) @map("semester_count")
+  checkedAt     DateTime? @map("checked_at")
+  checkState    String?   @map("check_state") // SAME | CHANGED | FAILED
+  checkNote     String?   @map("check_note")
+  pending       Json? // a newer official list waiting for the admin: { fingerprint, etag, courses, totals, … }
+  dismissed     String? // fingerprint of an official version the admin chose to keep out
+  createdById   String?   @map("created_by_id")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  college    College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  regulation Regulation         @relation(fields: [regulationId], references: [id], onDelete: Cascade)
+  department Department?        @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  courses    CurriculumCourse[]
+
+  @@index([collegeId])
+  @@index([regulationId])
+  @@index([departmentId])
+  @@map("curricula")
+}
+
+/// A course in a curriculum: in a semester, or (semester null) in an elective list.
+model CurriculumCourse {
+  id           String  @id @default(cuid())
+  curriculumId String  @map("curriculum_id")
+  semester     Int?
+  groupName    String? @map("group_name") // elective list / "For Honours degree"
+  sortOrder    Int     @default(0) @map("sort_order")
+  code         String  @default("")
+  title        String
+  type         String? // as printed: T, L, LIT, PW …
+  category     String? // BS, HUM, PCC, ES (PC) …
+  lectures     Int?
+  tutorials    Int?
+  practicals   Int?
+  periods      Int?
+  credits      Float?
+  optional     Boolean @default(false) // offered to some students only — not counted in the semester's credits
+  edited       Boolean @default(false) // changed by the college after it was read from the official list
+  syllabus     Json? // objectives, units, practicals, weightage, assessment, outcomes (PO/PSO), books — from the PDF's syllabus pages
+
+  curriculum Curriculum @relation(fields: [curriculumId], references: [id], onDelete: Cascade)
+
+  @@index([curriculumId, semester])
+  @@map("curriculum_courses")
+}
+
+// ───────────────────────────── Terminology ─────────────────────────────
+
+model Terminology {
+  id            String    @id @default(cuid())
+  collegeId     String    @map("college_id")
+  key           String // label.department
+  singular      String
+  plural        String
+  draftSingular String?   @map("draft_singular")
+  draftPlural   String?   @map("draft_plural")
+  publishedAt   DateTime? @map("published_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@unique([collegeId, key])
+  @@map("terminology")
+}
+
+// ───────────────────────────── Audit, notifications, email ─────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  collegeId  String?  @map("college_id")
+  actorId    String?  @map("actor_id")
+  actorName  String?  @map("actor_name")
+  action     String // create | update | delete | participation.change | ...
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  summary    String?
+  before     Json?
+  after      Json?
+  source     String   @default("web")
+  ip         String?
+  userAgent  String?  @map("user_agent")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  college College? @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId, createdAt])
+  @@index([collegeId, entityType, entityId])
+  @@index([actorId])
+  @@index([collegeId, actorId, createdAt])
+  @@index([collegeId, entityType, createdAt])
+  @@map("audit_logs")
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  collegeId String    @map("college_id")
+  userId    String    @map("user_id")
+  moduleKey String    @default("core") @map("module_key")
+  eventKey  String    @map("event_key")
+  title     String
+  body      String?
+  href      String?
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@index([collegeId, createdAt])
+  @@map("notifications")
+}
+
+model ActionToken {
+  id        String       @id @default(cuid())
+  collegeId String?      @map("college_id")
+  userId    String       @map("user_id")
+  purpose   TokenPurpose
+  tokenHash String       @unique @map("token_hash")
+  expiresAt DateTime     @map("expires_at")
+  usedAt    DateTime?    @map("used_at")
+  revokedAt DateTime?    @map("revoked_at")
+  createdAt DateTime     @default(now()) @map("created_at")
+
+  @@index([userId, purpose])
+  @@map("action_tokens")
+}
+
+model EmailMessage {
+  id          String      @id @default(cuid())
+  collegeId   String?     @map("college_id")
+  userId      String?     @map("user_id")
+  to          String
+  subject     String
+  template    String
+  status      EmailStatus @default(QUEUED)
+  providerId  String?     @map("provider_id")
+  error       String?
+  relatedType String?     @map("related_type")
+  relatedId   String?     @map("related_id")
+  sentAt      DateTime?   @map("sent_at")
+  openedAt    DateTime?   @map("opened_at")
+  bouncedAt   DateTime?   @map("bounced_at")
+  createdAt   DateTime    @default(now()) @map("created_at")
+
+  @@index([collegeId, createdAt])
+  @@index([relatedType, relatedId])
+  @@index([userId, createdAt])
+  @@map("email_messages")
+}
+
+model Job {
+  id          String    @id @default(cuid())
+  collegeId   String?   @map("college_id")
+  type        String
+  payload     Json      @default("{}")
+  runAt       DateTime  @map("run_at")
+  status      JobStatus @default(PENDING)
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(3) @map("max_attempts")
+  lockedAt    DateTime? @map("locked_at")
+  lastError   String?   @map("last_error")
+  dedupeKey   String?   @unique @map("dedupe_key")
+  completedAt DateTime? @map("completed_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([status, runAt])
+  @@map("jobs")
+}
+
+model SavedView {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  userId    String?  @map("user_id") // null = shared
+  resource  String   @default("people")
+  name      String
+  filters   Json     @default("{}")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([collegeId, resource])
+  @@map("saved_views")
+}
+
+model ImportJob {
+  id          String       @id @default(cuid())
+  collegeId   String       @map("college_id")
+  kind        String // people | structure
+  fileKey     String       @map("file_key")
+  fileName    String       @map("file_name")
+  status      ImportStatus @default(UPLOADED)
+  headers     Json         @default("[]")
+  mapping     Json         @default("{}")
+  summary     Json         @default("{}")
+  rowCount    Int          @default(0) @map("row_count")
+  createdById String       @map("created_by_id")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@index([collegeId, createdAt])
+  @@index([collegeId, kind, status])
+  @@map("import_jobs")
+}
+
+// ───────────────────────────── Placement module ─────────────────────────────
+
+model PlacementSeason {
+  id                  String   @id @default(cuid())
+  collegeId           String   @map("college_id")
+  name                String // "2026–27"
+  eligibleBatchIds    String[] @map("eligible_batch_ids")
+  windowOpensAt       DateTime @map("window_opens_at")
+  windowClosesAt      DateTime @map("window_closes_at")
+  reminderDays        Int[]    @default([3, 7]) @map("reminder_days")
+  reminderBeforeClose Int      @default(2) @map("reminder_before_close")
+  status              String   @default("ACTIVE") // DRAFT | ACTIVE | CLOSED
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  college        College                  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  participations PlacementParticipation[]
+
+  @@index([collegeId, status])
+  @@map("placement_seasons")
+}
+
+model PlacementParticipation {
+  id              String               @id @default(cuid())
+  collegeId       String               @map("college_id")
+  seasonId        String               @map("season_id")
+  userId          String               @map("user_id")
+  status          ParticipationStatus  @default(NOT_DECIDED)
+  reasonCode      NotInterestedReason? @map("reason_code")
+  reasonNote      String?              @map("reason_note")
+  respondedAt     DateTime?            @map("responded_at")
+  responseSource  ResponseSource?      @map("response_source")
+  actorId         String?              @map("actor_id")
+  registeredAt    DateTime?            @map("registered_at")
+  verifiedAt      DateTime?            @map("verified_at")
+  verifiedById    String?              @map("verified_by_id")
+  approvedAt      DateTime?            @map("approved_at")
+  approvedById    String?              @map("approved_by_id")
+  /// Registration window — the student can start / edit / upload only between these (set by staff).
+  regOpensAt      DateTime?            @map("reg_opens_at")
+  regClosesAt     DateTime?            @map("reg_closes_at")
+  regWindowById   String?              @map("reg_window_by_id")
+  regWindowByName String?              @map("reg_window_by_name")
+  regWindowSetAt  DateTime?            @map("reg_window_set_at")
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+
+  season          PlacementSeason           @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  user            User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events          ParticipationEvent[]
+  invitations     ParticipationInvitation[]
+  registration    PlacementRegistration?
+  driveCandidates PlacementDriveCandidate[]
+  requests        PreferenceRequest[]
+
+  @@unique([seasonId, userId])
+  @@index([collegeId, seasonId, status])
+  @@index([collegeId, reasonCode])
+  @@index([seasonId, status])
+  @@index([collegeId, userId])
+  @@index([collegeId, seasonId, updatedAt])
+  @@index([collegeId, regClosesAt])
+  @@map("placement_participation")
+}
+
+model ParticipationEvent {
+  id              String               @id @default(cuid())
+  collegeId       String               @map("college_id")
+  participationId String               @map("participation_id")
+  type            String // invited | opened | reminded | status_changed | bounced | request_*
+  fromStatus      ParticipationStatus? @map("from_status")
+  toStatus        ParticipationStatus? @map("to_status")
+  reasonCode      NotInterestedReason? @map("reason_code")
+  note            String?
+  source          ResponseSource?
+  actorId         String?              @map("actor_id")
+  actorName       String?              @map("actor_name")
+  createdAt       DateTime             @default(now()) @map("created_at")
+
+  participation PlacementParticipation @relation(fields: [participationId], references: [id], onDelete: Cascade)
+
+  @@index([participationId, createdAt])
+  @@index([collegeId, createdAt])
+  @@map("participation_events")
+}
+
+model ParticipationInvitation {
+  id              String          @id @default(cuid())
+  collegeId       String          @map("college_id")
+  participationId String          @map("participation_id")
+  tokenHash       String          @unique @map("token_hash")
+  state           InvitationState @default(QUEUED)
+  sentAt          DateTime?       @map("sent_at")
+  deliveredAt     DateTime?       @map("delivered_at")
+  openedAt        DateTime?       @map("opened_at")
+  bouncedAt       DateTime?       @map("bounced_at")
+  answeredAt      DateTime?       @map("answered_at")
+  remindersSent   Int             @default(0) @map("reminders_sent")
+  lastRemindedAt  DateTime?       @map("last_reminded_at")
+  expiresAt       DateTime        @map("expires_at")
+  createdAt       DateTime        @default(now()) @map("created_at")
+
+  participation PlacementParticipation @relation(fields: [participationId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId, state])
+  @@index([participationId])
+  @@index([state, sentAt])
+  @@map("participation_invitations")
+}
+
+model PlacementRegistration {
+  id                  String              @id @default(cuid())
+  collegeId           String              @map("college_id")
+  participationId     String              @unique @map("participation_id")
+  cgpa                Decimal?            @db.Decimal(4, 2)
+  activeBacklogs      Int                 @default(0) @map("active_backlogs")
+  tenthPct            Decimal?            @map("tenth_pct") @db.Decimal(5, 2)
+  twelfthPct          Decimal?            @map("twelfth_pct") @db.Decimal(5, 2)
+  resumeKey           String?             @map("resume_key")
+  resumeName          String?             @map("resume_name")
+  preferredRoles      String[]            @default([]) @map("preferred_roles")
+  preferredLocations  String[]            @default([]) @map("preferred_locations")
+  linkedin            String?
+  portfolio           String?
+  confirmedAt         DateTime?           @map("confirmed_at")
+  /// The 4-step placement profile (basic, education, professional, certifications) — see modules/placement/profile.ts.
+  profile             Json                @default("{}")
+  /// Last step the student was on (1–4), restored after login.
+  step                Int                 @default(1)
+  /// DRAFT | PENDING_VERIFICATION | CHANGES_REQUIRED | VERIFIED | APPROVED
+  reviewStatus        String              @default("DRAFT") @map("review_status")
+  /// Staff explicitly checked the details/marks (required even when no documents were uploaded).
+  detailsReviewedAt   DateTime?           @map("details_reviewed_at")
+  detailsReviewedById String?             @map("details_reviewed_by_id")
+  /// Staff checked that each coding username (LeetCode, Codeforces…) is the student's own. Cleared when they change one.
+  codingReviewedAt    DateTime?           @map("coding_reviewed_at")
+  codingReviewedById  String?             @map("coding_reviewed_by_id")
+  /// Why staff asked for changes (shown to the student).
+  reviewNote          String?             @map("review_note")
+  approvedAt          DateTime?           @map("approved_at")
+  approvedById        String?             @map("approved_by_id")
+  /// DPC.Verification — who verified it (PC.Confirmation must be someone else, unless the Placement Officer).
+  verifiedAt          DateTime?           @map("verified_at")
+  verifiedById        String?             @map("verified_by_id")
+  documents           PlacementDocument[]
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+
+  participation PlacementParticipation @relation(fields: [participationId], references: [id], onDelete: Cascade)
+
+  @@map("placement_registrations")
+}
+
+/// A student's public stats on one coding platform, read from the username in their registration
+/// (profile.certifications.coding) — one row per connected platform, refreshed about daily (modules/placement/coding.ts).
+model PlacementCodingStat {
+  id          String    @id @default(cuid())
+  collegeId   String    @map("college_id")
+  userId      String    @map("user_id")
+  /// leetcode | codeforces | codechef | hackerrank | codewars | gfg
+  platform    String
+  handle      String
+  /// PENDING (not fetched yet) | OK | NOT_FOUND | ERROR (the site couldn't be read; the last good report stays)
+  status      String    @default("PENDING")
+  /// The normalised report (codingPlatforms.ts CodingReport) from the last good fetch.
+  report      Json?
+  /// One point a day — [{ d: 'YYYY-MM-DD', solved, rating }] — so progress over time shows.
+  history     Json      @default("[]")
+  /// Headline numbers from the last good fetch, for lists and columns (each in the platform's own unit).
+  solved       Int?
+  rating       Int?
+  ratingLabel  String?   @map("rating_label")
+  badges       Int?
+  lastSolvedAt DateTime? @map("last_solved_at")
+  /// Days with activity in the last 60 days (YYYY-MM-DD, app time zone) — for "active days" across platforms.
+  activeDays   String[]  @default([]) @map("active_days")
+  /// Skills the profile shows (languages of accepted solutions, HackerRank badge tracks, DSA once enough is solved) — Skill gap.
+  skills       String[]  @default([])
+  error       String?
+  /// Last good fetch / last try.
+  fetchedAt   DateTime? @map("fetched_at")
+  attemptedAt DateTime? @map("attempted_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@unique([userId, platform])
+  @@index([collegeId])
+  @@index([attemptedAt])
+  @@map("placement_coding_stats")
+}
+
+/// Who verifies (DPC) and who confirms (PC) placement registrations, and for which classes. `scopes` is any mix of
+/// whole departments, one batch of a department, or single sections: [{ departmentId, batchId?, sectionId? }].
+/// The most specific assignment covering a student wins (section > batch > department).
+model PlacementReviewer {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  userId      String   @map("user_id")
+  /// DPC (verification) | PC (confirmation)
+  stage       String
+  scopes      Json     @default("[]")
+  updatedById String?  @map("updated_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([collegeId, userId, stage])
+  @@index([collegeId])
+  @@map("placement_reviewers")
+}
+
+model PlacementDocument {
+  id             String                @id @default(cuid())
+  collegeId      String                @map("college_id")
+  registrationId String                @map("registration_id")
+  /// Stable slot in the profile, e.g. basic.aadhaar, edu.ug.<semUid>, cert.offline.<uid>, resume.
+  field          String
+  /// File name as uploaded.
+  name           String
+  /// What it is ("UG Semester 3 Marksheet") and where it sits ("Education").
+  label          String                @default("")
+  section        String                @default("")
+  storageKey     String                @map("storage_key")
+  contentType    String                @map("content_type")
+  size           Int                   @default(0)
+  /// PENDING | APPROVED | REJECTED
+  status         String                @default("PENDING")
+  remarks        String?
+  reviewedById   String?               @map("reviewed_by_id")
+  reviewedByName String?               @map("reviewed_by_name")
+  reviewedAt     DateTime?             @map("reviewed_at")
+  /// Set when the student replaces the file or removes its entry — kept for review history.
+  supersededAt   DateTime?             @map("superseded_at")
+  createdAt      DateTime              @default(now()) @map("created_at")
+  updatedAt      DateTime              @updatedAt @map("updated_at")
+  registration   PlacementRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId, registrationId])
+  @@index([registrationId, field])
+  @@map("placement_documents")
+}
+
+model PreferenceRequest {
+  id              String               @id @default(cuid())
+  collegeId       String               @map("college_id")
+  participationId String               @map("participation_id")
+  toStatus        ParticipationStatus  @map("to_status")
+  reasonCode      NotInterestedReason? @map("reason_code")
+  note            String?
+  status          RequestStatus        @default(PENDING)
+  decidedById     String?              @map("decided_by_id")
+  decidedAt       DateTime?            @map("decided_at")
+  createdAt       DateTime             @default(now()) @map("created_at")
+
+  participation PlacementParticipation @relation(fields: [participationId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId, status])
+  @@index([participationId, status])
+  @@map("preference_requests")
+}
+
+/// Dynamic fields: admin-managed dropdown values per college (kind: industry | job_role).
+model FieldOption {
+  id          String    @id @default(cuid())
+  collegeId   String    @map("college_id")
+  kind        String
+  label       String
+  /// A stable key for lists whose values are saved by key (hall types, facilities, needs) — renaming keeps it.
+  code        String?
+  /// Role names only: the modules the role belongs to (lms, placement, hall, events …); empty = no category.
+  categories  String[]  @default([])
+  /// Hall facilities only: how many the college has in all (e.g. 20 mics); null = not counted.
+  quantity    Int?
+  /// Degrees only: how many semesters it has (LMS → Courses shows that many; Academic Structure's duration otherwise).
+  semesters   Int?
+  /// Degrees only: its short name (B.E.), level (UG, PG …) and years — Academic Structure's Add degree starts from them. Its code is `code`.
+  shortName   String?   @map("short_name")
+  level       String?
+  years       Int?
+  sortOrder   Int       @default(0) @map("sort_order")
+  /// Removed from dropdowns; values already saved on companies / drives stay.
+  archivedAt  DateTime? @map("archived_at")
+  createdById String?   @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId, kind])
+  @@map("field_options")
+}
+
+/// A company that recruits through the placement cell — every drive belongs to one.
+/// The skills a job role needs (Placement → Skill gap → Skills by job role); a drive with the role starts with them.
+model PlacementRoleSkills {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  /// The job role's name (Settings → Dynamic fields → Job roles).
+  role        String
+  skills      String[] @default([])
+  updatedById String?  @map("updated_by_id")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@unique([collegeId, role])
+  @@map("placement_role_skills")
+}
+
+model PlacementCompany {
+  id             String   @id @default(cuid())
+  collegeId      String   @map("college_id")
+  name           String
+  about          String   @default("")
+  /// Industries (from Dynamic fields, or custom names). `industry` is a comma-joined copy for lists and search.
+  industries     String[] @default([])
+  industry       String?
+  website        String?
+  logoKey        String?  @map("logo_key")
+  logoName       String?  @map("logo_name")
+  /// Contact persons: [{ uid, name, designation, primaryEmail, primaryPhone, secondaryEmail, secondaryPhone, isPrimary }].
+  /// The contact_name / primary_* / secondary_* columns mirror the primary contact.
+  contacts       Json     @default("[]")
+  contactName    String?  @map("contact_name")
+  primaryEmail   String?  @map("primary_email")
+  primaryPhone   String?  @map("primary_phone")
+  secondaryEmail String?  @map("secondary_email")
+  secondaryPhone String?  @map("secondary_phone")
+  addressLine    String?  @map("address_line")
+  city           String?
+  state          String?
+  pincode        String?
+  country        String?
+  createdById    String?  @map("created_by_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at")
+
+  college College          @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  drives  PlacementDrive[]
+
+  @@index([collegeId, name])
+  @@map("placement_companies")
+}
+
+model PlacementDrive {
+  id              String    @id @default(cuid())
+  collegeId       String    @map("college_id")
+  /// The company's name (kept in step with companyRef for older screens and history).
+  company         String
+  companyId       String?   @map("company_id")
+  /// Job roles (Settings → Dynamic fields → Job roles, or custom). `role` is a comma-joined copy.
+  roles           String[]  @default([])
+  role            String?
+  /// Skills the drive needs (Settings → Dynamic fields → Skills) — filled from its job roles' skill sets, then edited.
+  skills          String[]  @default([])
+  driveDate       DateTime  @map("drive_date")
+  venue           String?
+  status          String    @default("OPEN") // DRAFT | OPEN | CLOSED
+  appliedCount    Int       @default(0) @map("applied_count")
+  opensAt         DateTime? @map("opens_at")
+  departmentCodes String[]  @default([]) @map("department_codes")
+  /// Online | Offline | Hybrid (catalog in modules/placement/catalog.ts)
+  driveMode       String?   @map("drive_mode")
+  /// Full-time | Internship | …
+  driveType       String?   @map("drive_type")
+  /// driveDate is "Held from"; this is "Held until".
+  heldUntil       DateTime? @map("held_until")
+  jdKey           String?   @map("jd_key")
+  jdName          String?   @map("jd_name")
+  about           String?
+  /// Eligibility criteria (batches, degrees, departments, ranges, arrears, tests) — see modules/placement/eligibility.ts.
+  criteria        Json      @default("{}")
+  criteriaVersion Int       @default(1) @map("criteria_version")
+  /// Rounds with their schedule: [{ no, name, description, duration, schedule }]
+  rounds          Json      @default("[]")
+  targetCount     Int?      @map("target_count")
+  /// Package in LPA: a fixed value (ctcMin = ctcMax) or a range; null = not disclosed.
+  ctcMin          Decimal?  @map("ctc_min") @db.Decimal(6, 2)
+  ctcMax          Decimal?  @map("ctc_max") @db.Decimal(6, 2)
+  createdById     String?   @map("created_by_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  college    College                   @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  companyRef PlacementCompany?         @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  candidates PlacementDriveCandidate[]
+
+  @@index([collegeId, driveDate])
+  @@index([companyId])
+  @@map("placement_drives")
+}
+
+model PlacementDriveCandidate {
+  id              String                 @id @default(cuid())
+  collegeId       String                 @map("college_id")
+  driveId         String                 @map("drive_id")
+  participationId String                 @map("participation_id")
+  userId          String                 @map("user_id")
+  /// ELIGIBLE | INELIGIBLE | UNABLE_TO_ASSESS
+  eligibility     String                 @default("UNABLE_TO_ASSESS")
+  /// First failing / unknown criterion, for tables.
+  reason          String?
+  /// Criterion-level results: [{ criterion, status: pass|fail|unknown, text }]
+  reasons         Json                   @default("[]")
+  criteriaVersion Int                    @default(1) @map("criteria_version")
+  evaluatedAt     DateTime?              @map("evaluated_at")
+  /// NOT_INVITED | SENT | FAILED
+  inviteStatus    String                 @default("NOT_INVITED") @map("invite_status")
+  invitedAt       DateTime?              @map("invited_at")
+  /// Student: PENDING | ACCEPTED | DECLINED
+  response        String                 @default("PENDING")
+  respondedAt     DateTime?              @map("responded_at")
+  /// Staff: PENDING | APPROVED | REJECTED
+  staffStatus     String                 @default("PENDING") @map("staff_status")
+  staffReason     String?                @map("staff_reason")
+  reviewedAt      DateTime?              @map("reviewed_at")
+  reviewedById    String?                @map("reviewed_by_id")
+  /// Set when the student no longer matches or their registration approval was withdrawn — never deleted.
+  flagged         Boolean                @default(false)
+  flagReason      String?                @map("flag_reason")
+  /// Nearly eligible, and the cell took them into the eligible list by hand: a re-check keeps them there, with what they miss.
+  markedEligibleAt DateTime?             @map("marked_eligible_at")
+  markedEligibleBy String?               @map("marked_eligible_by")
+  /// Round outcomes: { "<roundNo>": { result: SELECTED|NOT_SELECTED, score, remarks, updatedAt } }
+  results         Json                   @default("{}")
+  createdAt       DateTime               @default(now()) @map("created_at")
+  updatedAt       DateTime               @default(now()) @updatedAt @map("updated_at")
+  drive           PlacementDrive         @relation(fields: [driveId], references: [id], onDelete: Cascade)
+  participation   PlacementParticipation @relation(fields: [participationId], references: [id], onDelete: Cascade)
+
+  @@unique([driveId, participationId])
+  @@index([collegeId, eligibility])
+  @@index([driveId, eligibility])
+  @@index([userId])
+  @@map("placement_drive_candidates")
+}
+
+// ───────────────────────────── Hall booking ─────────────────────────────
+
+/// A hall, lab or room booked by slots (Hall booking module).
+model Hall {
+  id              String   @id @default(cuid())
+  collegeId       String   @map("college_id")
+  name            String
+  /// SEMINAR | AUDITORIUM | LAB | CONFERENCE | CLASSROOM | OTHER
+  kind            String
+  building        String?
+  floor           String?
+  capacity        Int
+  facilities      String[] @default([])
+  /// How many of each facility this hall has (code → count), e.g. { "mic": 2 }.
+  facilityCounts  Json     @default("{}") @map("facility_counts")
+  photoKey        String?  @map("photo_key")
+  description     String?
+  /// The department that owns it (null = the whole college).
+  departmentId    String?  @map("department_id")
+  /// ALL | DEPARTMENT — who may book it.
+  bookableBy      String   @default("ALL") @map("bookable_by")
+  /// INSTANT | APPROVAL | RULES (instant within the rules below)
+  approval        String
+  instantMaxSlots Int?     @map("instant_max_slots")
+  instantOwnDept  Boolean  @default(false) @map("instant_own_department")
+  advanceDays     Int      @default(60) @map("advance_days")
+  maxSlots        Int?     @map("max_slots")
+  /// Off = bookings paused (maintenance, repairs).
+  active          Boolean  @default(true)
+  /// Why it's paused — shown to people booking ("AC repair — back on 20 Oct").
+  pauseNote       String?  @map("pause_note")
+  createdById     String?  @map("created_by_id")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  college       College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  department    Department?        @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  team          HallTeamMember[]
+  bookings      HallBooking[]
+  closures      HallClosure[]
+  approvalSteps HallApprovalStep[]
+
+  @@index([collegeId])
+  @@map("halls")
+}
+
+/// Who approves a hall's bookings, in order (step 1, then 2 …) — when it needs approval. Any one person of a step approves it.
+model HallApprovalStep {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  hallId    String   @map("hall_id")
+  /// 1, 2, 3 …
+  level     Int
+  /// INCHARGE (the hall's in-charge) | HOD (the booker's head of department) | PEOPLE (the people chosen)
+  kind      String
+  userIds   String[] @default([]) @map("user_ids")
+  /// PEOPLE picked from a role (Principal …): the role they were picked from.
+  roleId    String?  @map("role_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  hall Hall @relation(fields: [hallId], references: [id], onDelete: Cascade)
+
+  @@unique([hallId, level])
+  @@index([collegeId])
+  @@map("hall_approval_steps")
+}
+
+/// Who keeps a hall ready — told about its bookings and reminded the day before.
+model HallTeamMember {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  hallId    String   @map("hall_id")
+  userId    String   @map("user_id")
+  /// INCHARGE | CLEANING | ELECTRICAL | AC | SECURITY | OTHER
+  role      String
+  label     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  hall Hall @relation(fields: [hallId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([hallId, userId, role])
+  @@index([collegeId, userId])
+  @@map("hall_team")
+}
+
+/// The college's bookable slots of a day ("09:00"–"10:00" …), in order.
+model HallSlot {
+  id        String  @id @default(cuid())
+  collegeId String  @map("college_id")
+  startsAt  String  @map("starts_at")
+  endsAt    String  @map("ends_at")
+  label     String?
+  sortOrder Int     @default(0) @map("sort_order")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@map("hall_slots")
+}
+
+/// Days a hall (or every hall) can't be booked — holidays, maintenance.
+model HallClosure {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  hallId      String?  @map("hall_id")
+  fromDate    DateTime @map("from_date") @db.Date
+  toDate      DateTime @map("to_date") @db.Date
+  reason      String
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  hall    Hall?   @relation(fields: [hallId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@map("hall_closures")
+}
+
+/// The college's academic calendar: holidays, vacations and events. Holidays & vacations block hall bookings that day.
+model CollegeCalendarEntry {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  /// HOLIDAY | VACATION | EVENT
+  type        String
+  title       String
+  fromDate    DateTime @map("from_date") @db.Date
+  toDate      DateTime @map("to_date") @db.Date
+  note        String?
+  /// Whether it blocks hall bookings on those days.
+  blocks      Boolean  @default(false)
+  /// Which halls it blocks (empty + blocks = every hall).
+  hallIds     String[] @default([]) @map("hall_ids")
+  /// Which sessions of those days it blocks ("09:00-10:00" …; empty + blocks = the whole day).
+  slots       String[] @default([])
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  college College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId, fromDate])
+  @@map("college_calendar_entries")
+}
+
+/// One booking: a hall, a day, consecutive slots (kept as its own times, so changing the slots later is safe).
+model HallBooking {
+  id                String    @id @default(cuid())
+  collegeId         String    @map("college_id")
+  hallId            String    @map("hall_id")
+  code              String
+  date              DateTime  @db.Date
+  startsAt          String    @map("starts_at")
+  endsAt            String    @map("ends_at")
+  slotCount         Int       @map("slot_count")
+  title             String
+  purpose           String?
+  attendees         Int
+  needs             String[]  @default([])
+  /// How many of each equipment need (code → count), e.g. { "mic": 2 } — never more than the hall has.
+  needCounts        Json      @default("{}") @map("need_counts")
+  notes             String?
+  contactName       String?   @map("contact_name")
+  contactPhone      String?   @map("contact_phone")
+  /// Contact people: [{ name, phone, email }]. contactName / contactPhone mirror the first (older screens, notices).
+  contacts          Json      @default("[]")
+  bookedById        String    @map("booked_by_id")
+  /// PENDING | CONFIRMED | REJECTED | CANCELLED | EXPIRED, and for an ask to move: ASKING | DECLINED
+  status            String
+  /// Confirmed without an approval step.
+  instant           Boolean   @default(false)
+  decidedById       String?   @map("decided_by_id")
+  decidedAt         DateTime? @map("decided_at")
+  decisionNote      String?   @map("decision_note")
+  cancelledById     String?   @map("cancelled_by_id")
+  cancelledAt       DateTime? @map("cancelled_at")
+  cancelNote        String?   @map("cancel_note")
+  remindedAt        DateTime? @map("reminded_at")
+  /// An ask to move: this booking wants the slots of `askedBooking` (someone else's) — it's theirs once those slots are free.
+  askedBookingId    String?   @map("asked_booking_id")
+  askReason         String?   @map("ask_reason")
+  askReply          String?   @map("ask_reply")
+  askRepliedAt      DateTime? @map("ask_replied_at")
+  /// MOVED | GAVE_UP | FREED | DECLINED | WITHDRAWN | EXPIRED
+  askOutcome        String?   @map("ask_outcome")
+  /// The last time the booker moved it: from when, and why.
+  movedAt           DateTime? @map("moved_at")
+  movedFromDate     DateTime? @map("moved_from_date") @db.Date
+  movedFromStartsAt String?   @map("moved_from_starts_at")
+  movedFromEndsAt   String?   @map("moved_from_ends_at")
+  moveNote          String?   @map("move_note")
+  /// Getting it ready: when everyone was told it's all ready, and when the in-charge was alerted that a job wasn't.
+  readyNotifiedAt   DateTime? @map("ready_notified_at")
+  escalatedAt       DateTime? @map("escalated_at")
+  /// Approval in steps (the hall's "who approves, in order", worked out for this booker when they asked):
+  /// [{ kind, label, userIds, names, state: WAITING | APPROVED | SKIPPED | REJECTED, by, at, note, why }]. Null = one step (in-charge / Hall Manager).
+  approvalPlan      Json?     @map("approval_plan")
+  /// Index in approvalPlan of the step it waits on; its people are approverIds.
+  approvalStep      Int?      @map("approval_step")
+  approverIds       String[]  @default([]) @map("approver_ids")
+  /// Everyone who approved a step of it (for "Decided by me").
+  deciderIds        String[]  @default([]) @map("decider_ids")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  college      College       @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  hall         Hall          @relation(fields: [hallId], references: [id], onDelete: Cascade)
+  bookedBy     User          @relation("HallBookedBy", fields: [bookedById], references: [id], onDelete: Cascade)
+  decidedBy    User?         @relation("HallDecidedBy", fields: [decidedById], references: [id], onDelete: SetNull)
+  askedBooking HallBooking?  @relation("HallAsk", fields: [askedBookingId], references: [id], onDelete: SetNull)
+  asks         HallBooking[] @relation("HallAsk")
+  duties       HallDuty[]
+
+  @@unique([collegeId, code])
+  @@index([collegeId, hallId, date])
+  @@index([bookedById])
+  @@index([askedBookingId])
+  @@map("hall_bookings")
+}
+
+/// A hall team job's task for one booking (cleaning, electrical / AV, AC, security): ready before it starts and,
+/// for some jobs, done after (cleaned, switched off, locked up). No row yet = not done.
+model HallDuty {
+  id        String    @id @default(cuid())
+  collegeId String    @map("college_id")
+  bookingId String    @map("booking_id")
+  /// CLEANING | ELECTRICAL | AC | SECURITY
+  role      String
+  readyAt   DateTime? @map("ready_at")
+  readyById String?   @map("ready_by_id")
+  doneAt    DateTime? @map("done_at")
+  doneById  String?   @map("done_by_id")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  booking HallBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  readyBy User?       @relation("HallDutyReadyBy", fields: [readyById], references: [id], onDelete: SetNull)
+  doneBy  User?       @relation("HallDutyDoneBy", fields: [doneById], references: [id], onDelete: SetNull)
+
+  @@unique([bookingId, role])
+  @@index([collegeId])
+  @@map("hall_duties")
+}
+
+/// A plan the Super Admin sells (Platform → Plans & pricing): its modules, each with a price and any features switched
+/// off, plus the trial and limits. A new college picks one in onboarding, then can be adjusted.
+model Plan {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  name        String
+  description String?
+  /// Modules in the plan: [{ key, pricingModel, unitPrice, disabled: [resource keys] }].
+  modules     Json     @default("[]")
+  platformFee Int      @default(50000) @map("platform_fee")
+  trialDays   Int      @default(30) @map("trial_days")
+  maxStudents Int?     @map("max_students")
+  /// Shown first on the onboarding plan cards.
+  featured    Boolean  @default(false)
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("plans")
+}
+
+// ───────────────────────────── LMS ─────────────────────────────
+
+/// An LMS course, made by an admin: one subject (or a course of its own — bridge, aptitude, value-added) for a group of
+/// students. Optionally tied to a subject of the structure (Course) and to a degree / department / batch / semester /
+/// academic year. Its outline is a tree (Module → Submodule → Topic → Subtopic); I Do resources and We Do / You Do
+/// activities hang off the course or any outline item. Students see it once it's published.
+model LmsCourse {
+  id              String    @id @default(cuid())
+  collegeId       String    @map("college_id")
+  code            String
+  title           String
+  description     String?
+  /// The structure's subject it teaches (Course = a subject: code, credits, semester).
+  subjectId       String?   @map("subject_id")
+  /// The subject as typed (a structure subject picked also links subjectId).
+  subjectName     String?   @map("subject_name")
+  /// Not used any more (the course Field was taken out of the LMS) — kept so no data is dropped.
+  category        String?
+  degreeId        String?   @map("degree_id")
+  departmentId    String?   @map("department_id")
+  batchId         String?   @map("batch_id")
+  /// Dynamic fields → Degrees & departments: the degree / department it's for when Academic Structure doesn't have
+  /// them (one for an Academic Structure department links departmentId instead). Renamed with the list.
+  degreeName      String?   @map("degree_name")
+  departmentName  String?   @map("department_name")
+  semester        Int?
+  /// One section of its batch (none: all of them).
+  sectionId       String?   @map("section_id")
+  /// "2026–27" — no longer asked (start / end dates instead); kept for courses that have it.
+  academicYear    String?   @map("academic_year")
+  /// When the course runs (optional).
+  startsOn        DateTime? @map("starts_on") @db.Date
+  endsOn          DateTime? @map("ends_on") @db.Date
+  /// What the outline's four levels are called in this course (Unit, Chapter …).
+  levelNames      String[]  @default(["Module", "Submodule", "Topic", "Subtopic"]) @map("level_names")
+  /// How it runs: GRID (structure grid, I Do / We Do / You Do), TREE (a plain tree of modules and topics) or TABS
+  /// (Learning tabs: the outline in a sidebar, each item's content in tabs).
+  layout          String    @default("GRID")
+  /// A TABS course's tabs, in order (Learn, Why, Practice …). A resource or exercise is in the tab its element names.
+  /// None: the I Do / We Do / You Do tabs.
+  tabs            String[]  @default([])
+  /// BEGINNER | INTERMEDIATE | ADVANCED | EXPERT
+  level           String?
+  /// The course's picture (cards and header).
+  imageKey        String?   @map("image_key")
+  imageName       String?   @map("image_name")
+  /// It follows the college's curriculum (LMS → Settings → Curriculum): its layout, hierarchy levels and teaching
+  /// elements are the college's, and are written over again whenever the curriculum changes.
+  followsCurriculum Boolean @default(false) @map("follows_curriculum")
+  /// Its syllabus, as the curriculum's steps ask for it: { category, ltpc, regulation, objectives, units, outcomes,
+  /// books, mapping } — only the steps the college keeps are filled (LMS → Settings → Curriculum).
+  syllabus          Json?
+  /// Its pedagogy: the I Do / We Do / You Do elements it uses, from LMS → Settings — { iDo: [], weDo: [], youDo: [] }.
+  pedagogy        Json?
+  /// I Do resource types allowed, with their largest file: { video: { on, maxMB }, ppt, pdf, image, zip, document, url: { on } }.
+  resourceTypes   Json?     @map("resource_types")
+  /// Test configuration: the languages its programs may be written in.
+  languages       String[]  @default([])
+  /// The structure grid's merged cells: [{ id, column: "skills" | "level" | "<stage>:<element>", nodeIds }] — one value
+  /// spanning those rows (hours are shared out among them).
+  structureMerges Json?     @map("structure_merges")
+  /// It takes daily attendance (asked when it is added): its Attendance page — marking, and the Attendance report.
+  takesAttendance Boolean   @default(false) @map("takes_attendance")
+  /// DRAFT (staff only) | PUBLISHED (students see it) | ARCHIVED (read-only, out of the lists)
+  status          String    @default("DRAFT")
+  createdById     String?   @map("created_by_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  college         College             @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  subject         Course?             @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  degree          Degree?             @relation(fields: [degreeId], references: [id], onDelete: SetNull)
+  department      Department?         @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  batch           Batch?              @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  section         Section?            @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  nodes           LmsOutlineNode[]
+  resources       LmsResource[]
+  resourceFolders LmsResourceFolder[]
+  tabPages        LmsTabPage[]
+  activities      LmsActivity[]
+  enrolments      LmsEnrolment[]
+  rules           LmsEnrolRule[]
+  calendar        LmsCalendar?
+  attendance      LmsAttendance[]
+  feedback        LmsFeedbackForm[]
+  animations      LmsAnimation[]
+  skillQuestions  LmsSkillQuestion[]
+  skillAttempts   LmsSkillAttempt[]
+
+  /// A course code is the college’s own and unique in it (made from the name unless typed).
+  @@unique([collegeId, code])
+  @@index([collegeId, status])
+  @@index([collegeId, departmentId])
+  @@index([sectionId])
+  @@index([collegeId, category])
+  @@map("lms_courses")
+}
+
+/// One item of a course's outline: level 1 Module · 2 Submodule · 3 Topic · 4 Subtopic (names per course).
+/// Removing an item removes the items under it; resources and activities on it stay in the course, unattached.
+model LmsOutlineNode {
+  id         String   @id @default(cuid())
+  collegeId  String   @map("college_id")
+  courseId   String   @map("course_id")
+  parentId   String?  @map("parent_id")
+  level      Int
+  title      String
+  summary    String?
+  /// BASIC | EASY | MEDIUM | HARD (one or more).
+  difficulty String[] @default([])
+  /// Skill set — the languages it practises.
+  skills     String[] @default([])
+  /// Planned hours by pedagogy element: { iDo: { "<element>": hours }, weDo: {…}, youDo: {…} } — the program calendar's input.
+  hours      Json?
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  course          LmsCourse           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  parent          LmsOutlineNode?     @relation("LmsOutlineTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children        LmsOutlineNode[]    @relation("LmsOutlineTree")
+  resources       LmsResource[]
+  resourceFolders LmsResourceFolder[]
+  tabPages        LmsTabPage[]
+  activities      LmsActivity[]
+  animations      LmsAnimation[]
+  skillQuestions  LmsSkillQuestion[]
+  skillAttempts   LmsSkillAttempt[]
+
+  @@index([collegeId])
+  @@index([courseId, parentId, sortOrder])
+  @@map("lms_outline_nodes")
+}
+
+/// Test your skill (LMS 10-5-2026's "Test Your Skills"): an outline item's own pool of questions, added straight onto its
+/// Test your skill tab — no exercise around them, no settings. Students take them all on the page (skills.ts), marked by
+/// the server. The columns are a question's, as LmsQuestion keeps them (questions.ts reads and checks both alike).
+model LmsSkillQuestion {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  courseId    String   @map("course_id")
+  nodeId      String   @map("node_id")
+  type        String
+  prompt      String
+  options     Json?
+  answer      Json?
+  marks       Float    @default(1)
+  difficulty  String?
+  explanation String?
+  config      Json?
+  required    Boolean  @default(false)
+  imageKey    String?  @map("image_key")
+  imageName   String?  @map("image_name")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  course LmsCourse      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  node   LmsOutlineNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@index([courseId, nodeId, sortOrder])
+  @@map("lms_skill_questions")
+}
+
+/// One go at an outline item's Test your skill by a student — what they answered and how it came out. They may try again
+/// as often as they like; their best counts (and once one is in, the tab is done for them).
+model LmsSkillAttempt {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  courseId  String   @map("course_id")
+  nodeId    String   @map("node_id")
+  userId    String   @map("user_id")
+  answers   Json
+  score     Float
+  total     Float
+  correct   Int
+  questions Int
+  passed    Boolean
+  createdAt DateTime @default(now()) @map("created_at")
+
+  course LmsCourse      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  node   LmsOutlineNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@index([courseId, nodeId, userId])
+  @@map("lms_skill_attempts")
+}
+
+/// I Do — the teacher's material: an uploaded file, a video or web link, or a note.
+model LmsResource {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  courseId    String   @map("course_id")
+  nodeId      String?  @map("node_id")
+  /// FILE | VIDEO | LINK | NOTE
+  kind        String
+  title       String
+  description String?
+  url         String?
+  /// NOTE: the note itself.
+  body        String?
+  fileKey     String?  @map("file_key")
+  fileName    String?  @map("file_name")
+  fileSize    Int?     @map("file_size")
+  mimeType    String?  @map("mime_type")
+  /// PowerPoint files: the PDF the viewer shows, made by LibreOffice (modules/lms/preview.ts).
+  previewKey  String?  @map("preview_key")
+  /// PowerPoint files: it has animations or transitions, so its slide show sits beside the PDF. Null: not looked at yet.
+  animated    Boolean?
+  /// Students see it (off = staff only, e.g. still being prepared).
+  visible     Boolean  @default(true)
+  /// Files: students get a download button (off = they view it here only).
+  download    Boolean  @default(true)
+  /// No longer used: folders are LmsResourceFolder now (folderId). Empty on every row, so it can be dropped.
+  folder      String?
+  /// The folder it's in — null: loose.
+  folderId    String?  @map("folder_id")
+  /// Which I Do element of the course's pedagogy it serves (Lecture, Video …) — null: none in particular.
+  element     String?
+  tags        String[] @default([])
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  course    LmsCourse             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  node      LmsOutlineNode?       @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  progress  LmsResourceProgress[]
+  /// Its MCQs (LMS 10-5-2026's Add MCQ): at a page or slide, a moment of a video, or after it.
+  mcqs      LmsResourceMcq[]
+  inFolder  LmsResourceFolder?    @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  /// The animation project this video was published from (animation studio) — edit it there.
+  animation LmsAnimation?
+
+  @@index([collegeId])
+  @@index([courseId, nodeId])
+  @@index([folderId])
+  @@map("lms_resources")
+}
+
+/// A folder of I Do resources, on an outline item and element tab. Folders can sit in folders, to any depth.
+model LmsResourceFolder {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  courseId    String   @map("course_id")
+  /// The outline item it sits on — null: the whole course.
+  nodeId      String?  @map("node_id")
+  /// The I Do element tab it sits in — null: none in particular.
+  element     String?
+  /// The folder it's inside — null: at the top.
+  parentId    String?  @map("parent_id")
+  name        String
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  course    LmsCourse           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  node      LmsOutlineNode?     @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  parent    LmsResourceFolder?  @relation("FolderInFolder", fields: [parentId], references: [id], onDelete: Cascade)
+  folders   LmsResourceFolder[] @relation("FolderInFolder")
+  resources LmsResource[]
+
+  @@index([collegeId])
+  @@index([courseId, nodeId])
+  @@index([parentId])
+  @@map("lms_resource_folders")
+}
+
+/// A Learning tabs course: what one tab (Learn, Why, Deep …) holds on one outline item, or on the whole course (no
+/// item). `content` is the tab's sections by its format (client lib/tabFormats.ts); server/src/modules/lms/tabs.ts.
+model LmsTabPage {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  courseId    String   @map("course_id")
+  nodeId      String?  @map("node_id")
+  tab         String
+  content     Json
+  updatedById String?  @map("updated_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  course LmsCourse       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  node   LmsOutlineNode? @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, nodeId, tab])
+  @@index([collegeId])
+  @@map("lms_tab_pages")
+}
+
+/// A student's progress through an I Do resource: when they first and last opened it, how often, and when they marked it
+/// done (null: not done).
+model LmsResourceProgress {
+  id         String    @id @default(cuid())
+  collegeId  String    @map("college_id")
+  resourceId String    @map("resource_id")
+  userId     String    @map("user_id")
+  openedAt   DateTime? @map("opened_at")
+  lastAt     DateTime? @map("last_at")
+  opens      Int       @default(0)
+  doneAt     DateTime? @map("done_at")
+
+  resource LmsResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([resourceId, userId])
+  @@index([collegeId])
+  @@index([userId])
+  @@map("lms_resource_progress")
+}
+
+/// A multiple-choice question on a resource (LMS 10-5-2026's "Add MCQ"): students meet it as a pop-up when they reach its
+/// place — `position` is the page (a PDF's page, a PowerPoint's slide) from 1, or the second of a video; 0 is after the
+/// resource (Word, note, image, link …). One right option, an optional explanation. Students never get `correct` before
+/// they answer; the server marks it (resourceMcq.ts).
+model LmsResourceMcq {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  resourceId  String   @map("resource_id")
+  position    Int      @default(0)
+  question    String
+  /// The options, in order: ["…", "…"] (2 to 6).
+  options     String[]
+  /// Which option is right (0-based).
+  correct     Int
+  explanation String?
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  resource LmsResource            @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  answers  LmsResourceMcqAnswer[]
+
+  @@index([collegeId])
+  @@index([resourceId, position])
+  @@map("lms_resource_mcqs")
+}
+
+/// A student's answer to a resource MCQ — their latest (answering again replaces it), and how many times they answered.
+model LmsResourceMcqAnswer {
+  id        String   @id @default(cuid())
+  collegeId String   @map("college_id")
+  mcqId     String   @map("mcq_id")
+  userId    String   @map("user_id")
+  choice    Int
+  correct   Boolean
+  tries     Int      @default(1)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  mcq  LmsResourceMcq @relation(fields: [mcqId], references: [id], onDelete: Cascade)
+  user User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([mcqId, userId])
+  @@index([collegeId])
+  @@index([userId])
+  @@map("lms_resource_mcq_answers")
+}
+
+/// A person's own notes, as SmartCliff LMS keeps them: a title, rich text (HTML), pinned or not. One taken in the
+/// resource viewer is tied to that resource and the slide or page it was on (a plain id: the note outlives the file).
+model LmsNote {
+  id           String   @id @default(cuid())
+  collegeId    String   @map("college_id")
+  userId       String   @map("user_id")
+  title        String   @db.VarChar(200)
+  content      String   @default("")
+  pinned       Boolean  @default(false)
+  resourceId   String?  @map("resource_id")
+  resourceType String?  @map("resource_type")
+  page         Int?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@index([userId, updatedAt])
+  @@index([userId, resourceId])
+  @@map("lms_notes")
+}
+
+/// We Do (guided practice, done together) or You Do (on their own) — an assignment (answer the questions, write and / or
+/// upload) or an assessment (questions, marked automatically where they can be, with attempts and a time limit).
+model LmsActivity {
+  id           String    @id @default(cuid())
+  collegeId    String    @map("college_id")
+  courseId     String    @map("course_id")
+  nodeId       String?   @map("node_id")
+  /// WE_DO | YOU_DO
+  phase        String
+  /// ASSIGNMENT (one hand-in, changed until marked) | ASSESSMENT (tries, time limit)
+  kind         String
+  /// What its questions are: QUIZ (choices, true / false, short and long answers) | PROGRAM (code) | COMBINED (both)
+  content      String    @default("QUIZ")
+  title        String
+  instructions String?
+  /// DRAFT (staff only) | PUBLISHED (students answer it) | CLOSED (no more answers)
+  status       String    @default("DRAFT")
+  opensAt      DateTime? @map("opens_at")
+  dueAt        DateTime? @map("due_at")
+  /// Answers after the due time are taken (marked late).
+  allowLate    Boolean   @default(true) @map("allow_late")
+  /// Assignment: students may also write an answer / upload a file.
+  answerText   Boolean   @default(true) @map("answer_text")
+  answerFile   Boolean   @default(false) @map("answer_file")
+  /// Marks when it has no questions (with questions, their total).
+  maxMarks     Float?    @map("max_marks")
+  /// Assessment: tries allowed.
+  attempts     Int       @default(1)
+  /// Assessment: minutes (shown to students).
+  timeLimit    Int?      @map("time_limit")
+  /// When students see their marks and the right answers: AFTER_MARKING (once marked — at once for auto-marked) | AFTER_DUE
+  showResults  String    @default("AFTER_MARKING") @map("show_results")
+  /// "EX101" — the exercise's code, unique in its course.
+  code         String?
+  description  String?
+  /// BEGINNER | INTERMEDIATE | EXPERT
+  level        String?
+  /// The skills it practises — values from the course's test configuration ("python", "react" …); shown as chips.
+  skills       String[]  @default([])
+  /// Which We Do / You Do element of the course's pedagogy it is (Guided practice, Assignment …) — null: none in particular.
+  element      String?
+  /// We Do: graded, or practice without marks. You Do: always graded.
+  graded       Boolean   @default(true)
+  /// You Do: MOCK | FINAL
+  testType     String?   @map("test_type")
+  /// The marks it's planned for — Combined: its MCQ and programming parts. Questions' marks follow the plan.
+  totalMarks   Float?    @map("total_marks")
+  quizMarks    Float?    @map("quiz_marks")
+  programMarks Float?    @map("program_marks")
+  /// Late answers are taken until then (allowLate on); empty = any time after the end.
+  cutOffAt     DateTime? @map("cut_off_at")
+  /// Marking should be done by then (shown to its graders).
+  gradeBy      DateTime? @map("grade_by")
+  /// Question configuration: { quiz: { scoring, questions }, program / other: { strategy, questions, levels, evaluation }, flow, allRequired }
+  plan         Json?
+  /// Who's told: { students (when published), graders (on each hand-in), gradersLate (on a late one) }
+  notify       Json?
+  /// { pass, separate, quizPass, programPass, bands: [{ label, from, to }], anonymous }
+  grading      Json?
+  /// While a student answers: { tabSwitch, tabLimit, copyPaste, leaveWarning, autoSubmit, warnAt, fullscreen, devTools, rightClick, printing }
+  security     Json?
+  sortOrder    Int       @default(0) @map("sort_order")
+  createdById  String?   @map("created_by_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  course      LmsCourse       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  node        LmsOutlineNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  questions   LmsQuestion[]
+  submissions LmsSubmission[]
+
+  @@unique([courseId, code])
+  @@index([collegeId])
+  @@index([courseId, phase])
+  @@map("lms_activities")
+}
+
+/// An exercise / question of an activity. SINGLE | MULTIPLE | TRUE_FALSE are marked automatically; SHORT too when it has
+/// accepted answers; LONG is marked by hand.
+model LmsQuestion {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  activityId  String   @map("activity_id")
+  type        String
+  prompt      String
+  /// [{ id, text }] — SINGLE / MULTIPLE / TRUE_FALSE
+  options     Json?
+  /// SINGLE / TRUE_FALSE: "<option id>" · MULTIPLE: ["<option id>", …] · SHORT: ["accepted", …] (any case)
+  answer      Json?
+  marks       Float    @default(1)
+  /// EASY | MEDIUM | HARD — a level-based plan counts and marks questions by it.
+  difficulty  String?
+  explanation String?
+  /// Per type — CODE: { language, starter, tests: [{ input, output, sample, hidden }], title, constraints, hints, solution, link } ·
+  /// MATCHING: { pairs: [{ id, left, right }] } · NUMERIC: { tolerance } · LONG: { modelAnswer } · FILE: { file: { multiple, maxFiles, maxMB, types } };
+  /// any type: { image: { align, size } }.
+  config      Json?
+  /// It must be answered before the work is handed in.
+  required    Boolean  @default(false)
+  /// A picture shown with the question.
+  imageKey    String?  @map("image_key")
+  imageName   String?  @map("image_name")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  activity LmsActivity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@index([activityId, sortOrder])
+  @@map("lms_questions")
+}
+
+/// LMS → Question bank: a question kept on its own, for reuse — it belongs to no course, subject or exercise. Where it
+/// applies is a degree and a department (Academic Structure's, or Dynamic fields → Degrees & departments by name when
+/// Academic Structure doesn't have them yet), or General: the whole college. Only the college's own questions are here —
+/// nothing from an outside platform. Two kinds are written: MCQ (the choice family) and PROGRAM (code).
+model LmsBankQuestion {
+  id             String  @id @default(cuid())
+  collegeId      String  @map("college_id")
+  /// GENERAL (the whole college) | DEGREE (a degree's, every department) | DEPARTMENT (one department's)
+  scope          String  @default("GENERAL")
+  degreeId       String? @map("degree_id")
+  departmentId   String? @map("department_id")
+  /// Dynamic fields' name, when Academic Structure has no row for it (as LmsCourse does).
+  degreeName     String? @map("degree_name")
+  departmentName String? @map("department_name")
+  /// MCQ (choices, dropdown, true / false, short, essay, number, matching, ordering) | PROGRAM (code)
+  group          String  @default("MCQ")
+  /// One of lms/questions.ts QUESTION_TYPES — the MCQ family, or CODE.
+  type           String
+  /// What it's about ("Arrays", "DBMS") — typed, remembered as the bank's own list.
+  category       String?
+  prompt         String
+  /// [{ id, text }] — the choices, or an ordering's items in the right order.
+  options        Json?
+  /// As lms_questions.answer.
+  answer         Json?
+  marks          Float   @default(1)
+  /// EASY | MEDIUM | HARD
+  difficulty     String?
+  explanation    String?
+  /// Per type, as lms_questions.config (CODE, MATCHING, NUMERIC, LONG).
+  config         Json?
+  required       Boolean @default(false)
+  imageKey       String? @map("image_key")
+  imageName      String? @map("image_name")
+  /// How it's classified when questions are looked for: the problem family ("Algorithm design"), topics and free tags.
+  problemType     String?  @map("problem_type")
+  topics          String[] @default([])
+  tags            String[] @default([])
+  /// A program's expected complexity, as prose ("O(n log n)").
+  timeComplexity  String?  @map("time_complexity")
+  spaceComplexity String?  @map("space_complexity")
+  /// Deactive (false): kept in the bank, but never offered when an exercise picks questions.
+  isActive    Boolean  @default(true) @map("is_active")
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  college    College     @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  degree     Degree?     @relation(fields: [degreeId], references: [id], onDelete: SetNull)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  createdBy  User?       @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([collegeId, group, isActive])
+  @@index([collegeId, degreeId])
+  @@index([collegeId, departmentId])
+  @@index([collegeId, createdAt])
+  @@index([createdById])
+  @@map("lms_bank_questions")
+}
+
+/// A student's answer to an activity (one row per attempt).
+model LmsSubmission {
+  id          String    @id @default(cuid())
+  collegeId   String    @map("college_id")
+  activityId  String    @map("activity_id")
+  userId      String    @map("user_id")
+  attempt     Int       @default(1)
+  /// SUBMITTED | GRADED | RETURNED (sent back to redo)
+  status      String    @default("SUBMITTED")
+  /// { "<question id>": "<option id>" | ["<option id>", …] | "text" }
+  answers     Json?
+  text        String?
+  fileKey     String?   @map("file_key")
+  fileName    String?   @map("file_name")
+  fileSize    Int?      @map("file_size")
+  late        Boolean   @default(false)
+  /// Marks worked out automatically (objective questions).
+  autoScore   Float?    @map("auto_score")
+  /// Final marks (after marking).
+  score       Float?
+  /// Marks given per question { "<question id>": number }.
+  marks       Json?
+  /// CODE questions: { "<question id>": { passed, total } } — tests passed as run in the student’s browser.
+  results     Json?
+  /// FILE questions: { "<question id>": [{ key, name, size }] } — what was uploaded for each.
+  files       Json?
+  /// What the student's browser saw while they answered (its security rules): { tabSwitches, copyBlocked, fullscreenExits, forced: TIME | TABS }.
+  proctor     Json?
+  feedback    String?
+  submittedAt DateTime  @default(now()) @map("submitted_at")
+  gradedById  String?   @map("graded_by_id")
+  gradedAt    DateTime? @map("graded_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  activity LmsActivity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([activityId, userId, attempt])
+  @@index([collegeId, status])
+  @@index([userId])
+  @@map("lms_submissions")
+}
+
+/// Someone in a course, with their course role: TEACHER | EDITOR | ASSISTANT | STUDENT. What each staff role may do in
+/// its courses is set in LMS → Settings.
+model LmsEnrolment {
+  id         String    @id @default(cuid())
+  collegeId  String    @map("college_id")
+  courseId   String    @map("course_id")
+  userId     String    @map("user_id")
+  role       String    @default("STUDENT")
+  /// A student's standing in the course: ACTIVE · SUSPENDED (reads it, hands nothing in, isn't marked present) ·
+  /// COMPLETED (finished — reads it) · DROPPED (left — doesn't see it; their work, marks and attendance are kept).
+  status     String    @default("ACTIVE")
+  statusNote String?   @map("status_note")
+  statusAt   DateTime? @map("status_at")
+  /// The bulk enrolment that added them (null = added one by one).
+  ruleId     String?   @map("rule_id")
+  addedById  String?   @map("added_by_id")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  course LmsCourse     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rule   LmsEnrolRule? @relation(fields: [ruleId], references: [id], onDelete: SetNull)
+
+  @@unique([courseId, userId])
+  @@index([collegeId, userId])
+  @@map("lms_enrolments")
+}
+
+/// A bulk enrolment kept on the course: the students (or staff) of a degree / department / batch / section, with the
+/// course role they get. Sync adds whoever has joined that group since.
+model LmsEnrolRule {
+  id           String   @id @default(cuid())
+  collegeId    String   @map("college_id")
+  courseId     String   @map("course_id")
+  /// STUDENTS | STAFF
+  people       String   @default("STUDENTS")
+  role         String   @default("STUDENT")
+  degreeId     String?  @map("degree_id")
+  departmentId String?  @map("department_id")
+  batchId      String?  @map("batch_id")
+  sectionId    String?  @map("section_id")
+  /// "Students · B.E · CSE · 2023–2027"
+  label        String
+  addedById    String?  @map("added_by_id")
+  syncedAt     DateTime @default(now()) @map("synced_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  course     LmsCourse      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  enrolments LmsEnrolment[]
+
+  @@index([collegeId])
+  @@index([courseId])
+  @@map("lms_enrol_rules")
+}
+
+/// A student's attendance in a course on one day: P (present) · A (absent) · H (half day — `half` says which half they
+/// were there for, FIRST or SECOND), with an optional reason. Days not marked have no row.
+model LmsAttendance {
+  id         String   @id @default(cuid())
+  collegeId  String   @map("college_id")
+  courseId   String   @map("course_id")
+  userId     String   @map("user_id")
+  date       DateTime @db.Date
+  status     String
+  half       String?
+  reason     String?
+  markedById String?  @map("marked_by_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  course LmsCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, userId, date])
+  @@index([collegeId])
+  @@index([courseId, date])
+  @@map("lms_attendance")
+}
+
+/// A feedback form for a course's students — at its beginning, middle or end, or any time. Rating questions use the
+/// form's scale (numbers, stars or emoji from `min` to `max`, labelled at the ends); text questions take up to 500
+/// characters. Students answer once, from `opensAt` to `closesAt` plus `graceDays`. An anonymous form never shows who
+/// answered what (lms/feedback.ts).
+model LmsFeedbackForm {
+  id          String    @id @default(cuid())
+  collegeId   String    @map("college_id")
+  courseId    String    @map("course_id")
+  title       String
+  /// BEGINNING | MID | END | OTHER
+  term        String    @default("END")
+  description String?
+  /// DRAFT | SCHEDULED (publishes itself at opensAt, stops at closesAt) | PUBLISHED (by hand) | CLOSED (by hand)
+  status      String    @default("DRAFT")
+  /// { style: NUMBER | STAR | EMOJI, min, max, minLabel, maxLabel }
+  scale       Json?
+  /// [{ id, kind: RATING | TEXT, text, category, required }]
+  questions   Json?
+  opensAt     DateTime? @map("opens_at")
+  closesAt    DateTime? @map("closes_at")
+  /// Days answers are still taken after it closes.
+  graceDays   Int       @default(0) @map("grace_days")
+  anonymous   Boolean   @default(false)
+  createdById String?   @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  course    LmsCourse             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  responses LmsFeedbackResponse[]
+
+  @@index([collegeId])
+  @@index([courseId])
+  @@map("lms_feedback_forms")
+}
+
+/// One student's answers to a feedback form. Who answered is kept only so they answer once — never shown for an
+/// anonymous form.
+model LmsFeedbackResponse {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  formId      String   @map("form_id")
+  userId      String   @map("user_id")
+  /// { "<question id>": number (a rating) | "text" }
+  answers     Json
+  submittedAt DateTime @default(now()) @map("submitted_at")
+
+  form LmsFeedbackForm @relation(fields: [formId], references: [id], onDelete: Cascade)
+  user User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([formId, userId])
+  @@index([collegeId])
+  @@map("lms_feedback_responses")
+}
+
+/// A course's program calendar: its daily sessions, start date, working days and cancelled days. The schedule — which
+/// outline item's I Do / We Do / You Do hours fall on which day and session — is worked out from these and the outline's
+/// planned hours, skipping the College Calendar's holidays and vacations (lms/calendar.ts); it isn't stored.
+model LmsCalendar {
+  id          String    @id @default(cuid())
+  collegeId   String    @map("college_id")
+  courseId    String    @unique @map("course_id")
+  startDate   DateTime? @map("start_date") @db.Date
+  /// The day's sessions and breaks: [{ id, kind: SESSION | BREAK, name, start: "HH:mm", end: "HH:mm" }]
+  sessions    Json?
+  /// Days it runs: 0 = Sunday … 6 = Saturday.
+  workingDays Int[]     @default([1, 2, 3, 4, 5, 6]) @map("working_days")
+  /// Days cancelled after it was planned (the "actual" schedule skips them): [{ date: "YYYY-MM-DD", reason }]
+  deviations  Json?
+  /// What each item's teaching elements really took, where it differed from the plan (the "actual" schedule goes by
+  /// these): { "<outline node id>": { "<element>": hours } }. An item or element left out ran as planned.
+  actualHours Json?     @map("actual_hours")
+  /// Why an item ran differently from the plan — shown in the calendar's Planned vs Actual: { "<node id>": "reason" }.
+  /// Teaching time lost to no class at all, item by item: { "<node id>": hours }. It still passes, so the item and
+  /// everything after it move later by that much — unlike an item that simply needed less time.
+  actualLost  Json?     @map("actual_lost")
+  actualNotes Json?     @map("actual_notes")
+  /// Students see it once it's published.
+  published   Boolean   @default(false)
+  updatedById String?   @map("updated_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  course LmsCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@map("lms_calendars")
+}
+
+/// Animation studio — an editable motion-graphics project (made by hand or generated from a topic). The project itself
+/// is `doc`: versioned JSON (scenes, objects, timeline, keyframes, asset and audio references) that the editor and the
+/// exporter both read (src/animation/engine). Its video is made by a render (LmsAnimationRender) and published as an
+/// ordinary I Do video resource (resourceId), so students get the usual viewer, progress and course visibility.
+model LmsAnimation {
+  id             String    @id @default(cuid())
+  collegeId      String    @map("college_id")
+  courseId       String    @map("course_id")
+  /// Where it is meant to go (and goes on publishing): an outline item, its I Do element tab, a folder.
+  nodeId         String?   @map("node_id")
+  element        String?
+  folderId       String?   @map("folder_id")
+  title          String
+  /// MANUAL | AUTO
+  method         String    @default("MANUAL")
+  /// DRAFT | RENDERING | READY (a video of the latest edit exists) | PUBLISHED
+  status         String    @default("DRAFT")
+  aspect         String    @default("16:9")
+  /// The doc's schema version (engine/types.ts DOC_VERSION) — older docs are migrated on read.
+  schemaVersion  Int       @default(2) @map("schema_version")
+  doc            Json
+  durationMs     Int       @default(0) @map("duration_ms")
+  /// Goes up with every save; a save must name the revision it edited (no silent overwrite of another tab's work).
+  revision       Int       @default(1)
+  /// The published I Do video resource.
+  resourceId     String?   @unique @map("resource_id")
+  /// The newest finished render, and the revision it shows.
+  outputKey      String?   @map("output_key")
+  outputSize     Int?      @map("output_size")
+  outputRevision Int?      @map("output_revision")
+  /// What students step through (the step-through player): a frozen copy of doc taken when it's published, so later
+  /// edits don't reach students until it's published again.
+  publishedDoc   Json?     @map("published_doc")
+  publishedAt    DateTime? @map("published_at")
+  /// Generator input and notes (AUTO) — so it can be generated again.
+  generator      Json?
+  /// Copied from (duplicate).
+  sourceId       String?   @map("source_id")
+  createdById    String?   @map("created_by_id")
+  updatedById    String?   @map("updated_by_id")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  course   LmsCourse            @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  node     LmsOutlineNode?      @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  resource LmsResource?         @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  assets   LmsAnimationAsset[]
+  renders  LmsAnimationRender[]
+
+  @@index([collegeId])
+  @@index([courseId, updatedAt])
+  @@map("lms_animations")
+}
+
+/// An uploaded picture or audio clip (narration, recorded or uploaded; music) used by one animation project.
+/// Duplicated projects get their own rows on the same stored file — it is removed only when no row uses it.
+model LmsAnimationAsset {
+  id          String   @id @default(cuid())
+  collegeId   String   @map("college_id")
+  animationId String   @map("animation_id")
+  /// IMAGE | AUDIO
+  kind        String
+  fileKey     String   @map("file_key")
+  fileName    String   @map("file_name")
+  mimeType    String   @map("mime_type")
+  size        Int
+  durationMs  Int?     @map("duration_ms")
+  width       Int?
+  height      Int?
+  /// UPLOAD | RECORDING | TTS
+  source      String   @default("UPLOAD")
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  animation LmsAnimation @relation(fields: [animationId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+  @@index([animationId])
+  @@index([fileKey])
+  @@map("lms_animation_assets")
+}
+
+/// One video export: a persistent queue row (QUEUED → RUNNING → DONE | FAILED | CANCELLED) worked by the render queue
+/// (src/animation/render) one or a few at a time, in a child process, never in the API's own thread.
+model LmsAnimationRender {
+  id              String    @id @default(cuid())
+  collegeId       String    @map("college_id")
+  animationId     String    @map("animation_id")
+  /// The project revision it renders (a snapshot of the doc is taken when it starts).
+  revision        Int
+  status          String    @default("QUEUED")
+  /// 0..1 — frames encoded so far.
+  progress        Float     @default(0)
+  attempts        Int       @default(0)
+  error           String?
+  outputKey       String?   @map("output_key")
+  outputSize      Int?      @map("output_size")
+  durationMs      Int?      @map("duration_ms")
+  width           Int?
+  height          Int?
+  fps             Int?
+  /// Benchmark: wall time, CPU time, peak memory, encoder and settings.
+  stats           Json?
+  cancelRequested Boolean   @default(false) @map("cancel_requested")
+  heartbeatAt     DateTime? @map("heartbeat_at")
+  requestedById   String?   @map("requested_by_id")
+  startedAt       DateTime? @map("started_at")
+  finishedAt      DateTime? @map("finished_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  animation LmsAnimation @relation(fields: [animationId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([collegeId, status])
+  @@index([animationId, createdAt])
+  @@index([outputKey])
+  @@map("lms_animation_renders")
+}

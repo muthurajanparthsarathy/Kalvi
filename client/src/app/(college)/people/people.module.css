@@ -1,0 +1,81 @@
+/* People directory — same vocabulary as the Placement lists: tiles, a wide search with filters below, the table straight on the page. */
+.wrap { --ease-out: cubic-bezier(.2, .7, .2, 1); display: flex; min-height: 0; flex: 1; flex-direction: column; overflow-y: auto; background: white; }
+.content { display: flex; min-width: 0; flex-direction: column; gap: 14px; padding: 20px 24px 24px; }
+.directory { display: flex; min-width: 0; flex-direction: column; gap: 12px; animation: rise .5s var(--ease-out) .2s both; }
+
+/* ── Toolbar: a wide search, "Show filters" and Add person; the filters open on the next row (import and downloads live in Reports) ── */
+.toolbar { display: flex; min-width: 0; align-items: center; gap: 6px; }
+.toolbar .search, .toolbar .search:focus-within { width: auto; min-width: 0; flex: 1 1 auto; }
+.secondary { height: 30px !important; flex-shrink: 0; margin-left: 4px; }
+.primary { height: 30px !important; flex-shrink: 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 1px 2px rgb(23 24 27 / .18), 0 4px 10px -4px rgb(23 24 27 / .35); }
+/* Filters share the row's width, never narrower than their label: batch, degree, department, section, roll number. */
+.filterRow { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 6px; animation: rowIn .2s var(--ease-out) both; }
+.filter { width: auto; min-width: max-content; flex: 1 1 0; }
+
+/* "All 50 on this page are selected · Select all 100 that match" — a slim line over the table */
+.selectLine { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 0 0 8px; padding: 7px 12px; border-radius: 8px; background: var(--color-accent-row); color: var(--color-ink-2); font-size: 12.5px; animation: rowIn .2s var(--ease-out) both; }
+.selectLine button { color: var(--color-link); font-weight: 500; }
+.selectLine button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.selectLine button:disabled { color: var(--color-ink-4); }
+/* "3 people deleted · Undo delete" — red-tinted, for the 15 minutes it can be undone */
+.undoLine { background: var(--color-danger-wash); color: var(--color-ink-2); }
+.undoLine button { color: var(--color-danger); }
+
+/* ── Table: outer edge, rows split by hairlines ── */
+.scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--color-card) transparent; transition: opacity .2s; }
+.fetching { opacity: .6; }
+.table { width: 100%; min-width: 1080px; border: 1px solid var(--color-card); border-collapse: collapse; table-layout: fixed; font-size: 12.5px; text-align: left; }
+.table th { height: 34px; padding: 0 12px; border-bottom: 1px solid var(--color-card); background: var(--color-subtle); color: var(--color-group); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.table td { height: 58px; padding: 8px 12px; border-bottom: 1px solid var(--color-line); color: var(--color-ink-2); vertical-align: middle; }
+.table .index { padding-right: 4px; color: var(--color-ink-4); font-size: 12px; font-variant-numeric: tabular-nums; }
+.table th.index { color: var(--color-group); font-size: 11.5px; }
+.table .check { padding: 0 0 0 14px; }
+.colCheck { width: 40px; }
+.colIndex { width: 52px; }
+.colMenu { width: 56px; }
+
+.row { cursor: pointer; animation: rowIn .4s var(--ease-out) both; }
+.row td { transition: background .15s; }
+.row td:first-child { transition: background .15s, box-shadow .2s var(--ease-out); }
+.row:hover td, .row:focus-within td { background: var(--color-hover); }
+.row:hover td:first-child, .row:focus-within td:first-child { box-shadow: inset 2px 0 0 var(--color-accent); }
+.rowOn td, .rowOn:hover td { background: var(--color-accent-row); }
+.rowInactive .personName, .rowInactive .strong { color: var(--color-ink-3); }
+
+.person { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.personText { display: flex; min-width: 0; flex-direction: column; gap: 1px; line-height: 1.3; }
+.personName { width: fit-content; max-width: 100%; overflow: hidden; color: var(--color-ink); font-size: 13px; font-weight: 600; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.personName:hover { text-decoration: underline; text-decoration-color: var(--color-ink-5); text-underline-offset: 3px; }
+.sub { display: block; overflow: hidden; color: var(--color-ink-4); font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
+.sub code { color: var(--color-ink-3); font-family: var(--font-mono); font-size: 10.5px; }
+.stack { display: flex; min-width: 0; flex-direction: column; gap: 3px; line-height: 1.3; }
+.strong { overflow: hidden; color: var(--color-ink); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.none { color: var(--color-ink-5); }
+.chip { display: inline-flex; max-width: 100%; height: 20px; align-items: center; overflow: hidden; padding: 0 7px; border-radius: 6px; background: var(--color-shell); color: var(--color-ink-2); font-size: 11px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.contact { display: inline-flex; width: fit-content; max-width: 100%; align-items: center; gap: 6px; overflow: hidden; color: var(--color-ink-2); white-space: nowrap; }
+.contact svg { flex-shrink: 0; color: var(--color-ink-5); }
+.contact span { overflow: hidden; text-overflow: ellipsis; }
+.contact:hover { color: var(--color-accent); }
+.contact:hover svg { color: var(--color-accent); }
+.contactSub { font-size: 11.5px; }
+.statusCell { display: flex; align-items: center; gap: 8px; }
+.statusText { overflow: hidden; font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.actionsCell { display: flex; align-items: center; justify-content: flex-end; }
+
+.loading { display: flex; flex-direction: column; border: 1px solid var(--color-card); }
+.skeletonRow { display: flex; height: 58px; align-items: center; gap: 24px; padding: 0 14px; border-bottom: 1px solid var(--color-line); }
+.skeletonRow:last-child { border-bottom: 0; }
+.skeletonText { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 6px; }
+.empty { min-height: 260px; border: 1px dashed var(--color-card); border-radius: 12px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes rowIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .content { gap: 12px; padding: 14px 12px 20px; }
+  .toolbar { flex-wrap: wrap; }
+  .toolbar .search, .toolbar .search:focus-within { flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  .filter { min-width: calc(50% - 3px); }
+}

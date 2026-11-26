@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+dist/
+coverage/
+*.log
+.DS_Store
+.turbo/
+server/uploads/
+
+# Dev sign-ins (password 123): kept on this PC, not in the public repo
+docs/ALL-ACCOUNTS.md

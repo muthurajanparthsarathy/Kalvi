@@ -1,0 +1,19 @@
+# Production-like local run. Uses server/.env (never commit it).
+#   docker compose up --build
+services:
+  server:
+    build: { context: ., dockerfile: server/Dockerfile }
+    env_file: server/.env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+    ports: ['4000:4000']
+    restart: unless-stopped
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+      args: { API_ORIGIN: 'http://server:4000' }
+    ports: ['3000:3000']
+    depends_on: [server]
+    restart: unless-stopped

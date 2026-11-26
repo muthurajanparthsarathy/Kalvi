@@ -1,0 +1,64 @@
+/* Placement → Coding platforms: a card per platform, what stands out, and bar lists. The rest is the Reports page's. */
+.inline { display: contents; }
+.dash { display: flex; min-width: 0; flex-direction: column; gap: 14px; }
+
+/* A card per platform, for viewing only. */
+.sites { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.site { display: flex; min-width: 0; flex-direction: column; align-items: stretch; gap: 6px; padding: 12px; border: 1px solid var(--color-card); border-radius: 12px; background: white; box-shadow: var(--shadow-sheet); }
+.siteHead { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.siteName { min-width: 0; overflow: hidden; color: var(--color-ink); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.siteCount { display: flex; align-items: baseline; gap: 5px; }
+.siteCount b { color: var(--color-ink); font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 24px; }
+.siteCount small { color: var(--color-ink-3); font-size: 12px; }
+.siteMeter { display: block; height: 5px; overflow: hidden; border-radius: 999px; background: var(--color-line-soft); }
+.siteMeter i { display: block; height: 100%; border-radius: 999px; background: var(--color-accent); transition: width .3s; }
+.siteLine { color: var(--color-ink-3); font-size: 11.5px; line-height: 1.35; }
+.siteLine b { color: var(--color-ink-2); font-weight: 600; }
+.siteWarn { color: var(--color-danger); font-size: 11.5px; font-weight: 500; }
+
+/* What stands out. */
+.insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 10px; }
+.insights:empty { display: none; }
+.insight { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; border: 1px solid var(--color-accent-soft); border-radius: 12px; background: var(--color-accent-row); color: var(--color-ink); font-size: 13.5px; line-height: 1.45; }
+.insight b { font-weight: 600; }
+.insight button { color: var(--color-link); font-size: 12.5px; }
+.insight button:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Bars from the same start. */
+.bars { display: flex; min-width: 0; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.bar { display: grid; width: 100%; min-height: 28px; grid-template-columns: minmax(0, 130px) minmax(0, 1fr) 40px; align-items: center; gap: 10px; padding: 2px 6px; border-radius: 7px; color: var(--color-ink-2); font-size: 12.5px; text-align: left; }
+.barButton { cursor: pointer; transition: background .12s; }
+.barButton:hover { background: var(--color-hover); }
+.barName { display: flex; min-width: 0; flex-direction: column; line-height: 1.25; }
+.barName > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barName small { overflow: hidden; color: var(--color-ink-4); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.barTrack { display: flex; min-width: 0; align-items: center; }
+.barTrack i { display: block; height: 8px; border-radius: 4px; transition: width .25s; }
+.bar b { color: var(--color-ink); font-weight: 600; text-align: right; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.span2 { grid-column: span 2; }
+
+/* Student tables: a heading always shows in full; the table scrolls sideways rather than cutting a word. */
+.fullHeads { display: contents; }
+.fullHeads thead [class*='sortLabel'] { min-width: max-content; overflow: visible; text-overflow: clip; }
+
+/* Student analytics: search across the full width, the Show filters button beside it. */
+.toolbar { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.searchFull { width: auto !important; min-width: 0; flex: 1; }
+
+/* A student's problem types and languages. */
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { display: inline-flex; height: 24px; align-items: center; gap: 5px; padding: 0 9px; border-radius: 999px; background: var(--color-wash); color: var(--color-ink-2); font-size: 12px; }
+.chip b { color: var(--color-ink); font-weight: 600; }
+
+@media (max-width: 1280px) {
+  .sites { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .span2 { grid-column: auto; }
+}
+@media (max-width: 620px) {
+  .sites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

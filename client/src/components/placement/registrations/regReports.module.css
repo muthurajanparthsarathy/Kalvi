@@ -1,0 +1,11 @@
+/* Registrations → Reports cells (the reports themselves use placement/reports/reports.module.css). */
+/* Cells */
+.passed { color: var(--color-ink-4); font-size: 11px; font-style: normal; }
+/* Waiting counts amber, confirmed green — the count buttons take the colour too. */
+.warnText, .warnText button { color: var(--color-warn-ink) !important; }
+.okText, .okText button { color: var(--color-ok) !important; }
+.badText { color: var(--color-danger) !important; }
+.statusCell { display: flex; min-width: 0; flex-direction: column; gap: 2px; line-height: 1.35; }
+/* A group's name, with its description wrapping under it rather than widening the column. */
+.groupCell { min-width: 140px; max-width: 210px; }
+.wrap { white-space: normal !important; }

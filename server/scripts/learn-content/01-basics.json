@@ -1,0 +1,62 @@
+{
+  "What is Python": {
+    "intro": "Python is a general-purpose programming language: a way of writing instructions that a computer can carry out. It was created by Guido van Rossum and first released in 1991, and it is now one of the most widely used languages in the world.\n\nPython is known for code that reads almost like plain English. You write your instructions in a file ending in `.py`, and a program called the Python interpreter reads that file and runs it, one line at a time, from top to bottom.\n\nPython is free, open source and runs on Windows, macOS and Linux. The same program works on all three without changes.",
+    "useWhen": [
+      "When you are learning to program for the first time — the rules are simple and the code is easy to read.",
+      "When you want to automate a boring task, such as renaming hundreds of files or filling in a spreadsheet.",
+      "When you work with data — analysing it, cleaning it or drawing charts from it.",
+      "When you build websites, APIs or back-end services (with frameworks such as Django and Flask).",
+      "When you work in artificial intelligence and machine learning, where Python is the main language."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "# a comment: Python ignores everything after #\nstatement\nstatement\n\nif condition:\n    indented statement   # part of the if\nnext statement           # back outside the if",
+      "note": "One instruction per line. Lines that belong to an if, a loop or a function are indented with 4 spaces — no curly braces and no semicolons."
+    },
+    "examples": [
+      {
+        "text": "Show a message on the screen",
+        "code": "print(\"Hello, Python!\")"
+      },
+      {
+        "text": "Use Python as a calculator",
+        "code": "print(12 * 4)      # 48\nprint(2 ** 10)     # 1024\nprint(17 / 5)      # 3.4"
+      },
+      {
+        "text": "Store a value in a variable and use it",
+        "code": "language = \"Python\"\nyear = 1991\nprint(language, \"was released in\", year)"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# A short program that greets a student and works out an age\nname = \"Priya\"\nbirth_year = 2006\ncurrent_year = 2026\n\nage = current_year - birth_year\nprint(\"Hello,\", name)\nprint(\"You are\", age, \"years old\")\n\nif age >= 18:\n    print(\"You can vote.\")\nelse:\n    print(\"You can vote in\", 18 - age, \"years.\")",
+      "output": "Hello, Priya\nYou are 20 years old\nYou can vote.",
+      "note": "No type declarations, no semicolons, no braces: the indentation shows which lines belong to the if and the else."
+    },
+    "notes": [
+      "Python is an interpreted language: you run the source file directly, with no separate compile step.",
+      "Python is case-sensitive — `print` works, but `Print` and `PRINT` do not.",
+      "Indentation is part of the language. Lines in the same block must line up exactly.",
+      "There are two versions in history: Python 2 (retired in 2020) and Python 3. Always use Python 3.",
+      "The name comes from the comedy show \"Monty Python's Flying Circus\", not from the snake."
+    ],
+    "summary": [
+      "Python is a free, general-purpose, interpreted programming language created by Guido van Rossum in 1991.",
+      "Programs are saved in .py files and run line by line by the Python interpreter.",
+      "Its simple, readable syntax uses indentation instead of braces.",
+      "It is used for automation, data analysis, web development, AI and much more."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the name and the birth year, then run it again",
+        "lang": "Python",
+        "code": "name = \"Priya\"\nbirth_year = 2006\ncurrent_year = 2026\n\nage = current_year - birth_year\nprint(\"Hello,\", name)\nprint(\"You are\", age, \"years old\")"
+      },
+      {
+        "task": "Use Python as a calculator — try your own numbers",
+        "lang": "",
+        "code": "print(15 + 27)\nprint(100 - 58)\nprint(6 * 7)\nprint(2 ** 8)\nprint(22 / 7)"
+      }
+    ]
+  }
+}

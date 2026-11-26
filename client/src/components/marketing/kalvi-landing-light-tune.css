@@ -1,0 +1,73 @@
+/* Theme toggle (both themes) */
+.k-theme-toggle{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:999px;border:1px solid #ffffff1c;background:#ffffff08;color:#e6e2ef;cursor:pointer;overflow:hidden;transition:background .25s,border-color .25s,transform .25s,color .25s}
+.k-theme-toggle:hover{background:#ffffff12;border-color:#c3b5ff55;transform:rotate(-12deg)}
+.k-theme-toggle:active{transform:scale(.92)}
+.k-theme-icon{grid-area:1/1;display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.k-theme-sun{transform:translateY(0) rotate(0);opacity:1;color:#f1c97d}
+.k-theme-moon{transform:translateY(220%) rotate(-60deg);opacity:0}
+.k-site[data-theme=light] .k-theme-sun{transform:translateY(-220%) rotate(90deg);opacity:0}
+.k-site[data-theme=light] .k-theme-moon{transform:translateY(0) rotate(0);opacity:1;color:#4f31cf}
+.k-site[data-theme=light] .k-theme-toggle{border-color:#1c163424;background:#fff;box-shadow:0 1px 2px #2e245c14,0 4px 14px #2e245c0f}
+.k-site[data-theme=light] .k-theme-toggle:hover{border-color:#4f31cf55;background:#f3f0ff}
+
+/* Smooth cross-fade while switching themes */
+html.k-theme-switching .k-site,html.k-theme-switching .k-site *,html.k-theme-switching .k-site *:before,html.k-theme-switching .k-site *:after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease,box-shadow .45s ease!important}
+@media (prefers-reduced-motion:reduce){html.k-theme-switching .k-site *{transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+html.k-theme-instant .k-site *,html.k-theme-instant .k-site *:before,html.k-theme-instant .k-site *:after{transition:none!important}
+html.k-pref-light body{background:#f7f6fb}
+html.k-pref-light .k-site:not([data-theme=light]){visibility:hidden}
+
+/* ---------- Light theme hand tweaks ---------- */
+html:has(.k-site[data-theme=light]){color-scheme:light}
+body:has(.k-site[data-theme=light]){background:#f7f6fb}
+.k-site[data-theme=light]{--k-bg:#f7f6fb;--k-text:#16131f;--k-muted:#5d5a6c;--k-line:#1c16341a}
+.k-site[data-theme=light] p{color:var(--k-muted)}
+.k-site[data-theme=light] ::selection{background:#4f31cf;color:#fff}
+.k-site[data-theme=light] .k-header{background:#f7f6fbd9;border-bottom-color:#1c163414;box-shadow:0 1px 0 #ffffff inset}
+.k-site[data-theme=light] .k-nav-links a{color:#4a4659}
+.k-site[data-theme=light] .k-nav-links a:hover{color:#16131f}
+
+/* buttons */
+.k-site[data-theme=light] .k-button{background:linear-gradient(180deg,#5b3be0,#4a2cc7);border-color:#4326bb;color:#fff!important;box-shadow:0 1px 0 #ffffff40 inset,0 6px 18px #4f31cf38,0 1px 2px #2e245c26}
+.k-site[data-theme=light] .k-button:hover{background:linear-gradient(180deg,#6646ea,#5233d4);box-shadow:0 1px 0 #ffffff40 inset,0 10px 28px #4f31cf4d,0 1px 2px #2e245c26}
+.k-site[data-theme=light] .k-button-ghost{background:#fff;border-color:#1c163422;color:#221d33!important;box-shadow:0 1px 2px #2e245c14}
+.k-site[data-theme=light] .k-button-ghost:hover{background:#fff;border-color:#4f31cf55}
+
+/* hero */
+.k-site[data-theme=light] .k-hero:before{background:radial-gradient(ellipse at 50% 40%,#b9a6ff4d,transparent 60%),radial-gradient(ellipse at 85% 75%,#9ad7ff33,transparent 55%),radial-gradient(ellipse at 15% 80%,#ffd2a833,transparent 50%)}
+.k-site[data-theme=light] .k-hero-grid{background-image:linear-gradient(#3c2c9414 1px,transparent 1px),linear-gradient(90deg,#3c2c9414 1px,transparent 1px)}
+.k-site[data-theme=light] .k-hero h1{color:#14111d}
+.k-site[data-theme=light] .k-hero h1>span{background:linear-gradient(100deg,#4527c9 5%,#7b4dff 45%,#c04fd0 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k-site[data-theme=light] .k-announcement{background:#fff;border-color:#4f31cf2e;box-shadow:0 2px 10px #2e245c0f;color:#4a3d86!important}
+.k-site[data-theme=light] .k-announcement>span:last-child{background:#efeaff;color:#4326bb}
+
+/* elevated surfaces get a white card + soft shadow instead of a dark panel */
+.k-site[data-theme=light] .k-campus-window,
+.k-site[data-theme=light] .k-feature-card,
+.k-site[data-theme=light] .k-course-card,
+.k-site[data-theme=light] .k-coding-demo,
+.k-site[data-theme=light] .k-placement-preview:not(.k-placement-compact),
+.k-site[data-theme=light] .k-core-visual{box-shadow:0 1px 2px #2e245c0d,0 12px 40px -12px #2e245c26}
+.k-site[data-theme=light] .k-campus-window{box-shadow:0 2px 4px #2e245c0f,0 30px 80px -20px #3b2a8a40,0 0 0 1px #1c163412}
+.k-site[data-theme=light] .k-floating-label{background:#ffffffeb;border-color:#1c163414;box-shadow:0 10px 30px -8px #2e245c33;color:#1d1a29}
+.k-site[data-theme=light] .k-product-aura{opacity:.55}
+
+/* the code editor stays dark: it reads as a real IDE in both themes */
+/* (the generator skips editor rules, so they keep their dark styles; only inherited text needs a base colour) */
+.k-site[data-theme=light] .k-editor{color:#e9e6f2;box-shadow:0 18px 50px -18px #1a12405c}
+.k-site[data-theme=light] .k-coding-demo>.k-editor{box-shadow:none}
+
+/* accents passed inline from the components (Tag colours) */
+.k-site[data-theme=light] .k-eyebrow[style]{filter:brightness(.55) saturate(1.6)}
+
+/* final call to action */
+.k-site[data-theme=light] .k-final-section{background:radial-gradient(ellipse at 50% 60%,#c9b9ff40,transparent 60%)}
+.k-site[data-theme=light] .k-footer{background:#efedf6;border-top-color:#1c163414}
+
+/* file badges: a visible page edge on light backgrounds */
+.k-site[data-theme=light] .kr-badge i{background:#fff}
+.k-site[data-theme=light] .kr-badge i:after{background:#e2deea}
+.k-site[data-theme=light] .kr-badge{filter:drop-shadow(0 0 .5px #2e245c66) drop-shadow(0 3px 6px #2e245c26)}

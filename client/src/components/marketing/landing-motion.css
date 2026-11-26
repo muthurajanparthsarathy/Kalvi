@@ -1,0 +1,5 @@
+/* Lenis drives the scrolling; the browser's own smooth scroll would fight it */
+html.lenis:has(.k-site){scroll-behavior:auto}
+/* reading progress under the header */
+.k-scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#8b6cff,#c084fc 55%,#7fc6ff);box-shadow:0 0 12px #a18bff80;pointer-events:none}
+.k-site[data-theme=light] .k-scroll-progress{background:linear-gradient(90deg,#4f31cf,#a03fd8 55%,#2f80ed);box-shadow:none}

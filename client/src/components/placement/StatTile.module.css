@@ -1,0 +1,61 @@
+/* Overview tiles — colour icon, label over number, share ring; app type scale (12px label · 20px/600 value). */
+.row { --ease-out: cubic-bezier(.2, .7, .2, 1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tile {
+  --tone: 29 93 82; --ease-out: cubic-bezier(.2, .7, .2, 1);
+  position: relative; isolation: isolate; display: flex; height: 58px; min-width: 0; align-items: center; gap: 11px; overflow: hidden;
+  padding: 0 12px; border: 1px solid var(--color-card); border-radius: 12px; background: white; box-shadow: 0 1px 2px rgb(23 24 27 / .04);
+  text-align: left; animation: rise .5s var(--ease-out) both; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .2s, background-color .2s;
+}
+/* A faint wash of the tile's colour in the corner. */
+.tile::before {
+  content: ''; position: absolute; top: -40px; right: -30px; z-index: -1; width: 120px; height: 120px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(var(--tone) / .10), transparent 70%); transition: transform .4s var(--ease-out);
+}
+.tile:hover { transform: translateY(-1px); border-color: rgb(var(--tone) / .28); box-shadow: 0 8px 20px -12px rgb(var(--tone) / .45); }
+.tile:hover::before { transform: scale(1.25); }
+.clickable { cursor: pointer; }
+.active { border-color: rgb(var(--tone) / .55); background: rgb(var(--tone) / .05); box-shadow: 0 0 0 3px rgb(var(--tone) / .12); }
+.orange { --tone: 181 96 42; --tone-deep: 150 74 28; }
+.indigo { --tone: 74 88 184; --tone-deep: 55 66 150; }
+.cyan { --tone: 44 122 138; --tone-deep: 30 96 110; }
+.teal { --tone: 29 93 82; --tone-deep: 19 70 61; }
+.green { --tone: 47 122 77; --tone-deep: 33 92 57; }
+.slate { --tone: 107 111 118; --tone-deep: 75 79 86; }
+.icon {
+  display: inline-flex; width: 32px; height: 32px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 9px; color: white;
+  background: linear-gradient(180deg, rgb(var(--tone)), rgb(var(--tone-deep, var(--tone))));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 1px 2px rgb(var(--tone) / .3), 0 6px 12px -6px rgb(var(--tone) / .6);
+  transition: transform .3s var(--ease-out);
+}
+.tile:hover .icon { transform: scale(1.05); }
+.text { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 1px; }
+.label { overflow: hidden; color: var(--color-ink-3); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.value { color: var(--color-ink); font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 24px; }
+.teal .value { color: var(--color-accent); }
+.valueRow { display: flex; min-width: 0; align-items: baseline; gap: 7px; }
+.meta { min-width: 0; overflow: hidden; color: var(--color-ink-4); font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
+.skeleton { border-radius: 5px; }
+.ring { position: relative; display: inline-flex; width: 38px; height: 38px; flex-shrink: 0; align-items: center; justify-content: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.track { fill: none; stroke: rgb(var(--tone) / .12); stroke-width: 3; }
+.fill { fill: none; stroke: rgb(var(--tone)); stroke-width: 3; stroke-linecap: round; }
+.ring > span { color: rgb(var(--tone-deep, var(--tone))); font-size: 10px; font-weight: 600; letter-spacing: -.02em; }
+
+/* A narrow tile keeps its label whole: the note beside the number goes (the ring's tooltip still tells the share). */
+.tile { container-type: inline-size; }
+@container (max-width: 200px) {
+  .meta { display: none; }
+  .icon { width: 28px; height: 28px; }
+  .ring { width: 32px; height: 32px; }
+  .ring > span { font-size: 9px; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1060px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .row { gap: 8px; }
+  .tile { gap: 8px; padding: 0 8px; }
+  .ring { width: 32px; height: 32px; }
+  .ring > span { font-size: 9px; }
+}

@@ -1,0 +1,92 @@
+/* Placement → Registrations: tiles, an open filter row, then the class table — straight on the page. */
+.content { --ease-out: cubic-bezier(.2, .7, .2, 1); display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 28px; }
+
+/* Filters share the row's width (never narrower than their label), in our order: status, batch, degree, department,
+   section, roll number; the view switch sits right after them. */
+.filters { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filter { width: auto; min-width: max-content; flex: 1 1 0; }
+/* Student list: a wide search, "Show filters" and the view switch on one row; the filters open on the next. */
+.toolbar { display: flex; min-width: 0; align-items: center; gap: 6px; }
+.toolbar .searchWide, .toolbar .searchWide:focus-within { width: auto; min-width: 0; flex: 1 1 auto; }
+.filterRow { animation: rowIn .2s var(--ease-out) both; }
+/* "Student-wise list" ⇄ "Class-wise summary": a view switch, not a filter — dashed while it offers the other view. */
+.viewToggle {
+  display: inline-flex; height: 30px; flex-shrink: 0; align-items: center; gap: 6px; padding: 0 10px; border: 1px dashed var(--color-control-hover); border-radius: 8px;
+  background: white; color: var(--color-ink-2); font-size: 12.5px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+}
+.viewToggle svg { color: var(--color-ink-4); }
+.viewToggle:hover { border-color: var(--color-ink-5); background: var(--color-hover); color: var(--color-ink); }
+.viewToggle:focus-visible { box-shadow: var(--shadow-focus); outline: none; }
+.viewToggleBack { border-style: solid; border-color: var(--color-control); }
+.viewToggleBack svg { color: var(--color-ink-3); }
+
+/* Counts are round pills coloured by stage — green done, amber waiting, grey not registered — and open the
+   matching students; a zero is plain grey text. */
+.count {
+  display: inline-flex; min-width: 34px; justify-content: center; padding: 2px 8px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; transition: box-shadow .15s;
+}
+.count:focus-visible { box-shadow: var(--shadow-focus); outline: none; }
+.countOk { background: var(--color-accent-wash); color: var(--color-accent-ink); }
+.countOk:hover { box-shadow: 0 0 0 1px white, 0 0 0 3px rgb(29 93 82 / .3); }
+.countWarn { background: var(--color-warn-wash); color: var(--color-warn-ink); }
+.countWarn:hover { box-shadow: 0 0 0 1px white, 0 0 0 3px rgb(178 107 0 / .3); }
+.countMuted { background: var(--color-shell); color: var(--color-ink-2); }
+.countMuted:hover { box-shadow: 0 0 0 1px white, 0 0 0 3px var(--color-control-hover); }
+.zero { color: var(--color-ink-5); font-variant-numeric: tabular-nums; }
+/* The class table: batch, degree and department merge down their rows with lines around them (as before). */
+.scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--color-card) transparent; }
+.table { --rule: #d6d3cc; --rule-soft: var(--color-card); width: 100%; min-width: 980px; border: 1px solid var(--rule); border-collapse: collapse; font-size: 13px; text-align: center; }
+.table th { padding: 7px 10px; border-bottom: 1px solid var(--rule); background: var(--color-subtle); color: var(--color-group); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.table .band { padding: 6px 10px 5px; border-bottom-color: var(--rule-soft); color: var(--color-ink-2); font-weight: 600; }
+.table td { padding: 8px 10px; border-bottom: 1px solid var(--rule-soft); color: var(--color-ink-2); vertical-align: middle; }
+.table .line { border-right: 1px solid var(--rule-soft); }
+.table th.line { border-right-color: var(--rule); }
+/* The student list's tick column (staff send notifications to the ticked students). */
+.table .check { width: 40px; padding-left: 14px; padding-right: 0; text-align: center; }
+.picked td { background: var(--color-accent-row); }
+.table .sno { width: 52px; border-right: 1px solid var(--rule-soft); color: var(--color-ink-4); font-size: 12px; font-variant-numeric: tabular-nums; }
+.table th.sno { border-right-color: var(--rule); color: var(--color-group); font-size: 11.5px; }
+.merged { background: white; color: var(--color-ink); font-weight: 500; }
+.row { animation: rowIn .35s var(--ease-out) both; }
+.row td { transition: background .15s; }
+.row:hover td:not(.merged) { background: var(--color-hover); }
+.row:hover .sno { box-shadow: inset 2px 0 0 var(--color-accent); }
+.batch { color: var(--color-ink); font-family: var(--font-mono); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.link { color: var(--color-link); font-weight: 500; cursor: pointer; }
+.link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.link:focus-visible { border-radius: 3px; box-shadow: var(--shadow-focus); outline: none; }
+.paren { color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+.table tfoot td { padding: 9px 10px; border-top: 1px solid var(--rule); border-bottom: 0; background: var(--color-subtle); color: var(--color-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.passed { display: block; width: fit-content; margin: 3px auto 0; padding: 0 6px; border-radius: 5px; background: var(--color-wash); color: var(--color-ink-3); font-size: 10.5px; font-style: normal; font-weight: 500; line-height: 16px; }
+/* The student list: a plain table — one row per student, no merged groups, left-aligned, only the outer lines.
+   A stage reads as a pill in the count colours. */
+.students { min-width: 1000px; text-align: left; }
+.students td { padding-top: 7px; padding-bottom: 7px; white-space: nowrap; }
+.students .sno { text-align: center; }
+.students .batch { color: var(--color-ink-2); font-weight: 400; }
+.headPair { display: inline-flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+.headPair small { color: var(--color-ink-4); font-size: 10.5px; font-weight: 400; }
+.passedInline { margin-left: 6px; padding: 0 6px; border-radius: 5px; background: var(--color-wash); color: var(--color-ink-3); font-size: 10.5px; font-style: normal; font-weight: 500; line-height: 16px; }
+.pill { display: inline-flex; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 17px; white-space: nowrap; }
+.docs { display: block; margin-top: 3px; color: var(--color-ink-4); font-size: 11px; white-space: nowrap; }
+/* Action: "Verify / reject" or "Confirm / reject" is the one highlighted button (black, with a soft lift); "View" stays quiet. */
+.table .action { width: 1%; padding-right: 12px; white-space: nowrap; }
+.act { box-shadow: 0 1px 2px rgb(23 24 27 / .18), 0 2px 6px -2px rgb(23 24 27 / .25); }
+.act:hover { box-shadow: 0 2px 4px rgb(23 24 27 / .2), 0 4px 10px -3px rgb(23 24 27 / .3); }
+.act svg { color: white; }
+.view { padding-inline: 8px; color: var(--color-ink-3); }
+.view:hover { color: var(--color-ink); }
+.view svg { color: var(--color-ink-4); }
+/* New filters load over the old table, which dims slightly meanwhile. */
+.refreshing { opacity: .6; transition: opacity .2s; }
+.empty { min-height: 220px; border: 1px dashed var(--color-card); border-radius: 12px; }
+.note { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: var(--color-ink-4); font-size: 12px; line-height: 1.5; }
+.note svg { flex-shrink: 0; margin-top: 3px; }
+
+@keyframes rowIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .content { padding: 14px 12px 20px; }
+  .filter { max-width: none; flex: 1 1 calc(50% - 3px); }
+}

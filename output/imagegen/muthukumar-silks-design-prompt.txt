@@ -1,0 +1,30 @@
+Generation mode: built-in image_gen tool.
+
+Use case: ads-marketing.
+Asset type: finished single-sided Tamil recruitment pamphlet for a silk saree retail shop, suitable for physical distribution and WhatsApp.
+Primary request: create one exceptionally neat, attractive, crisp, professionally typeset Tamil job vacancy flyer. This must be the actual flat artwork, filling the entire image, not a mockup or photograph of a poster.
+Format: portrait ISO A5 aspect ratio 148:210, high-resolution output ideally 2480 by 3508 pixels. Clean edges, comfortable print-safe margins, excellent typographic clarity.
+Art direction: premium local Tamil silk retail advertising. Deep rich burgundy/maroon, warm ivory, restrained turmeric gold accents. Strong visual hierarchy, generous breathing room, clean modern Tamil typography with correctly formed Tamil glyphs. Bold flat color and crisp edges. Subtle silk weave or restrained fine gold textile border in the outer margins only. Make this visually striking and polished rather than crowded. A small tasteful photographic-quality arrangement of folded jewel-tone silk sarees with gold zari may occupy a limited area; it must support, never obscure, the recruitment content. No models or people. No invented logo, use the store name as a beautiful typographic wordmark.
+Layout direction:
+1. Elegant store wordmark at the top, on a light field or with strong legibility, location directly below.
+2. Dominant high-contrast headline in enormous bold Tamil type: ஆட்கள் தேவை! This must be visible instantly from a distance.
+3. Clear role/subheading beneath, then a short requirement line.
+4. A large clean salary feature panel in the central area, with the numeric salary very bold and instantly readable.
+5. Two compact benefit lines with restrained check icons, good spacing.
+6. Strong dark footer/contact panel with a short Tamil call-to-action and both phone numbers in very large clean Western digits. Each complete 10-digit phone number on its own line or with adequate space, never cramped.
+Text: render ONLY the following copy, verbatim, without misspellings, omissions, duplication, extra English labels, invented job benefits or other information. Arrange intelligently with balanced line breaks:
+"V. முத்துக்குமார் சில்க்ஸ்"
+"சின்னமனூர்"
+"ஆட்கள் தேவை!"
+"பட்டுச் சேலை விற்பனைப் பிரிவு"
+"அனுபவமுள்ள ஆண் / பெண்"
+"விற்பனையாளர்கள் தேவை"
+"மாதச் சம்பளம்"
+"₹12,000 - ₹18,000"
+"அனுபவத்திற்கேற்ப சம்பளம் வழங்கப்படும்"
+"ஊக்கத்தொகை மற்றும் இதர சலுகைகள் உண்டு"
+"உடனே தொடர்பு கொள்ளுங்கள்"
+"9080711511"
+"9443718651"
+Accuracy constraints: the business name is exactly V. முத்துக்குமார் சில்க்ஸ்; town is exactly சின்னமனூர். The salary is twelve thousand to eighteen thousand rupees per month, not eighteen hundred. Contacts must be exactly 9080711511 and 9443718651. Keep Tamil spelling immaculate. Avoid extra promises about food, accommodation, leave, hours, education, freshers, age, or address. No QR code, no watermark. The final piece should feel clean, friendly, authoritative, premium and easy to read in one glance.
+

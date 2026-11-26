@@ -1,0 +1,74 @@
+/* Placement → Drives (staff): overview tiles, filter row, the drives table straight on the page. */
+.wrap { --ease-out: cubic-bezier(.2, .7, .2, 1); display: flex; min-height: 0; flex: 1; flex-direction: column; overflow-y: auto; }
+.content { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 24px; }
+.directory { display: flex; min-width: 0; flex-direction: column; gap: 12px; animation: rise .5s var(--ease-out) .2s both; }
+/* Search on the left, Add drive always on the right (any width); the filters on their own row below. */
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.toolbar .search { min-width: 0; flex: 1 1 auto; max-width: 420px; }
+.filters { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filter { width: 128px; }
+.filterWide { width: 150px; }
+.sortSelect { width: 158px; }
+.addButton { height: 30px; flex-shrink: 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 1px 2px rgb(23 24 27 / .18), 0 4px 10px -4px rgb(23 24 27 / .35); }
+
+/* ── Table: outer edge, rows split by hairlines ── */
+.scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--color-card) transparent; }
+.table { width: 100%; min-width: 960px; border: 1px solid var(--color-card); border-collapse: collapse; table-layout: fixed; font-size: 12.5px; text-align: left; }
+.colIndex { width: 48px; }
+.colDrive { width: auto; }
+.colDate { width: 146px; }
+.colRole { width: 17%; }
+.colStatus { width: 108px; }
+.colCandidates { width: 132px; }
+.colActions { width: 150px; }
+.table th { height: 34px; padding: 0 12px; border-bottom: 1px solid var(--color-card); background: var(--color-subtle); color: var(--color-group); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.table td { height: 58px; padding: 8px 12px; border-bottom: 1px solid var(--color-line); color: var(--color-ink-2); vertical-align: middle; }
+.table .index { padding-right: 4px; color: var(--color-ink-4); font-size: 12px; font-variant-numeric: tabular-nums; }
+.table th.index { color: var(--color-group); font-size: 11.5px; }
+.table .num { text-align: right; }
+.table .actionsHead { text-align: center; }
+
+.row { cursor: pointer; animation: rowIn .4s var(--ease-out) both; }
+.row td { transition: background .15s; }
+.row td:first-child { transition: background .15s, box-shadow .2s var(--ease-out); }
+.row:hover td, .row:focus-within td { background: var(--color-hover); }
+.row:hover td:first-child, .row:focus-within td:first-child { box-shadow: inset 2px 0 0 var(--color-accent); }
+
+.driveCell { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.driveText { display: flex; min-width: 0; flex-direction: column; gap: 1px; }
+.driveName { width: fit-content; max-width: 100%; overflow: hidden; color: var(--color-ink); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.driveName:hover { text-decoration: underline; text-decoration-color: var(--color-ink-5); text-underline-offset: 3px; }
+/* Start / End on two lines, the label muted in front. */
+.location { display: flex; min-width: 0; align-items: baseline; gap: 6px; overflow: hidden; color: var(--color-ink-2); font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
+.location i { flex-shrink: 0; color: var(--color-ink-4); font-size: 11px; font-style: normal; }
+.dates { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dates span { display: flex; align-items: baseline; gap: 6px; color: var(--color-ink-2); }
+.dates i { width: 30px; color: var(--color-ink-4); font-size: 11px; font-style: normal; }
+.roles { display: flex; min-width: 0; align-items: center; gap: 6px; }
+.role { display: -webkit-box; overflow: hidden; color: var(--color-ink); font-weight: 500; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.moreRoles { flex-shrink: 0; padding: 0 6px; border-radius: 5px; background: var(--color-shell); color: var(--color-ink-3); font-size: 11px; font-weight: 500; line-height: 18px; }
+.none { color: var(--color-ink-5); }
+/* Candidates: Eligible over Approved, labelled; zero muted, others in their colour. */
+.counts { display: flex; flex-direction: column; gap: 3px; }
+.count { display: flex; min-width: 0; align-items: baseline; justify-content: space-between; gap: 6px; color: var(--color-ink); }
+.count i { overflow: hidden; color: var(--color-ink-4); font-size: 11px; font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+.count b { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.countZero b { color: var(--color-ink-5); font-weight: 400; }
+.countOk b { color: var(--color-ok); }
+
+.actionsCell { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.actionsCell > * { flex-shrink: 0; }
+
+.loading { display: flex; flex-direction: column; border: 1px solid var(--color-card); }
+.skeletonRow { display: flex; height: 58px; align-items: center; gap: 24px; padding: 0 12px; border-bottom: 1px solid var(--color-line); }
+.skeletonRow:last-child { border-bottom: 0; }
+.skeletonText { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 6px; }
+.empty { min-height: 260px; border: 1px dashed var(--color-card); border-radius: 12px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes rowIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 600px) {
+  .content { gap: 12px; padding: 14px 12px 20px; }
+  .filter, .filterWide, .sortSelect { width: calc(50% - 3px); }
+}

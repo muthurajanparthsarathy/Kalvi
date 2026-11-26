@@ -1,0 +1,241 @@
+[
+  {
+    "module": "Strings",
+    "title": "Strings — coding practice",
+    "graded": true,
+    "instructions": "Three programs on indexing, slicing and string methods. Run tests to check your code, then submit. Marked automatically from the test cases.",
+    "questions": [
+      {
+        "title": "Reverse and compare",
+        "prompt": "Read a word. Print the word reversed on the first line. On the second line print Palindrome if the word reads the same both ways (ignoring upper and lower case), otherwise print Not palindrome.\n\nExample: Level → leveL, then Palindrome",
+        "starter": "word = input()\n",
+        "constraints": ["1 ≤ length of the word ≤ 100", "The word has letters only"],
+        "hints": ["word[::-1] gives the word backwards.", "Compare word.lower() with its reverse in lower case."],
+        "solution": "word = input()\nrev = word[::-1]\nprint(rev)\nprint('Palindrome' if word.lower() == rev.lower() else 'Not palindrome')\n",
+        "tests": [
+          { "input": "Level", "output": "leveL\nPalindrome", "sample": true },
+          { "input": "python", "output": "nohtyp\nNot palindrome", "sample": true },
+          { "input": "Madam", "output": "madaM\nPalindrome", "hidden": true },
+          { "input": "a", "output": "a\nPalindrome", "hidden": true }
+        ]
+      },
+      {
+        "title": "Count the vowels",
+        "prompt": "Read a line of text. Print how many vowels (a, e, i, o, u — upper or lower case) it has.\n\nExample: Hello World → 3",
+        "starter": "text = input()\n",
+        "constraints": ["The line may have spaces and punctuation", "1 ≤ length ≤ 200"],
+        "hints": ["Loop over text.lower() and check each letter with: ch in 'aeiou'"],
+        "solution": "text = input()\nprint(sum(1 for ch in text.lower() if ch in 'aeiou'))\n",
+        "tests": [
+          { "input": "Hello World", "output": "3", "sample": true },
+          { "input": "Python", "output": "1", "sample": true },
+          { "input": "AEIOU aeiou", "output": "10", "hidden": true },
+          { "input": "rhythm", "output": "0", "hidden": true }
+        ]
+      },
+      {
+        "title": "Initials and title case",
+        "prompt": "Read a full name (two or more words). On the first line print the name in title case. On the second line print the initials in capitals, joined with dots.\n\nExample: ravi kumar sharma → Ravi Kumar Sharma, then R.K.S",
+        "starter": "name = input()\n",
+        "constraints": ["Words are separated by single spaces"],
+        "hints": ["name.title() capitalises each word.", "name.split() gives the words; take word[0] from each and join them with '.'."],
+        "solution": "name = input()\nprint(name.title())\nprint('.'.join(w[0].upper() for w in name.split()))\n",
+        "tests": [
+          { "input": "ravi kumar sharma", "output": "Ravi Kumar Sharma\nR.K.S", "sample": true },
+          { "input": "asha devi", "output": "Asha Devi\nA.D", "sample": true },
+          { "input": "JOHN ronald reuel tolkien", "output": "John Ronald Reuel Tolkien\nJ.R.R.T", "hidden": true }
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Lists",
+    "title": "Lists — coding practice",
+    "graded": true,
+    "instructions": "Three programs on creating lists, list methods and list comprehensions. Run tests to check your code, then submit. Marked automatically from the test cases.",
+    "questions": [
+      {
+        "title": "Largest, smallest and average",
+        "prompt": "Read numbers on one line, separated by spaces. Print the largest, the smallest and the average (rounded to 2 decimal places), each on its own line.\n\nExample: 4 9 1 6 → 9, 1, 5.0",
+        "starter": "nums = list(map(int, input().split()))\n",
+        "constraints": ["At least one number", "Numbers are whole numbers"],
+        "hints": ["max(), min(), sum() and len() all work on a list.", "round(value, 2) rounds to 2 places."],
+        "solution": "nums = list(map(int, input().split()))\nprint(max(nums))\nprint(min(nums))\nprint(round(sum(nums) / len(nums), 2))\n",
+        "tests": [
+          { "input": "4 9 1 6", "output": "9\n1\n5.0", "sample": true },
+          { "input": "10 20 30", "output": "30\n10\n20.0", "sample": true },
+          { "input": "7", "output": "7\n7\n7.0", "hidden": true },
+          { "input": "-3 5 2 -8", "output": "5\n-8\n-1.0", "hidden": true }
+        ]
+      },
+      {
+        "title": "Squares of the even numbers",
+        "prompt": "Read numbers on one line, separated by spaces. Using a list comprehension, make a list of the squares of only the even numbers, and print that list.\n\nExample: 1 2 3 4 5 6 → [4, 16, 36]",
+        "starter": "nums = list(map(int, input().split()))\n",
+        "constraints": ["Keep the numbers in the order they were given"],
+        "hints": ["[n * n for n in nums if n % 2 == 0]"],
+        "solution": "nums = list(map(int, input().split()))\nprint([n * n for n in nums if n % 2 == 0])\n",
+        "tests": [
+          { "input": "1 2 3 4 5 6", "output": "[4, 16, 36]", "sample": true },
+          { "input": "1 3 5", "output": "[]", "sample": true },
+          { "input": "10 -2 7 0", "output": "[100, 4, 0]", "hidden": true }
+        ]
+      },
+      {
+        "title": "Second largest",
+        "prompt": "Read numbers on one line, separated by spaces. Print the second largest different value. If there is no second value (all numbers are the same), print None.\n\nExample: 5 1 9 9 3 → 5",
+        "starter": "nums = list(map(int, input().split()))\n",
+        "constraints": ["At least one number"],
+        "hints": ["sorted(set(nums)) gives the different values in order.", "The second largest is the one before the last."],
+        "solution": "nums = list(map(int, input().split()))\nvalues = sorted(set(nums))\nprint(values[-2] if len(values) > 1 else None)\n",
+        "tests": [
+          { "input": "5 1 9 9 3", "output": "5", "sample": true },
+          { "input": "4 4 4", "output": "None", "sample": true },
+          { "input": "12 45 2 41 45", "output": "41", "hidden": true },
+          { "input": "-1 -7", "output": "-7", "hidden": true }
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Tuples",
+    "title": "Tuples — coding practice",
+    "graded": false,
+    "instructions": "Practice — not graded. Three programs on creating tuples, packing and unpacking. Run tests as often as you like, then submit.",
+    "questions": [
+      {
+        "title": "Swap with unpacking",
+        "prompt": "Read two words on one line. Swap them using tuple unpacking (a, b = b, a) and print them, separated by a space.\n\nExample: left right → right left",
+        "starter": "a, b = input().split()\n",
+        "constraints": ["Exactly two words"],
+        "hints": ["a, b = b, a swaps two values in one line."],
+        "solution": "a, b = input().split()\na, b = b, a\nprint(a, b)\n",
+        "tests": [
+          { "input": "left right", "output": "right left", "sample": true },
+          { "input": "10 20", "output": "20 10", "sample": true },
+          { "input": "x y", "output": "y x", "hidden": true }
+        ]
+      },
+      {
+        "title": "Min and max as a tuple",
+        "prompt": "Write a function min_max(nums) that returns a tuple (smallest, largest). Read numbers on one line, call the function, unpack the result into two names and print: Min: <smallest>, Max: <largest>\n\nExample: 3 8 1 5 → Min: 1, Max: 8",
+        "starter": "def min_max(nums):\n    # return a tuple (smallest, largest)\n    pass\n\nnums = list(map(int, input().split()))\n",
+        "constraints": ["At least one number"],
+        "hints": ["return min(nums), max(nums) returns a tuple.", "low, high = min_max(nums)"],
+        "solution": "def min_max(nums):\n    return min(nums), max(nums)\n\nnums = list(map(int, input().split()))\nlow, high = min_max(nums)\nprint(f'Min: {low}, Max: {high}')\n",
+        "tests": [
+          { "input": "3 8 1 5", "output": "Min: 1, Max: 8", "sample": true },
+          { "input": "42", "output": "Min: 42, Max: 42", "sample": true },
+          { "input": "-5 0 5", "output": "Min: -5, Max: 5", "hidden": true }
+        ]
+      },
+      {
+        "title": "Count in a tuple",
+        "prompt": "Read numbers on the first line and turn them into a tuple. Read one number on the second line. Print how many times it appears in the tuple, then the position (index) of its first appearance — or -1 if it is not there.\n\nExample: 1 2 3 2 2 and 2 → 3, then 1",
+        "starter": "values = tuple(map(int, input().split()))\ntarget = int(input())\n",
+        "constraints": ["Use the tuple methods count() and index()"],
+        "hints": ["values.count(target)", "values.index(target) — but only if target in values."],
+        "solution": "values = tuple(map(int, input().split()))\ntarget = int(input())\nprint(values.count(target))\nprint(values.index(target) if target in values else -1)\n",
+        "tests": [
+          { "input": "1 2 3 2 2\n2", "output": "3\n1", "sample": true },
+          { "input": "5 6 7\n9", "output": "0\n-1", "sample": true },
+          { "input": "4 4 4 4\n4", "output": "4\n0", "hidden": true }
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Sets",
+    "title": "Sets — coding practice",
+    "graded": false,
+    "instructions": "Practice — not graded. Three programs on creating sets, set operations and removing duplicates. Run tests as often as you like, then submit.",
+    "questions": [
+      {
+        "title": "Remove duplicates, keep order",
+        "prompt": "Read words on one line. Print the words with duplicates removed, keeping the order in which each first appeared, separated by spaces.\n\nExample: red blue red green blue → red blue green",
+        "starter": "words = input().split()\n",
+        "constraints": ["Words are separated by single spaces"],
+        "hints": ["Keep a set of words already seen, and a list for the result."],
+        "solution": "words = input().split()\nseen = set()\nresult = []\nfor w in words:\n    if w not in seen:\n        seen.add(w)\n        result.append(w)\nprint(' '.join(result))\n",
+        "tests": [
+          { "input": "red blue red green blue", "output": "red blue green", "sample": true },
+          { "input": "a a a", "output": "a", "sample": true },
+          { "input": "one two three", "output": "one two three", "hidden": true }
+        ]
+      },
+      {
+        "title": "Common and different",
+        "prompt": "Read two lines of numbers. Print, each sorted and on its own line: the numbers in both lines (intersection), the numbers in either line (union), and the numbers only in the first line (difference). Print each as a list.\n\nExample: 1 2 3 4 and 3 4 5 → [3, 4], [1, 2, 3, 4, 5], [1, 2]",
+        "starter": "a = set(map(int, input().split()))\nb = set(map(int, input().split()))\n",
+        "constraints": ["Print sorted(...) so the order is always the same"],
+        "hints": ["a & b, a | b and a - b", "sorted() turns a set into a sorted list."],
+        "solution": "a = set(map(int, input().split()))\nb = set(map(int, input().split()))\nprint(sorted(a & b))\nprint(sorted(a | b))\nprint(sorted(a - b))\n",
+        "tests": [
+          { "input": "1 2 3 4\n3 4 5", "output": "[3, 4]\n[1, 2, 3, 4, 5]\n[1, 2]", "sample": true },
+          { "input": "1 2\n3 4", "output": "[]\n[1, 2, 3, 4]\n[1, 2]", "sample": true },
+          { "input": "5 5 6\n6 5", "output": "[5, 6]\n[5, 6]\n[]", "hidden": true }
+        ]
+      },
+      {
+        "title": "Unique letters",
+        "prompt": "Read a word. Print how many different letters it has, then the different letters in alphabetical order, joined with no spaces. Ignore upper and lower case.\n\nExample: Banana → 3, then abn",
+        "starter": "word = input()\n",
+        "constraints": ["The word has letters only"],
+        "hints": ["set(word.lower()) gives the different letters."],
+        "solution": "word = input()\nletters = set(word.lower())\nprint(len(letters))\nprint(''.join(sorted(letters)))\n",
+        "tests": [
+          { "input": "Banana", "output": "3\nabn", "sample": true },
+          { "input": "Python", "output": "6\nhnopty", "sample": true },
+          { "input": "AaAa", "output": "1\na", "hidden": true }
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Dictionaries",
+    "title": "Dictionaries — coding practice",
+    "graded": true,
+    "instructions": "Three programs on creating, updating and looping over dictionaries. Run tests to check your code, then submit. Marked automatically from the test cases.",
+    "questions": [
+      {
+        "title": "Word frequency",
+        "prompt": "Read a line of words. Count how many times each word appears (ignoring case) and print each word with its count as word:count, one per line, in alphabetical order.\n\nExample: the cat and The dog → and:1, cat:1, dog:1, the:2",
+        "starter": "words = input().lower().split()\n",
+        "constraints": ["Words are separated by single spaces"],
+        "hints": ["counts[w] = counts.get(w, 0) + 1", "for w in sorted(counts): print(f'{w}:{counts[w]}')"],
+        "solution": "words = input().lower().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nfor w in sorted(counts):\n    print(f'{w}:{counts[w]}')\n",
+        "tests": [
+          { "input": "the cat and The dog", "output": "and:1\ncat:1\ndog:1\nthe:2", "sample": true },
+          { "input": "a b a b a", "output": "a:3\nb:2", "sample": true },
+          { "input": "Hello", "output": "hello:1", "hidden": true }
+        ]
+      },
+      {
+        "title": "Marks report",
+        "prompt": "The first line has a number n. The next n lines each have a name and marks. Store them in a dictionary, then print the topper as Topper: <name> (<marks>) and the class average rounded to 1 decimal place as Average: <value>.\n\nExample: 3 students — asha 82, ravi 91, meena 77 → Topper: ravi (91), Average: 83.3",
+        "starter": "n = int(input())\nmarks = {}\n",
+        "constraints": ["1 ≤ n ≤ 50", "Names are different", "If two have the top marks, print the one that came first"],
+        "hints": ["name, m = input().split(); marks[name] = int(m)", "max(marks, key=marks.get) gives the name with the highest marks."],
+        "solution": "n = int(input())\nmarks = {}\nfor _ in range(n):\n    name, m = input().split()\n    marks[name] = int(m)\ntop = max(marks, key=marks.get)\nprint(f'Topper: {top} ({marks[top]})')\nprint(f'Average: {round(sum(marks.values()) / n, 1)}')\n",
+        "tests": [
+          { "input": "3\nasha 82\nravi 91\nmeena 77", "output": "Topper: ravi (91)\nAverage: 83.3", "sample": true },
+          { "input": "1\nkiran 60", "output": "Topper: kiran (60)\nAverage: 60.0", "sample": true },
+          { "input": "4\na 70\nb 95\nc 95\nd 40", "output": "Topper: b (95)\nAverage: 75.0", "hidden": true }
+        ]
+      },
+      {
+        "title": "Phone book lookup",
+        "prompt": "The first line has entries name=number separated by spaces. Build a dictionary from them. The second line has a name to look up: print its number, or Not found if it is not in the book. On the last line print how many entries the book has.\n\nExample: asha=98765 ravi=91234 and ravi → 91234, then 2",
+        "starter": "entries = input().split()\nquery = input()\n",
+        "constraints": ["Each entry has exactly one ="],
+        "hints": ["name, number = entry.split('=')", "book.get(query, 'Not found')"],
+        "solution": "entries = input().split()\nquery = input()\nbook = {}\nfor e in entries:\n    name, number = e.split('=')\n    book[name] = number\nprint(book.get(query, 'Not found'))\nprint(len(book))\n",
+        "tests": [
+          { "input": "asha=98765 ravi=91234\nravi", "output": "91234\n2", "sample": true },
+          { "input": "asha=98765\nmeena", "output": "Not found\n1", "sample": true },
+          { "input": "a=1 b=2 c=3\na", "output": "1\n3", "hidden": true }
+        ]
+      }
+    ]
+  }
+]

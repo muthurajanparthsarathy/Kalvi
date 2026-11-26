@@ -1,0 +1,1338 @@
+{
+  "Indexing and slicing": {
+    "intro": "A string is a sequence of characters, and every character has a position called its index. Python starts counting at 0, so the first character is at index 0, the second at index 1, and so on. You read one character with square brackets, for example `word[0]`.\n\nPython also lets you count from the end with negative numbers: `word[-1]` is the last character and `word[-2]` is the one before it. This saves you from working out the length first.\n\nSlicing gives you a piece of a string instead of a single character. `word[start:stop]` returns the characters from `start` up to, but not including, `stop`. The original string is not changed — you get a new string back.",
+    "useWhen": [
+      "When you need one particular character, such as the first letter of a name.",
+      "When you want the last few characters, such as a file extension or the last digits of a number.",
+      "When you need to cut a part out of a longer text, such as the year from a date.",
+      "When you want to reverse a string quickly with `[::-1]`."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "text[index]              # one character\ntext[start:stop]         # from start up to (not including) stop\ntext[start:stop:step]    # every step-th character\ntext[:stop]              # from the beginning\ntext[start:]             # to the end",
+      "note": "Indexes start at 0. Negative indexes count from the end. Any part of a slice can be left out, and Python fills in the beginning, the end or a step of 1."
+    },
+    "examples": [
+      {
+        "text": "Read single characters from the front and the back",
+        "code": "word = \"Python\"\nprint(word[0])     # P\nprint(word[3])     # h\nprint(word[-1])    # n"
+      },
+      {
+        "text": "Take a slice of a string",
+        "code": "word = \"Python\"\nprint(word[0:2])   # Py\nprint(word[2:])    # thon\nprint(word[:4])    # Pyth"
+      },
+      {
+        "text": "Use a step to skip characters or reverse a string",
+        "code": "digits = \"0123456789\"\nprint(digits[::2])    # 02468\nprint(digits[::-1])   # 9876543210"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Pull useful pieces out of a date and a file name\ndate = \"2026-11-12\"\nyear = date[:4]\nmonth = date[5:7]\nday = date[-2:]\nprint(\"Year:\", year)\nprint(\"Month:\", month)\nprint(\"Day:\", day)\n\nfile_name = \"report.pdf\"\nprint(\"Extension:\", file_name[-3:])\nprint(\"First letter:\", file_name[0])\nprint(\"Backwards:\", file_name[::-1])",
+      "output": "Year: 2026\nMonth: 11\nDay: 12\nExtension: pdf\nFirst letter: r\nBackwards: fdp.troper",
+      "note": "Slices never go out of range: if the stop number is too big, Python simply stops at the end of the string."
+    },
+    "notes": [
+      "The last index is `len(text) - 1`, not `len(text)`. Using an index that is too big raises an `IndexError`.",
+      "In a slice the stop position is not included: `text[0:3]` gives 3 characters, at indexes 0, 1 and 2.",
+      "A slice that is out of range does not cause an error — it just returns as much as exists, or an empty string.",
+      "Indexing and slicing work the same way on lists and tuples, not only on strings."
+    ],
+    "summary": [
+      "Each character has an index starting at 0; negative indexes count from the end.",
+      "`text[i]` gives one character; `text[start:stop]` gives a piece.",
+      "The stop position of a slice is not included.",
+      "`text[::-1]` is a quick way to reverse a string."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the word and print a different slice of it",
+        "lang": "Python",
+        "code": "word = \"programming\"\nprint(\"First letter:\", word[0])\nprint(\"Last letter:\", word[-1])\nprint(\"First three:\", word[:3])\nprint(\"Last four:\", word[-4:])"
+      },
+      {
+        "task": "Put your own word in and check if it reads the same backwards",
+        "lang": "Python",
+        "code": "word = \"malayalam\"\nbackwards = word[::-1]\nprint(\"Forwards:\", word)\nprint(\"Backwards:\", backwards)\nprint(\"Same both ways?\", word == backwards)"
+      }
+    ]
+  },
+  "String methods": {
+    "intro": "A method is a function that belongs to a value. Strings come with many built-in methods that do common jobs for you, such as changing case, removing spaces or finding a word. You call a method with a dot after the string: `name.upper()`.\n\nString methods never change the original string. Instead they return a new string (or a number, or a True/False answer). If you want to keep the result, store it in a variable.\n\nYou do not need to learn every method at once. A small group — `upper()`, `lower()`, `strip()`, `replace()`, `split()`, `find()` and `startswith()` — covers most everyday work.",
+    "useWhen": [
+      "When you need to clean up text typed by a user, such as removing extra spaces.",
+      "When you want to compare words without caring about capital letters.",
+      "When you need to break a sentence into words, or join words into a sentence.",
+      "When you want to check whether text starts with, ends with or contains something.",
+      "When you need to replace one word or character with another."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "result = text.method()\nresult = text.method(argument)\n\ntext.upper()  text.lower()  text.strip()\ntext.replace(old, new)  text.split(sep)  sep.join(list)",
+      "note": "Put a dot after the string, then the method name and brackets. The brackets are needed even when you pass nothing."
+    },
+    "examples": [
+      {
+        "text": "Change the case of text",
+        "code": "city = \"chennai\"\nprint(city.upper())        # CHENNAI\nprint(city.capitalize())   # Chennai\nprint(\"HeLLo\".lower())     # hello"
+      },
+      {
+        "text": "Clean and change text",
+        "code": "raw = \"   hello world   \"\nprint(raw.strip())                         # hello world\nprint(\"I like tea\".replace(\"tea\", \"coffee\"))  # I like coffee"
+      },
+      {
+        "text": "Split text into a list and join it back",
+        "code": "line = \"red,green,blue\"\ncolours = line.split(\",\")\nprint(colours)              # ['red', 'green', 'blue']\nprint(\" - \".join(colours))  # red - green - blue"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Tidy up a messy name and look inside a sentence\nname = \"   aRUN kumar  \"\nclean = name.strip().title()\nprint(\"Clean name:\", clean)\nprint(\"Starts with A?\", clean.startswith(\"A\"))\n\nsentence = \"Python is easy and Python is fun\"\nprint(\"Count of Python:\", sentence.count(\"Python\"))\nprint(\"Position of easy:\", sentence.find(\"easy\"))\nprint(\"Words:\", sentence.split())\nprint(\"Original name unchanged:\", repr(name))",
+      "output": "Clean name: Arun Kumar\nStarts with A? True\nCount of Python: 2\nPosition of easy: 10\nWords: ['Python', 'is', 'easy', 'and', 'Python', 'is', 'fun']\nOriginal name unchanged: '   aRUN kumar  '",
+      "note": "Methods can be chained: `name.strip().title()` first removes the spaces, then capitalises each word of the result."
+    },
+    "notes": [
+      "String methods return a new string; they never change the original. Write `name = name.strip()` to keep the change.",
+      "Do not forget the brackets: `text.upper` without `()` does not call the method.",
+      "`find()` returns -1 when the text is not found, while `index()` raises an error.",
+      "`split()` with no argument splits on any run of spaces, tabs or new lines.",
+      "`join()` is called on the separator, not on the list: `\", \".join(words)`."
+    ],
+    "summary": [
+      "String methods are called with a dot: `text.method()`.",
+      "They return new values and leave the original string unchanged.",
+      "`strip()`, `lower()`, `upper()`, `replace()`, `split()` and `join()` are the most used.",
+      "Several methods can be chained together in one line."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the email address and see how each method handles it",
+        "lang": "Python",
+        "code": "email = \"  Ravi.Kumar@Example.COM  \"\nclean = email.strip().lower()\nprint(clean)\nprint(\"Has @?\", \"@\" in clean)\nprint(\"User part:\", clean.split(\"@\")[0])\nprint(\"Ends with .com?\", clean.endswith(\".com\"))"
+      },
+      {
+        "task": "Write your own sentence and count how many times a word appears",
+        "lang": "Python",
+        "code": "sentence = \"the cat sat on the mat with the hat\"\nprint(sentence.title())\nprint(\"Count of 'the':\", sentence.count(\"the\"))\nprint(\"Number of words:\", len(sentence.split()))\nprint(sentence.replace(\"cat\", \"dog\"))"
+      }
+    ]
+  },
+  "String formatting": {
+    "intro": "String formatting means building a piece of text that has values placed inside it, such as a name or a total. Instead of gluing many pieces together with `+` and `str()`, you write the sentence once and mark where the values go.\n\nThe easiest way in modern Python is the f-string. Put the letter `f` before the opening quote and write any variable or expression inside curly braces: `f\"Hello, {name}\"`. Python replaces each `{...}` with its value.\n\nInside the braces you can also add a format after a colon, for example `{price:.2f}` to show exactly two decimal places. The older `format()` method does the same job and is still seen in many programs.",
+    "useWhen": [
+      "When you want to print a message that mixes text with numbers or variables.",
+      "When you need to show money or measurements with a fixed number of decimal places.",
+      "When you want to line up values in neat columns.",
+      "When you build text such as file names, labels or messages from data."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "f\"text {variable} more text\"\nf\"{value:.2f}\"        # 2 decimal places\nf\"{value:>10}\"        # right-align in 10 spaces\n\n\"text {} more text\".format(value)",
+      "note": "An f-string starts with f before the quote. Anything inside { } is worked out and put into the text."
+    },
+    "examples": [
+      {
+        "text": "Put variables inside a sentence with an f-string",
+        "code": "name = \"Meena\"\nage = 21\nprint(f\"{name} is {age} years old.\")   # Meena is 21 years old."
+      },
+      {
+        "text": "Do calculations and control decimal places",
+        "code": "price = 49.5\nqty = 3\nprint(f\"Total: {price * qty:.2f}\")   # Total: 148.50\nprint(f\"Half: {1 / 2:.1%}\")          # Half: 50.0%"
+      },
+      {
+        "text": "The older format() method gives the same result",
+        "code": "item = \"pen\"\ncost = 10\nprint(\"A {} costs {} rupees\".format(item, cost))   # A pen costs 10 rupees"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Print a small bill with neat columns\nitems = [(\"Notebook\", 2, 45.0), (\"Pen\", 5, 10.0), (\"Bag\", 1, 650.0)]\ntotal = 0\nprint(f\"{'Item':<10}{'Qty':>5}{'Amount':>10}\")\nfor name, qty, price in items:\n    amount = qty * price\n    total += amount\n    print(f\"{name:<10}{qty:>5}{amount:>10.2f}\")\nprint(f\"{'Total':<10}{'':>5}{total:>10.2f}\")",
+      "output": "Item        Qty    Amount\nNotebook      2     90.00\nPen           5     50.00\nBag           1    650.00\nTotal              790.00",
+      "note": "`<` aligns left, `>` aligns right, the number is the width, and `.2f` means two digits after the decimal point."
+    },
+    "notes": [
+      "Do not forget the `f` before the quote — without it, the braces are printed as plain text.",
+      "Use different quotes inside and outside: `f\"{'Item'}\"` works, but using the same quote inside can break in older Python versions.",
+      "To print a real curly brace in an f-string, double it: `f\"{{\"` prints `{`.",
+      "f-strings convert numbers to text for you, so you do not need `str()`."
+    ],
+    "summary": [
+      "f-strings (`f\"...{value}...\"`) are the simplest way to put values into text.",
+      "Any expression can go inside the braces, including calculations.",
+      "A format after a colon controls decimals, width and alignment, as in `{x:.2f}`.",
+      "`\"...{}...\".format(value)` is the older way and works the same."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the name, marks and total, then run it again",
+        "lang": "Python",
+        "code": "name = \"Kavya\"\nmarks = 437\ntotal = 500\npercent = marks / total * 100\nprint(f\"{name} scored {marks} out of {total}\")\nprint(f\"That is {percent:.1f} percent\")"
+      },
+      {
+        "task": "Pick a different number to print its times table",
+        "lang": "Python",
+        "code": "number = 7\nfor i in range(1, 6):\n    print(f\"{number} x {i} = {number * i}\")"
+      }
+    ]
+  },
+  "Immutability of strings": {
+    "intro": "Immutable means \"cannot be changed\". Once a string is created in Python, its characters can never be changed in place. You can read `word[0]`, but you cannot assign to it — `word[0] = \"J\"` raises an error.\n\nThis does not mean a variable is stuck with one string forever. You can always build a new string and store it in the same variable. The old string is simply replaced by the new one.\n\nThis is why string methods such as `upper()` and `replace()` return a new string instead of changing the old one. Numbers and tuples are immutable too, while lists and dictionaries are mutable (they can be changed).",
+    "useWhen": [
+      "When you get a `TypeError` saying a string does not support item assignment and want to understand why.",
+      "When you call a method like `strip()` and wonder why your variable did not change.",
+      "When you need to change one character and must build a new string instead.",
+      "When you share a string between several variables and need to know it is safe."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "text = \"old\"\n# text[0] = \"c\"        # TypeError: not allowed\ntext = \"c\" + text[1:]   # build a new string instead\ntext = text.replace(\"o\", \"a\")   # store the new result",
+      "note": "You never edit a string. You make a new one and, if you want, give it the old variable name."
+    },
+    "examples": [
+      {
+        "text": "Trying to change a character causes an error",
+        "code": "word = \"cat\"\ntry:\n    word[0] = \"b\"\nexcept TypeError as error:\n    print(\"Error:\", error)   # Error: 'str' object does not support item assignment"
+      },
+      {
+        "text": "Build a new string instead",
+        "code": "word = \"cat\"\nword = \"b\" + word[1:]\nprint(word)   # bat"
+      },
+      {
+        "text": "A method returns a new string; the original stays the same",
+        "code": "greeting = \"hello\"\nloud = greeting.upper()\nprint(greeting)   # hello\nprint(loud)       # HELLO"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Change a letter in a word without editing the string in place\nword = \"python\"\nprint(\"Before:\", word)\n\n# word[0] = \"P\" would fail, so build a new string\nnew_word = \"P\" + word[1:]\nprint(\"New string:\", new_word)\nprint(\"Old string:\", word)\n\n# Reassigning the variable makes it point to a new string\nword = word.upper()\nprint(\"After reassigning:\", word)",
+      "output": "Before: python\nNew string: Python\nOld string: python\nAfter reassigning: PYTHON",
+      "note": "`word.upper()` did not change the old \"python\" string. It made a new one, and the variable was pointed at it."
+    },
+    "notes": [
+      "`text[i] = ...` is never allowed on a string; it raises `TypeError`.",
+      "Calling `text.upper()` alone does nothing useful — store the result: `text = text.upper()`.",
+      "Joining strings in a long loop with `+` creates many new strings; for many pieces, collect them in a list and use `\"\".join(list)`.",
+      "If you need to change characters often, turn the string into a list, change the list, then join it back."
+    ],
+    "summary": [
+      "Strings are immutable: their characters cannot be changed after creation.",
+      "To \"change\" a string, build a new one and reassign the variable.",
+      "String methods always return new strings.",
+      "Lists are mutable; strings, numbers and tuples are not."
+    ],
+    "tryIt": [
+      {
+        "task": "Change which letter is swapped in and run it again",
+        "lang": "Python",
+        "code": "word = \"sing\"\nnew_word = word[:1] + \"o\" + word[2:]\nprint(\"Old word:\", word)\nprint(\"New word:\", new_word)"
+      },
+      {
+        "task": "Add another word to the list and watch a new sentence get built",
+        "lang": "Python",
+        "code": "sentence = \"\"\nfor word in [\"Python\", \"is\", \"fun\"]:\n    sentence = sentence + word + \" \"\nsentence = sentence.strip()\nprint(sentence)\nprint(\"Length:\", len(sentence))"
+      }
+    ]
+  },
+  "Creating and indexing lists": {
+    "intro": "A list is an ordered collection of values stored in one variable. You create a list with square brackets and separate the items with commas: `marks = [78, 85, 92]`. A list can hold any type of value, and even a mix of types.\n\nEach item has an index, starting at 0, just like the characters of a string. `marks[0]` is the first item and `marks[-1]` is the last. Slices such as `marks[1:3]` work too and return a new list.\n\nUnlike strings, lists are mutable: you can change an item by assigning to its index, for example `marks[0] = 80`. `len(marks)` tells you how many items the list has.",
+    "useWhen": [
+      "When you need to store many related values, such as all the marks of a class.",
+      "When the order of the items matters.",
+      "When you want to change, add or remove items later.",
+      "When you want to loop over a group of values one by one."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "my_list = [item1, item2, item3]\nempty = []\n\nmy_list[index]           # read one item\nmy_list[index] = value   # change one item\nmy_list[start:stop]      # a slice (new list)\nlen(my_list)             # number of items",
+      "note": "Square brackets create the list and also read items from it. Indexes start at 0."
+    },
+    "examples": [
+      {
+        "text": "Create lists of different kinds",
+        "code": "fruits = [\"apple\", \"banana\", \"mango\"]\nnumbers = [10, 20, 30, 40]\nmixed = [\"Ravi\", 21, True]\nprint(len(fruits))   # 3"
+      },
+      {
+        "text": "Read items by index and by slice",
+        "code": "fruits = [\"apple\", \"banana\", \"mango\", \"grape\"]\nprint(fruits[0])     # apple\nprint(fruits[-1])    # grape\nprint(fruits[1:3])   # ['banana', 'mango']"
+      },
+      {
+        "text": "Change an item in place",
+        "code": "fruits = [\"apple\", \"banana\", \"mango\"]\nfruits[1] = \"cherry\"\nprint(fruits)   # ['apple', 'cherry', 'mango']"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Store a week's temperatures and look at them\ntemps = [31, 33, 29, 35, 32, 30, 34]\nprint(\"All:\", temps)\nprint(\"Days recorded:\", len(temps))\nprint(\"Monday:\", temps[0])\nprint(\"Sunday:\", temps[-1])\nprint(\"Midweek:\", temps[2:5])\n\ntemps[3] = 36          # correct Thursday's reading\nprint(\"After fix:\", temps)\nprint(\"Hottest:\", max(temps))",
+      "output": "All: [31, 33, 29, 35, 32, 30, 34]\nDays recorded: 7\nMonday: 31\nSunday: 34\nMidweek: [29, 35, 32]\nAfter fix: [31, 33, 29, 36, 32, 30, 34]\nHottest: 36",
+      "note": "The list was changed in place with `temps[3] = 36`; no new list was needed."
+    },
+    "notes": [
+      "Indexes start at 0, so a list of 5 items has indexes 0 to 4. `my_list[5]` raises `IndexError`.",
+      "A slice returns a new list; changing the slice does not change the original.",
+      "`len()`, `max()`, `min()` and `sum()` all work directly on lists.",
+      "`b = a` does not copy a list — both names point to the same list. Use `a.copy()` for a real copy."
+    ],
+    "summary": [
+      "A list is an ordered, changeable collection written with square brackets.",
+      "Items are read with an index starting at 0, or with negative indexes from the end.",
+      "You can change an item with `my_list[i] = value`.",
+      "`len(my_list)` gives the number of items."
+    ],
+    "tryIt": [
+      {
+        "task": "Add another colour to the list and print it using its index",
+        "lang": "Python",
+        "code": "colours = [\"red\", \"green\", \"blue\"]\nprint(\"First colour:\", colours[0])\nprint(\"Last colour:\", colours[-1])\nprint(\"How many:\", len(colours))"
+      },
+      {
+        "task": "Change a different seat to a new name and run it again",
+        "lang": "Python",
+        "code": "seats = [\"Anu\", \"Bala\", \"Chitra\", \"Dev\", \"Esha\"]\nseats[2] = \"Farah\"\nprint(\"Seats now:\", seats)\nprint(\"Middle three:\", seats[1:4])"
+      }
+    ]
+  },
+  "List methods": {
+    "intro": "Lists come with methods that add, remove, find and arrange items. You call them with a dot, such as `names.append(\"Kavi\")`. Most list methods change the list itself.\n\n`append()` adds one item at the end, `insert()` adds an item at a chosen position, and `extend()` adds all the items of another list. To remove items you can use `remove()` (by value), `pop()` (by position) or `clear()` (everything).\n\n`sort()` arranges the items in order and `reverse()` flips them. Because these methods change the list in place, they return `None` — so do not write `my_list = my_list.sort()`.",
+    "useWhen": [
+      "When you need to add new items to a list as your program runs.",
+      "When you want to remove an item by its value or by its position.",
+      "When you need the items in sorted order.",
+      "When you want to count how many times a value appears, or find where it is."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "my_list.append(item)          # add at the end\nmy_list.insert(index, item)   # add at a position\nmy_list.extend(other_list)    # add many items\nmy_list.remove(item)          # remove first match\nmy_list.pop(index)            # remove and return item\nmy_list.sort()                # sort in place",
+      "note": "These methods change the list itself. `pop()` also gives you back the item it removed."
+    },
+    "examples": [
+      {
+        "text": "Add items to a list",
+        "code": "tasks = [\"read\"]\ntasks.append(\"write\")\ntasks.insert(0, \"wake up\")\ntasks.extend([\"eat\", \"sleep\"])\nprint(tasks)   # ['wake up', 'read', 'write', 'eat', 'sleep']"
+      },
+      {
+        "text": "Remove items from a list",
+        "code": "nums = [5, 8, 2, 8, 9]\nnums.remove(8)       # removes the first 8 only\nlast = nums.pop()    # removes and returns 9\nprint(nums, last)    # [5, 2, 8] 9"
+      },
+      {
+        "text": "Sort, count and find",
+        "code": "scores = [40, 75, 60, 75]\nscores.sort()\nprint(scores)            # [40, 60, 75, 75]\nprint(scores.count(75))  # 2\nprint(scores.index(60))  # 1"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Manage a shopping list\nshopping = [\"rice\", \"milk\"]\nshopping.append(\"eggs\")\nshopping.insert(1, \"bread\")\nprint(\"List:\", shopping)\n\nshopping.remove(\"milk\")\nbought = shopping.pop(0)\nprint(\"Bought:\", bought)\nprint(\"Left:\", shopping)\n\nshopping.extend([\"tea\", \"apples\"])\nshopping.sort()\nprint(\"Sorted:\", shopping)\nprint(\"Items to buy:\", len(shopping))",
+      "output": "List: ['rice', 'bread', 'milk', 'eggs']\nBought: rice\nLeft: ['bread', 'eggs']\nSorted: ['apples', 'bread', 'eggs', 'tea']\nItems to buy: 4",
+      "note": "`pop(0)` removed the first item and returned it, so it could be stored in `bought`."
+    },
+    "notes": [
+      "`sort()`, `append()` and `reverse()` return `None`. Write `my_list.sort()`, not `my_list = my_list.sort()`.",
+      "`remove(x)` raises `ValueError` if `x` is not in the list; check with `if x in my_list:` first.",
+      "`append([1, 2])` adds one item (a list), while `extend([1, 2])` adds two items.",
+      "Use `sorted(my_list)` when you want a new sorted list and want to keep the original order."
+    ],
+    "summary": [
+      "List methods add, remove and arrange items, usually changing the list in place.",
+      "`append()`, `insert()` and `extend()` add items; `remove()`, `pop()` and `clear()` remove them.",
+      "`sort()` and `reverse()` reorder the list and return `None`.",
+      "`count()` and `index()` help you find values."
+    ],
+    "tryIt": [
+      {
+        "task": "Append a few more numbers and see the new order and total",
+        "lang": "Python",
+        "code": "numbers = [12, 5, 30]\nnumbers.append(8)\nnumbers.append(21)\nnumbers.sort()\nprint(\"Sorted:\", numbers)\nprint(\"Smallest:\", numbers[0], \"Largest:\", numbers[-1])\nprint(\"Total:\", sum(numbers))"
+      },
+      {
+        "task": "Remove a different player and insert a new one at the front",
+        "lang": "Python",
+        "code": "team = [\"Arun\", \"Bala\", \"Charan\", \"Deepa\"]\nteam.remove(\"Bala\")\nteam.insert(0, \"Ezhil\")\nprint(team)\nteam.reverse()\nprint(\"Reversed:\", team)"
+      }
+    ]
+  },
+  "List comprehensions": {
+    "intro": "A list comprehension is a short way to build a new list from another sequence in a single line. Instead of creating an empty list and calling `append()` inside a `for` loop, you write the whole thing inside square brackets.\n\nThe basic form is `[expression for item in sequence]`. Python runs the loop, works out the expression for each item, and collects the results into a new list.\n\nYou can add an `if` at the end to keep only some items: `[n for n in numbers if n > 0]`. Comprehensions are great for simple jobs; for long or complicated logic a normal loop is easier to read.",
+    "useWhen": [
+      "When you want to make a new list by changing every item of another list.",
+      "When you want to keep only the items that pass a test.",
+      "When a small `for` loop exists only to fill a list with `append()`.",
+      "When you want to turn text or a range of numbers into a list quickly."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "new_list = [expression for item in sequence]\nnew_list = [expression for item in sequence if condition]\n\n# the same as:\nnew_list = []\nfor item in sequence:\n    if condition:\n        new_list.append(expression)",
+      "note": "Read it left to right: \"give me expression, for each item in sequence, if condition is true\"."
+    },
+    "examples": [
+      {
+        "text": "Square every number from 1 to 5",
+        "code": "squares = [n * n for n in range(1, 6)]\nprint(squares)   # [1, 4, 9, 16, 25]"
+      },
+      {
+        "text": "Keep only the even numbers",
+        "code": "numbers = [3, 8, 11, 14, 20]\nevens = [n for n in numbers if n % 2 == 0]\nprint(evens)   # [8, 14, 20]"
+      },
+      {
+        "text": "Change every word in a list",
+        "code": "names = [\"asha\", \"bala\", \"chitra\"]\nupper_names = [name.upper() for name in names]\nprint(upper_names)   # ['ASHA', 'BALA', 'CHITRA']"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Work with a list of marks using comprehensions\nmarks = [45, 82, 67, 30, 91, 58]\n\npassed = [m for m in marks if m >= 50]\nprint(\"Passed marks:\", passed)\n\nbonus = [m + 5 for m in marks]\nprint(\"With bonus:\", bonus)\n\ngrades = [\"Pass\" if m >= 50 else \"Fail\" for m in marks]\nprint(\"Grades:\", grades)\n\nlengths = [len(word) for word in \"learning python is fun\".split()]\nprint(\"Word lengths:\", lengths)",
+      "output": "Passed marks: [82, 67, 91, 58]\nWith bonus: [50, 87, 72, 35, 96, 63]\nGrades: ['Fail', 'Pass', 'Pass', 'Fail', 'Pass', 'Pass']\nWord lengths: [8, 6, 2, 3]",
+      "note": "An `if ... else` placed before `for` chooses a value for every item; an `if` placed after `for` filters items out."
+    },
+    "notes": [
+      "The `if` filter goes at the end: `[x for x in data if x > 0]`.",
+      "An `if ... else` goes at the front: `[x if x > 0 else 0 for x in data]`. Putting it at the end is a syntax error.",
+      "A comprehension always makes a new list; the original list is not changed.",
+      "If the line becomes hard to read, use a normal `for` loop instead."
+    ],
+    "summary": [
+      "A list comprehension builds a new list in one line: `[expr for item in seq]`.",
+      "Add `if condition` at the end to keep only some items.",
+      "It replaces the pattern of an empty list plus `append()` in a loop.",
+      "Keep comprehensions short and simple so they stay readable."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the delivery charge or add more prices to the list",
+        "lang": "Python",
+        "code": "prices = [100, 250, 80, 400]\ndelivery = 20\ntotals = [p + delivery for p in prices]\nprint(\"Prices:\", prices)\nprint(\"With delivery:\", totals)"
+      },
+      {
+        "task": "Change the 4 to another number and see which words are kept",
+        "lang": "Python",
+        "code": "words = [\"sun\", \"planet\", \"moon\", \"galaxy\", \"star\"]\nshort_words = [w for w in words if len(w) <= 4]\nfirst_letters = [w[0] for w in words]\nprint(\"Short words:\", short_words)\nprint(\"First letters:\", first_letters)"
+      }
+    ]
+  },
+  "Nested lists": {
+    "intro": "A nested list is a list that contains other lists as its items. It is a simple way to store data in rows and columns, like a table or a grid: `grid = [[1, 2], [3, 4]]`.\n\nYou read nested lists with two sets of square brackets. The first index picks the inner list (the row) and the second picks the item inside it (the column). So `grid[1][0]` means \"row 1, item 0\", which is `3`.\n\nTo visit every value you use a loop inside a loop: the outer loop goes over the rows, and the inner loop goes over the items in each row.",
+    "useWhen": [
+      "When your data has rows and columns, such as a table of marks or a seating chart.",
+      "When you are working with a grid, a game board or a matrix.",
+      "When each item needs to hold a small group of values of its own.",
+      "When you read data from a file where each line has several fields."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "table = [\n    [a, b, c],    # row 0\n    [d, e, f],    # row 1\n]\ntable[row]          # a whole inner list\ntable[row][col]     # one value\nfor row in table:\n    for value in row:\n        ...",
+      "note": "The first index chooses the inner list, the second index chooses the item inside it."
+    },
+    "examples": [
+      {
+        "text": "Create a nested list and read values",
+        "code": "grid = [[1, 2, 3], [4, 5, 6]]\nprint(grid[0])      # [1, 2, 3]\nprint(grid[1][2])   # 6"
+      },
+      {
+        "text": "Change one value inside an inner list",
+        "code": "seats = [[\"A1\", \"A2\"], [\"B1\", \"B2\"]]\nseats[1][0] = \"taken\"\nprint(seats)   # [['A1', 'A2'], ['taken', 'B2']]"
+      },
+      {
+        "text": "Loop over every value with two loops",
+        "code": "grid = [[1, 2], [3, 4]]\nfor row in grid:\n    for value in row:\n        print(value, end=\" \")   # 1 2 3 4"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Marks of three students in three subjects\nmarks = [\n    [78, 85, 90],\n    [66, 72, 58],\n    [91, 88, 95],\n]\nnames = [\"Anu\", \"Bala\", \"Chitra\"]\n\nprint(\"Bala's second subject:\", marks[1][1])\n\nfor i in range(len(marks)):\n    total = sum(marks[i])\n    print(names[i], \"total:\", total)\n\nfirst_subject = [row[0] for row in marks]\nprint(\"First subject marks:\", first_subject)",
+      "output": "Bala's second subject: 72\nAnu total: 253\nBala total: 196\nChitra total: 274\nFirst subject marks: [78, 66, 91]",
+      "note": "Each inner list is one student. `sum(marks[i])` adds up one row, and `row[0]` picks one column."
+    },
+    "notes": [
+      "`grid[1][2]` means row 1, then item 2 inside that row — both counted from 0.",
+      "Inner lists do not have to be the same length, but tables are easier to handle when they are.",
+      "Do not create a grid with `[[0] * 3] * 3`: all rows become the same list. Use `[[0] * 3 for _ in range(3)]`.",
+      "`len(grid)` gives the number of rows; `len(grid[0])` gives the number of columns in the first row."
+    ],
+    "summary": [
+      "A nested list is a list whose items are lists.",
+      "Use two indexes, `table[row][col]`, to reach a single value.",
+      "Use a loop inside a loop to visit every value.",
+      "Nested lists are a simple way to store tables and grids."
+    ],
+    "tryIt": [
+      {
+        "task": "Add a fourth row to the grid and print it again",
+        "lang": "Python",
+        "code": "grid = [\n    [1, 2, 3],\n    [4, 5, 6],\n    [7, 8, 9],\n]\nfor row in grid:\n    print(row)\nprint(\"Centre value:\", grid[1][1])"
+      },
+      {
+        "task": "Place an X or an O in a different square and run it again",
+        "lang": "Python",
+        "code": "board = [\n    [\"-\", \"-\", \"-\"],\n    [\"-\", \"-\", \"-\"],\n    [\"-\", \"-\", \"-\"],\n]\nboard[0][0] = \"X\"\nboard[1][1] = \"O\"\nboard[2][2] = \"X\"\nfor row in board:\n    print(\" \".join(row))"
+      }
+    ]
+  },
+  "Creating tuples": {
+    "intro": "A tuple is an ordered collection of values, very much like a list, but it is immutable — once created it cannot be changed. You create a tuple with round brackets and commas: `point = (3, 4)`.\n\nYou read items from a tuple exactly like a list, with an index starting at 0, and slicing works too. What you cannot do is add, remove or change items.\n\nIt is actually the comma, not the brackets, that makes a tuple. This matters for a tuple with only one item: you must write `(5,)` with a trailing comma, because `(5)` is just the number 5 in brackets.",
+    "useWhen": [
+      "When you have a fixed group of values that should not change, such as a date or a colour code.",
+      "When you want to return several values from a function.",
+      "When you need a value that can be used as a dictionary key (lists cannot).",
+      "When you want to protect data from being changed by mistake."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "my_tuple = (item1, item2, item3)\nsingle = (item,)        # one item needs a comma\nempty = ()\nmy_tuple[index]         # read an item\ntuple(some_list)        # make a tuple from a list",
+      "note": "Round brackets and commas create a tuple. Reading works like a list; changing does not."
+    },
+    "examples": [
+      {
+        "text": "Create tuples and read items",
+        "code": "point = (3, 4)\ncolors = (\"red\", \"green\", \"blue\")\nprint(point[0])      # 3\nprint(colors[-1])    # blue\nprint(len(colors))   # 3"
+      },
+      {
+        "text": "A one-item tuple needs a comma",
+        "code": "a = (5)\nb = (5,)\nprint(type(a))   # <class 'int'>\nprint(type(b))   # <class 'tuple'>"
+      },
+      {
+        "text": "Tuples cannot be changed",
+        "code": "days = (\"Mon\", \"Tue\")\ntry:\n    days[0] = \"Sun\"\nexcept TypeError as error:\n    print(\"Error:\", error)   # Error: 'tuple' object does not support item assignment"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Store fixed information in tuples\nbirthday = (12, \"November\", 2005)\nprint(\"Birthday:\", birthday)\nprint(\"Month:\", birthday[1])\nprint(\"Day and month:\", birthday[:2])\n\nrgb_white = (255, 255, 255)\nprint(\"Number of values:\", len(rgb_white))\nprint(\"Count of 255:\", rgb_white.count(255))\n\nletters = tuple([\"a\", \"b\", \"c\"])\nprint(\"From a list:\", letters)\nprint(\"Is 'b' inside?\", \"b\" in letters)",
+      "output": "Birthday: (12, 'November', 2005)\nMonth: November\nDay and month: (12, 'November')\nNumber of values: 3\nCount of 255: 3\nFrom a list: ('a', 'b', 'c')\nIs 'b' inside? True",
+      "note": "Tuples have only two methods, `count()` and `index()`, because nothing else is needed for data that never changes."
+    },
+    "notes": [
+      "`(5)` is not a tuple — `(5,)` is. The comma makes the tuple.",
+      "Trying to change, add or remove an item raises a `TypeError`.",
+      "Brackets are optional in many places: `t = 1, 2, 3` also creates a tuple.",
+      "A tuple can contain a list, and that inner list can still be changed."
+    ],
+    "summary": [
+      "A tuple is an ordered collection written with round brackets.",
+      "Tuples are immutable: items cannot be changed, added or removed.",
+      "Indexing, slicing, `len()` and `in` work just as with lists.",
+      "A single-item tuple needs a trailing comma: `(item,)`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the colour name and values, then run it again",
+        "lang": "Python",
+        "code": "colour = (\"orange\", 255, 165, 0)\nprint(\"Name:\", colour[0])\nprint(\"RGB values:\", colour[1:])\nprint(\"Items in tuple:\", len(colour))"
+      },
+      {
+        "task": "Add another month to the tuple and look for its position",
+        "lang": "Python",
+        "code": "months = (\"Jan\", \"Feb\", \"Mar\", \"Apr\")\nprint(months)\nprint(\"Second month:\", months[1])\nprint(\"Position of Mar:\", months.index(\"Mar\"))\nprint(\"Number of months:\", len(months))"
+      }
+    ]
+  },
+  "Packing and unpacking": {
+    "intro": "Packing means putting several values into one tuple. When you write `data = 10, 20, 30`, Python automatically packs the three values into the tuple `(10, 20, 30)`.\n\nUnpacking is the opposite: taking the values out of a tuple (or list) and storing each one in its own variable in a single line, as in `a, b, c = data`. The number of variables on the left must match the number of values on the right.\n\nUnpacking makes code shorter and clearer. It lets you swap two variables without a temporary variable, loop over pairs of values, and collect \"the rest\" of the items with a star, as in `first, *rest = numbers`.",
+    "useWhen": [
+      "When a function returns several values and you want each in its own variable.",
+      "When you want to swap the values of two variables.",
+      "When you loop over a list of pairs, such as names and marks.",
+      "When you need the first item of a list and the rest of it separately."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "packed = value1, value2, value3      # packing\na, b, c = packed                     # unpacking\na, b = b, a                          # swap\nfirst, *rest = sequence              # star collects the rest",
+      "note": "The number of names on the left must equal the number of values, unless one name has a star."
+    },
+    "examples": [
+      {
+        "text": "Pack values into a tuple and unpack them",
+        "code": "student = \"Kavin\", 19, \"CSE\"\nname, age, dept = student\nprint(name)   # Kavin\nprint(age)    # 19"
+      },
+      {
+        "text": "Swap two variables in one line",
+        "code": "x = 5\ny = 9\nx, y = y, x\nprint(x, y)   # 9 5"
+      },
+      {
+        "text": "Use a star to collect the remaining items",
+        "code": "first, *rest = [10, 20, 30, 40]\nprint(first)   # 10\nprint(rest)    # [20, 30, 40]"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Unpack values from tuples, lists and loops\npoint = (4, 7)\nx, y = point\nprint(\"x =\", x, \"and y =\", y)\n\na, b = 1, 2\na, b = b, a\nprint(\"After swap:\", a, b)\n\nscores = [(\"Asha\", 88), (\"Ravi\", 75), (\"Divya\", 93)]\nfor name, score in scores:\n    print(name, \"scored\", score)\n\ntop, *others = sorted([s for _, s in scores], reverse=True)\nprint(\"Top score:\", top)\nprint(\"Others:\", others)",
+      "output": "x = 4 and y = 7\nAfter swap: 2 1\nAsha scored 88\nRavi scored 75\nDivya scored 93\nTop score: 93\nOthers: [88, 75]",
+      "note": "In `for name, score in scores`, each pair is unpacked into two variables automatically on every turn of the loop."
+    },
+    "notes": [
+      "Too many or too few variables raises `ValueError` (\"too many values to unpack\").",
+      "Only one starred variable is allowed, and it always becomes a list, even if it is empty.",
+      "Use `_` as a name for a value you do not need: `_, age = ('Ravi', 20)`.",
+      "Unpacking works with any sequence — tuples, lists and even strings."
+    ],
+    "summary": [
+      "Packing puts several values into one tuple: `t = 1, 2, 3`.",
+      "Unpacking takes them out into separate variables: `a, b, c = t`.",
+      "`a, b = b, a` swaps two variables in one line.",
+      "A starred name such as `*rest` collects any extra values into a list."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the book details and see what each variable holds",
+        "lang": "Python",
+        "code": "book = (\"Wings of Fire\", \"A. P. J. Abdul Kalam\", 1999)\ntitle, author, year = book\nprint(\"Title:\", title)\nprint(\"Author:\", author)\nprint(\"Year:\", year)"
+      },
+      {
+        "task": "Add more numbers to the list and see what goes into the middle",
+        "lang": "Python",
+        "code": "numbers = [5, 10, 15, 20, 25]\nfirst, *middle, last = numbers\nprint(\"First:\", first)\nprint(\"Middle:\", middle)\nprint(\"Last:\", last)"
+      }
+    ]
+  },
+  "Tuples vs lists": {
+    "intro": "Tuples and lists look alike: both are ordered, both use indexes starting at 0, and both can hold values of any type. The big difference is that a list is mutable (it can be changed) and a tuple is immutable (it cannot).\n\nLists are written with square brackets and have many methods such as `append()`, `remove()` and `sort()`. Tuples are written with round brackets and have only `count()` and `index()`.\n\nAs a rule of thumb, use a list for a collection that will grow, shrink or change, such as a to-do list. Use a tuple for a fixed record whose parts belong together, such as a date or a pair of coordinates.",
+    "useWhen": [
+      "When you are choosing how to store a group of values and need to decide which type fits.",
+      "When the data should be protected from accidental change — choose a tuple.",
+      "When you will add, remove or sort items — choose a list.",
+      "When you need a dictionary key made of several values — only a tuple works."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "my_list = [1, 2, 3]     # mutable: can change\nmy_tuple = (1, 2, 3)    # immutable: fixed\n\nlist(my_tuple)          # tuple -> list\ntuple(my_list)          # list -> tuple",
+      "note": "You can convert between them at any time with `list()` and `tuple()`."
+    },
+    "examples": [
+      {
+        "text": "A list can be changed; a tuple cannot",
+        "code": "nums_list = [1, 2, 3]\nnums_list.append(4)\nprint(nums_list)   # [1, 2, 3, 4]\n\nnums_tuple = (1, 2, 3)\nprint(hasattr(nums_tuple, \"append\"))   # False"
+      },
+      {
+        "text": "Convert a tuple to a list to change it",
+        "code": "days = (\"Mon\", \"Tue\")\ntemp = list(days)\ntemp.append(\"Wed\")\ndays = tuple(temp)\nprint(days)   # ('Mon', 'Tue', 'Wed')"
+      },
+      {
+        "text": "Only a tuple can be used as a dictionary key",
+        "code": "distance = {(\"Chennai\", \"Madurai\"): 460}\nprint(distance[(\"Chennai\", \"Madurai\")])   # 460"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Compare a list and a tuple side by side\nmarks = [70, 85, 60]          # will change during the term\ndob = (15, 8, 2006)           # never changes\n\nmarks.append(90)\nmarks.sort()\nprint(\"Marks list:\", marks)\nprint(\"Date tuple:\", dob)\n\nprint(\"List type:\", type(marks).__name__)\nprint(\"Tuple type:\", type(dob).__name__)\n\ntry:\n    dob[0] = 16\nexcept TypeError:\n    print(\"A tuple cannot be changed.\")\n\nprint(\"Same items?\", list(dob) == [15, 8, 2006])",
+      "output": "Marks list: [60, 70, 85, 90]\nDate tuple: (15, 8, 2006)\nList type: list\nTuple type: tuple\nA tuple cannot be changed.\nSame items? True",
+      "note": "The list grew and was sorted, while trying to change the tuple raised a `TypeError` that the program caught."
+    },
+    "notes": [
+      "A list and a tuple with the same items are not equal: `[1, 2] == (1, 2)` is `False`.",
+      "Tuples are slightly faster and use a little less memory than lists.",
+      "Lists cannot be dictionary keys or set items because they can change; tuples (of fixed values) can.",
+      "Choosing a tuple tells other readers of your code that this data is not meant to change."
+    ],
+    "summary": [
+      "Lists are mutable and use `[ ]`; tuples are immutable and use `( )`.",
+      "Lists have many methods for changing items; tuples have only `count()` and `index()`.",
+      "Use lists for changing collections and tuples for fixed records.",
+      "Convert between them with `list()` and `tuple()`."
+    ],
+    "tryIt": [
+      {
+        "task": "Add another subject to the list and see that the tuple stays the same",
+        "lang": "Python",
+        "code": "subjects = [\"Maths\", \"Science\"]\nweekdays = (\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\")\nsubjects.append(\"English\")\nprint(\"Subjects (list):\", subjects)\nprint(\"Weekdays (tuple):\", weekdays)\nprint(type(subjects).__name__, \"vs\", type(weekdays).__name__)"
+      },
+      {
+        "task": "Put different scores in the tuple and run it again",
+        "lang": "Python",
+        "code": "scores = (72, 95, 60, 88)\nordered = sorted(scores)\nprint(\"Tuple:\", scores)\nprint(\"Sorted gives a list:\", ordered)\nprint(\"Back to a tuple:\", tuple(ordered))"
+      }
+    ]
+  },
+  "Creating sets": {
+    "intro": "A set is a collection of unique values: the same value can appear only once. You create a set with curly braces, `colors = {\"red\", \"green\"}`, or by passing a list or string to `set()`.\n\nSets are unordered. The items have no position, so you cannot use an index such as `colors[0]`, and the order in which a set prints may differ from the order you typed.\n\nWhat sets are very good at is answering \"is this value inside?\" quickly with the `in` keyword. You can add items with `add()` and remove them with `remove()` or `discard()`.",
+    "useWhen": [
+      "When you want to store values where duplicates make no sense, such as student IDs.",
+      "When you need to check very quickly whether a value is present.",
+      "When the order of the items does not matter.",
+      "When you plan to compare groups of values (common items, differences)."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "my_set = {item1, item2, item3}\nempty = set()             # NOT {} — that is a dict\nmy_set = set(some_list)   # from a list\nmy_set.add(item)\nmy_set.remove(item)       # error if missing\nmy_set.discard(item)      # no error if missing",
+      "note": "Curly braces make a set, but an empty set must be written `set()`, because `{}` creates an empty dictionary."
+    },
+    "examples": [
+      {
+        "text": "Duplicates are dropped automatically",
+        "code": "nums = {3, 1, 3, 2, 1}\nprint(len(nums))      # 3\nprint(sorted(nums))   # [1, 2, 3]"
+      },
+      {
+        "text": "Create a set from a string or a list",
+        "code": "letters = set(\"banana\")\nprint(sorted(letters))   # ['a', 'b', 'n']\ncities = set([\"Delhi\", \"Pune\", \"Delhi\"])\nprint(len(cities))       # 2"
+      },
+      {
+        "text": "Add, remove and check items",
+        "code": "tags = {\"python\", \"code\"}\ntags.add(\"learn\")\ntags.discard(\"code\")\nprint(\"python\" in tags)   # True\nprint(sorted(tags))       # ['learn', 'python']"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Keep track of students who attended\npresent = set()\npresent.add(\"Ravi\")\npresent.add(\"Meena\")\npresent.add(\"Ravi\")        # already there, ignored\npresent.add(\"Arjun\")\nprint(\"Number present:\", len(present))\nprint(\"Names:\", sorted(present))\n\nprint(\"Is Meena present?\", \"Meena\" in present)\nprint(\"Is Kiran present?\", \"Kiran\" in present)\n\npresent.discard(\"Kiran\")   # not there, but no error\npresent.remove(\"Arjun\")\nprint(\"After removal:\", sorted(present))",
+      "output": "Number present: 3\nNames: ['Arjun', 'Meena', 'Ravi']\nIs Meena present? True\nIs Kiran present? False\nAfter removal: ['Meena', 'Ravi']",
+      "note": "`sorted()` turns the set into a sorted list, so the printed order is always the same."
+    },
+    "notes": [
+      "`{}` makes an empty dictionary, not an empty set. Use `set()`.",
+      "Sets have no index: `my_set[0]` raises a `TypeError`.",
+      "The printing order of a set is not guaranteed; use `sorted()` when order matters.",
+      "Set items must be unchangeable values such as numbers, strings or tuples — a list cannot go inside a set."
+    ],
+    "summary": [
+      "A set holds unique values with no fixed order.",
+      "Create one with `{a, b}` or `set(iterable)`; an empty set is `set()`.",
+      "Use `add()`, `remove()` and `discard()` to change a set.",
+      "`value in my_set` is a very fast way to check membership."
+    ],
+    "tryIt": [
+      {
+        "task": "Add more animals, including a repeat, and see what the set keeps",
+        "lang": "Python",
+        "code": "animals = {\"cat\", \"dog\", \"cow\", \"dog\"}\nanimals.add(\"goat\")\nanimals.add(\"cat\")\nprint(\"Animals:\", sorted(animals))\nprint(\"How many:\", len(animals))"
+      },
+      {
+        "task": "Change the numbers in the loop and check for a different value",
+        "lang": "Python",
+        "code": "numbers = set()\nfor n in [2, 4, 2, 6, 4, 8]:\n    numbers.add(n)\nprint(sorted(numbers))\nprint(\"Is 6 in the set?\", 6 in numbers)\nprint(\"Empty set():\", type(set()).__name__, \"| Empty {}:\", type({}).__name__)"
+      }
+    ]
+  },
+  "Set operations": {
+    "intro": "Sets support the same operations you may know from mathematics. They let you compare two groups of values and find what they share or how they differ, in one short line.\n\nThe union `a | b` gives every value that is in either set. The intersection `a & b` gives only the values found in both. The difference `a - b` gives the values in `a` that are not in `b`, and the symmetric difference `a ^ b` gives values that are in one set or the other, but not both.\n\nEach operator also has a method with a readable name: `union()`, `intersection()`, `difference()` and `symmetric_difference()`. You can also test whether one set is completely inside another with `issubset()`.",
+    "useWhen": [
+      "When you need the items two groups have in common, such as students in both clubs.",
+      "When you want everything from two groups combined without duplicates.",
+      "When you need what is in one group but missing from another.",
+      "When you want to check whether one group is fully contained in another."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "a | b     # union: in a or b\na & b     # intersection: in both\na - b     # difference: in a but not in b\na ^ b     # symmetric difference: in one, not both\n\na.union(b)  a.intersection(b)  a.difference(b)\na.issubset(b)",
+      "note": "Each operation returns a new set and leaves `a` and `b` unchanged."
+    },
+    "examples": [
+      {
+        "text": "Union and intersection",
+        "code": "a = {1, 2, 3}\nb = {3, 4, 5}\nprint(sorted(a | b))   # [1, 2, 3, 4, 5]\nprint(sorted(a & b))   # [3]"
+      },
+      {
+        "text": "Difference and symmetric difference",
+        "code": "a = {1, 2, 3}\nb = {3, 4, 5}\nprint(sorted(a - b))   # [1, 2]\nprint(sorted(a ^ b))   # [1, 2, 4, 5]"
+      },
+      {
+        "text": "Check if one set is inside another",
+        "code": "needed = {\"pen\", \"book\"}\nbag = {\"pen\", \"book\", \"bottle\"}\nprint(needed.issubset(bag))   # True\nprint(needed <= bag)          # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Compare students in two clubs\nmusic = {\"Asha\", \"Ravi\", \"Meena\", \"Arjun\"}\nsports = {\"Ravi\", \"Kiran\", \"Arjun\", \"Divya\"}\n\nprint(\"In both clubs:\", sorted(music & sports))\nprint(\"In any club:\", sorted(music | sports))\nprint(\"Only music:\", sorted(music - sports))\nprint(\"Only sports:\", sorted(sports - music))\nprint(\"In exactly one club:\", sorted(music ^ sports))\nprint(\"Total students:\", len(music | sports))",
+      "output": "In both clubs: ['Arjun', 'Ravi']\nIn any club: ['Arjun', 'Asha', 'Divya', 'Kiran', 'Meena', 'Ravi']\nOnly music: ['Asha', 'Meena']\nOnly sports: ['Divya', 'Kiran']\nIn exactly one club: ['Asha', 'Divya', 'Kiran', 'Meena']\nTotal students: 6",
+      "note": "`a - b` and `b - a` give different answers; the other three operations give the same result whichever way round you write them."
+    },
+    "notes": [
+      "Difference is not symmetric: `a - b` is usually different from `b - a`.",
+      "The operators `|` and `&` need both sides to be sets; the methods such as `union()` also accept lists.",
+      "The results are new sets with no guaranteed order — print `sorted(...)` for a stable display.",
+      "Methods such as `update()` and `intersection_update()` change the set in place instead of returning a new one."
+    ],
+    "summary": [
+      "`|` union, `&` intersection, `-` difference, `^` symmetric difference.",
+      "Each has a matching method, such as `a.union(b)`.",
+      "The operations return new sets and do not change the originals.",
+      "`issubset()` (or `<=`) checks if one set is inside another."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the two shopping lists and see what they have in common",
+        "lang": "Python",
+        "code": "my_list = {\"milk\", \"bread\", \"eggs\", \"tea\"}\nfriend_list = {\"eggs\", \"rice\", \"tea\", \"sugar\"}\nprint(\"Both need:\", sorted(my_list & friend_list))\nprint(\"Only I need:\", sorted(my_list - friend_list))\nprint(\"Everything:\", sorted(my_list | friend_list))"
+      },
+      {
+        "task": "Change the numbers in each set and check the results again",
+        "lang": "Python",
+        "code": "evens = {2, 4, 6, 8, 10}\nthrees = {3, 6, 9}\nprint(\"Union:\", sorted(evens.union(threes)))\nprint(\"Intersection:\", sorted(evens.intersection(threes)))\nprint(\"Difference:\", sorted(evens.difference(threes)))\nprint(\"No overlap?\", evens.isdisjoint(threes))"
+      }
+    ]
+  },
+  "Removing duplicates with sets": {
+    "intro": "A very common job is removing repeated values from a list. Because a set can only hold each value once, converting a list to a set throws away all the duplicates in one step: `set(my_list)`.\n\nIf you need a list again, convert back with `list(set(my_list))`. The catch is that a set does not keep the original order, so the result may come out in a different order.\n\nWhen order does not matter, sort the result with `sorted(set(my_list))`. When the original order does matter, `list(dict.fromkeys(my_list))` removes duplicates while keeping the first appearance of each value.",
+    "useWhen": [
+      "When a list contains repeated values and you only need each value once.",
+      "When you want to count how many different values there are.",
+      "When you clean data, such as email addresses typed more than once.",
+      "When you want a sorted list of unique words or numbers."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "unique = set(my_list)                   # a set, no order\nunique = list(set(my_list))             # back to a list, order may change\nunique = sorted(set(my_list))           # unique and sorted\nunique = list(dict.fromkeys(my_list))   # unique, original order kept",
+      "note": "Pick the form that matches what you need: just uniqueness, sorted output, or the original order."
+    },
+    "examples": [
+      {
+        "text": "Remove duplicates and sort the result",
+        "code": "nums = [4, 2, 4, 1, 2, 4]\nprint(sorted(set(nums)))   # [1, 2, 4]"
+      },
+      {
+        "text": "Count how many different values there are",
+        "code": "votes = [\"A\", \"B\", \"A\", \"C\", \"B\", \"A\"]\nprint(len(set(votes)))   # 3"
+      },
+      {
+        "text": "Remove duplicates but keep the original order",
+        "code": "cities = [\"Pune\", \"Delhi\", \"Pune\", \"Agra\", \"Delhi\"]\nprint(list(dict.fromkeys(cities)))   # ['Pune', 'Delhi', 'Agra']"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Clean a list of email sign-ups\nemails = [\"ravi@mail.com\", \"asha@mail.com\", \"ravi@mail.com\",\n          \"meena@mail.com\", \"asha@mail.com\", \"ravi@mail.com\"]\nprint(\"Sign-ups:\", len(emails))\n\nunique_emails = sorted(set(emails))\nprint(\"Unique people:\", len(unique_emails))\nfor email in unique_emails:\n    print(\" -\", email)\n\nin_order = list(dict.fromkeys(emails))\nprint(\"First-seen order:\", in_order)",
+      "output": "Sign-ups: 6\nUnique people: 3\n - asha@mail.com\n - meena@mail.com\n - ravi@mail.com\nFirst-seen order: ['ravi@mail.com', 'asha@mail.com', 'meena@mail.com']",
+      "note": "`sorted(set(...))` gives a stable alphabetical result, while `dict.fromkeys()` keeps the order in which each email first appeared."
+    },
+    "notes": [
+      "`list(set(x))` may change the order of the items — never rely on it.",
+      "This works only for values that can go in a set; a list of lists cannot be converted to a set.",
+      "\"Apple\" and \"apple\" are different values. Use `lower()` first if case should not matter.",
+      "Converting to a set loses how many times each value appeared; use `count()` before if you need that."
+    ],
+    "summary": [
+      "`set(my_list)` removes all duplicates in one step.",
+      "`sorted(set(my_list))` gives unique values in sorted order.",
+      "`list(dict.fromkeys(my_list))` removes duplicates and keeps the original order.",
+      "`len(set(my_list))` counts how many different values there are."
+    ],
+    "tryIt": [
+      {
+        "task": "Add more repeated marks and see how many different ones remain",
+        "lang": "Python",
+        "code": "marks = [85, 90, 85, 70, 90, 100, 70]\nunique = sorted(set(marks))\nprint(\"All marks:\", marks)\nprint(\"Different marks:\", unique)\nprint(\"Duplicates removed:\", len(marks) - len(unique))"
+      },
+      {
+        "task": "Write your own sentence with repeated words and run it again",
+        "lang": "Python",
+        "code": "sentence = \"to be or not to be\"\nwords = sentence.split()\nunique_words = sorted(set(words))\nprint(\"Total words:\", len(words))\nprint(\"Unique words:\", unique_words)"
+      }
+    ]
+  },
+  "Creating and accessing dictionaries": {
+    "intro": "A dictionary stores data as pairs of keys and values. Instead of finding a value by its position, as in a list, you find it by its key — like looking up a word in a real dictionary to find its meaning.\n\nYou create a dictionary with curly braces, writing each pair as `key: value` and separating pairs with commas: `student = {\"name\": \"Asha\", \"age\": 20}`. Keys are usually strings or numbers and must be unique.\n\nYou read a value by putting its key in square brackets: `student[\"name\"]`. If the key might be missing, use `student.get(\"city\")`, which returns `None` (or a default you choose) instead of raising an error.",
+    "useWhen": [
+      "When each value has a name or label, such as a student's name, age and city.",
+      "When you want to look up a value quickly by a key, like a phone number by name.",
+      "When you need to count things, with the item as the key and the count as the value.",
+      "When you store settings or records that have named fields."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "my_dict = {key1: value1, key2: value2}\nempty = {}\n\nmy_dict[key]                 # read; KeyError if missing\nmy_dict.get(key)             # read; None if missing\nmy_dict.get(key, default)    # read; default if missing\nkey in my_dict               # True or False",
+      "note": "Each item is a `key: value` pair. You look values up by key, not by position."
+    },
+    "examples": [
+      {
+        "text": "Create a dictionary and read values",
+        "code": "student = {\"name\": \"Asha\", \"age\": 20, \"dept\": \"IT\"}\nprint(student[\"name\"])   # Asha\nprint(student[\"age\"])    # 20\nprint(len(student))      # 3"
+      },
+      {
+        "text": "Use get() when a key might be missing",
+        "code": "student = {\"name\": \"Asha\"}\nprint(student.get(\"city\"))            # None\nprint(student.get(\"city\", \"Unknown\")) # Unknown"
+      },
+      {
+        "text": "Check if a key exists",
+        "code": "prices = {\"tea\": 15, \"coffee\": 25}\nprint(\"tea\" in prices)    # True\nprint(\"juice\" in prices)  # False"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# A small phone book\nphone_book = {\n    \"Ravi\": \"98400 11111\",\n    \"Meena\": \"98400 22222\",\n    \"Arjun\": \"98400 33333\",\n}\n\nprint(\"Ravi's number:\", phone_book[\"Ravi\"])\nprint(\"Contacts saved:\", len(phone_book))\n\nname = \"Kiran\"\nif name in phone_book:\n    print(name, \"->\", phone_book[name])\nelse:\n    print(name, \"is not in the phone book\")\n\nprint(\"Meena:\", phone_book.get(\"Meena\", \"not found\"))\nprint(\"Divya:\", phone_book.get(\"Divya\", \"not found\"))",
+      "output": "Ravi's number: 98400 11111\nContacts saved: 3\nKiran is not in the phone book\nMeena: 98400 22222\nDivya: not found",
+      "note": "Checking with `in` or using `get()` with a default keeps the program from crashing when a name is missing."
+    },
+    "notes": [
+      "Reading a missing key with `my_dict[key]` raises a `KeyError`; use `get()` or check with `in` first.",
+      "Keys must be unique. If you write the same key twice, the last value wins.",
+      "Keys must be unchangeable types such as strings, numbers or tuples — not lists.",
+      "`in` checks keys only, not values: `\"Asha\" in student` is `False` even if \"Asha\" is a value."
+    ],
+    "summary": [
+      "A dictionary stores `key: value` pairs inside curly braces.",
+      "Read a value with `my_dict[key]` or the safer `my_dict.get(key)`.",
+      "Keys are unique and must be unchangeable values.",
+      "`key in my_dict` checks whether a key exists."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the details in the dictionary and print another key",
+        "lang": "Python",
+        "code": "book = {\"title\": \"Python Basics\", \"pages\": 220, \"price\": 350}\nprint(\"Title:\", book[\"title\"])\nprint(\"Pages:\", book[\"pages\"])\nprint(\"Number of keys:\", len(book))"
+      },
+      {
+        "task": "Look up a country that is not in the dictionary and see what get() returns",
+        "lang": "Python",
+        "code": "capitals = {\"India\": \"New Delhi\", \"Japan\": \"Tokyo\", \"France\": \"Paris\"}\ncountry = \"Japan\"\nprint(country, \"->\", capitals.get(country, \"unknown\"))\nprint(\"Is Italy saved?\", \"Italy\" in capitals)"
+      }
+    ]
+  },
+  "Adding, updating and deleting keys": {
+    "intro": "Dictionaries are mutable, so you can change them after they are created. Adding a new pair and updating an existing one use the very same syntax: `my_dict[key] = value`.\n\nIf the key does not exist yet, Python adds it. If it already exists, Python replaces the old value with the new one. To change several keys at once, use `update()` with another dictionary.\n\nTo remove a key you can use `del my_dict[key]`, or `pop(key)`, which also gives you back the removed value. `clear()` empties the whole dictionary.",
+    "useWhen": [
+      "When you record new information, such as adding a new student to a marks register.",
+      "When a value changes, such as updating a stock count or a score.",
+      "When you need to delete an entry that is no longer needed.",
+      "When you merge new data from one dictionary into another."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "my_dict[key] = value         # add or update\nmy_dict.update({k1: v1, k2: v2})  # add or update many\n\ndel my_dict[key]             # delete (KeyError if missing)\nvalue = my_dict.pop(key)     # delete and return value\nmy_dict.pop(key, None)       # delete; no error if missing\nmy_dict.clear()              # remove everything",
+      "note": "Assigning to a key adds it if new, or updates it if it already exists."
+    },
+    "examples": [
+      {
+        "text": "Add a new key and update an existing one",
+        "code": "stock = {\"apple\": 10}\nstock[\"banana\"] = 25   # add\nstock[\"apple\"] = 8     # update\nprint(stock)   # {'apple': 8, 'banana': 25}"
+      },
+      {
+        "text": "Update several keys at once",
+        "code": "profile = {\"name\": \"Ravi\", \"age\": 20}\nprofile.update({\"age\": 21, \"city\": \"Salem\"})\nprint(profile)   # {'name': 'Ravi', 'age': 21, 'city': 'Salem'}"
+      },
+      {
+        "text": "Delete keys with del and pop()",
+        "code": "colors = {\"red\": 1, \"green\": 2, \"blue\": 3}\ndel colors[\"red\"]\nremoved = colors.pop(\"green\")\nprint(removed)   # 2\nprint(colors)    # {'blue': 3}"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Keep a register of marks up to date\nmarks = {\"Asha\": 78, \"Ravi\": 65}\nprint(\"Start:\", marks)\n\nmarks[\"Meena\"] = 90          # new student\nmarks[\"Ravi\"] = 70           # corrected mark\nprint(\"After add and update:\", marks)\n\nmarks.update({\"Arjun\": 82, \"Asha\": 80})\nprint(\"After update():\", marks)\n\nleft = marks.pop(\"Ravi\")\nprint(\"Ravi left with\", left, \"marks\")\ndel marks[\"Arjun\"]\nprint(\"Final:\", marks)",
+      "output": "Start: {'Asha': 78, 'Ravi': 65}\nAfter add and update: {'Asha': 78, 'Ravi': 70, 'Meena': 90}\nAfter update(): {'Asha': 80, 'Ravi': 70, 'Meena': 90, 'Arjun': 82}\nRavi left with 70 marks\nFinal: {'Asha': 80, 'Meena': 90}",
+      "note": "New keys are added at the end; updating an existing key keeps its original place in the dictionary."
+    },
+    "notes": [
+      "`del my_dict[key]` and `my_dict.pop(key)` raise `KeyError` if the key is missing; `pop(key, None)` does not.",
+      "Assigning to an existing key silently replaces its value — there is no warning.",
+      "Do not add or delete keys while looping over the same dictionary; loop over `list(my_dict)` instead.",
+      "Since Python 3.7, dictionaries remember the order in which keys were added."
+    ],
+    "summary": [
+      "`my_dict[key] = value` adds a new key or updates an existing one.",
+      "`update()` adds or updates many keys at once.",
+      "`del` removes a key; `pop()` removes it and returns its value.",
+      "`clear()` empties the dictionary."
+    ],
+    "tryIt": [
+      {
+        "task": "Add another dish, change a price and delete one, then run it again",
+        "lang": "Python",
+        "code": "menu = {\"idli\": 30, \"dosa\": 50}\nmenu[\"vada\"] = 20\nmenu[\"dosa\"] = 55\ndel menu[\"idli\"]\nprint(menu)"
+      },
+      {
+        "task": "Change what goes into update() and try popping a key that exists",
+        "lang": "Python",
+        "code": "settings = {\"theme\": \"dark\", \"font\": 14}\nsettings.update(font=16, language=\"English\")\nprint(settings)\nremoved = settings.pop(\"sound\", \"no such key\")\nprint(\"Popped:\", removed)"
+      }
+    ]
+  },
+  "Looping over dictionaries": {
+    "intro": "You can use a `for` loop to visit every entry of a dictionary. A plain `for key in my_dict:` loop gives you the keys one by one, and you can read each value with `my_dict[key]`.\n\nTo get the key and the value together, loop over `my_dict.items()`. Each item is a pair, and you can unpack it straight into two variables: `for name, mark in marks.items():`.\n\nIf you only need the values, loop over `my_dict.values()`. Dictionaries keep the order in which keys were added, so the loop visits them in that order.",
+    "useWhen": [
+      "When you want to print every entry of a dictionary.",
+      "When you need to add up or check all the values, such as a total of prices.",
+      "When you want to find keys whose values meet a condition.",
+      "When you build a new list or dictionary from an existing one."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "for key in my_dict:\n    print(key, my_dict[key])\n\nfor key, value in my_dict.items():\n    print(key, value)\n\nfor value in my_dict.values():\n    print(value)",
+      "note": "`items()` gives (key, value) pairs, `keys()` gives keys, `values()` gives values."
+    },
+    "examples": [
+      {
+        "text": "Loop over the keys",
+        "code": "ages = {\"Ravi\": 20, \"Asha\": 22}\nfor name in ages:\n    print(name)   # Ravi, then Asha"
+      },
+      {
+        "text": "Loop over keys and values together",
+        "code": "ages = {\"Ravi\": 20, \"Asha\": 22}\nfor name, age in ages.items():\n    print(name, \"is\", age)   # Ravi is 20, then Asha is 22"
+      },
+      {
+        "text": "Loop over the values only",
+        "code": "prices = {\"tea\": 15, \"coffee\": 25, \"cake\": 40}\ntotal = 0\nfor price in prices.values():\n    total += price\nprint(total)   # 80"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Report on a class's marks\nmarks = {\"Asha\": 88, \"Ravi\": 45, \"Meena\": 92, \"Arjun\": 67}\n\nfor name, mark in marks.items():\n    result = \"Pass\" if mark >= 50 else \"Fail\"\n    print(f\"{name}: {mark} ({result})\")\n\naverage = sum(marks.values()) / len(marks)\nprint(\"Average:\", average)\n\ntoppers = [name for name, mark in marks.items() if mark > 80]\nprint(\"Above 80:\", toppers)",
+      "output": "Asha: 88 (Pass)\nRavi: 45 (Fail)\nMeena: 92 (Pass)\nArjun: 67 (Pass)\nAverage: 73.0\nAbove 80: ['Asha', 'Meena']",
+      "note": "`marks.items()` hands out each name and mark as a pair, which the loop unpacks into two variables."
+    },
+    "notes": [
+      "Looping directly over a dictionary gives keys, not values.",
+      "Do not forget the brackets: `for k, v in my_dict.items():` — writing `items` without `()` fails.",
+      "Changing the size of a dictionary inside a loop over it raises `RuntimeError`.",
+      "Use `sorted(my_dict)` or `sorted(my_dict.items())` if you want the keys in alphabetical order."
+    ],
+    "summary": [
+      "`for key in my_dict` loops over the keys.",
+      "`for key, value in my_dict.items()` gives both key and value.",
+      "`my_dict.values()` lets you work with the values only.",
+      "Dictionaries are looped in the order the keys were added."
+    ],
+    "tryIt": [
+      {
+        "task": "Add another city and its temperature, then run it again",
+        "lang": "Python",
+        "code": "temps = {\"Chennai\": 34, \"Ooty\": 18, \"Delhi\": 29}\nfor city, temp in temps.items():\n    print(city, \"is\", temp, \"degrees\")"
+      },
+      {
+        "task": "Change the stock numbers and see which items need refilling",
+        "lang": "Python",
+        "code": "stock = {\"pens\": 40, \"pencils\": 5, \"erasers\": 0, \"rulers\": 12}\nfor item in stock:\n    if stock[item] < 10:\n        print(\"Refill\", item, \"- only\", stock[item], \"left\")\nprint(\"Total items:\", sum(stock.values()))"
+      }
+    ]
+  },
+  "Dictionary methods": {
+    "intro": "Dictionaries come with built-in methods that make common jobs easy. You have already met some of them: `get()` reads safely, `update()` adds many keys and `pop()` removes one.\n\n`keys()`, `values()` and `items()` give you views of the keys, the values and the pairs. They are handy in loops, and you can turn them into lists with `list()`.\n\nOther useful methods are `setdefault()`, which returns a key's value and adds the key with a default if it is missing, `copy()`, which makes a separate copy, and `dict.fromkeys()`, which builds a new dictionary from a list of keys.",
+    "useWhen": [
+      "When you need all the keys or all the values of a dictionary as a list.",
+      "When you want to read a key safely without risking a `KeyError`.",
+      "When you need an independent copy of a dictionary before changing it.",
+      "When you count or group items and want to set a starting value for new keys."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "my_dict.keys()     my_dict.values()     my_dict.items()\nmy_dict.get(key, default)\nmy_dict.setdefault(key, default)\nmy_dict.update(other)      my_dict.pop(key)\nmy_dict.copy()             my_dict.clear()\ndict.fromkeys(keys, value)",
+      "note": "Call each method with a dot on the dictionary. Most of them leave the dictionary unchanged and return something useful."
+    },
+    "examples": [
+      {
+        "text": "Get keys, values and pairs",
+        "code": "car = {\"brand\": \"Tata\", \"year\": 2024}\nprint(list(car.keys()))    # ['brand', 'year']\nprint(list(car.values()))  # ['Tata', 2024]\nprint(list(car.items()))   # [('brand', 'Tata'), ('year', 2024)]"
+      },
+      {
+        "text": "Make a real copy before changing",
+        "code": "original = {\"a\": 1}\ncopy_dict = original.copy()\ncopy_dict[\"b\"] = 2\nprint(original)    # {'a': 1}\nprint(copy_dict)   # {'a': 1, 'b': 2}"
+      },
+      {
+        "text": "Build a dictionary from a list of keys",
+        "code": "subjects = [\"maths\", \"science\", \"english\"]\nmarks = dict.fromkeys(subjects, 0)\nprint(marks)   # {'maths': 0, 'science': 0, 'english': 0}"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Count words and group them by first letter\nwords = [\"apple\", \"banana\", \"avocado\", \"cherry\", \"banana\", \"apple\", \"apple\"]\n\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\nprint(\"Counts:\", counts)\n\ngroups = {}\nfor word in counts:\n    groups.setdefault(word[0], []).append(word)\nprint(\"Groups:\", groups)\n\nprint(\"Different words:\", list(counts.keys()))\nprint(\"Total words:\", sum(counts.values()))\nprint(\"Most common:\", max(counts, key=counts.get))",
+      "output": "Counts: {'apple': 3, 'banana': 2, 'avocado': 1, 'cherry': 1}\nGroups: {'a': ['apple', 'avocado'], 'b': ['banana'], 'c': ['cherry']}\nDifferent words: ['apple', 'banana', 'avocado', 'cherry']\nTotal words: 7\nMost common: apple",
+      "note": "`counts.get(word, 0)` returns 0 the first time a word is seen, so the count can start from 1 without an error."
+    },
+    "notes": [
+      "`keys()`, `values()` and `items()` are views, not lists; wrap them in `list()` if you need indexing.",
+      "`b = a` does not copy a dictionary — both names share it. Use `a.copy()`.",
+      "`setdefault()` adds the key if it is missing, while `get()` never changes the dictionary.",
+      "`dict.fromkeys(keys, [])` gives every key the same list object; use a loop or comprehension for separate lists."
+    ],
+    "summary": [
+      "`keys()`, `values()` and `items()` give the parts of a dictionary.",
+      "`get()` and `setdefault()` read keys safely, with a default value.",
+      "`update()`, `pop()` and `clear()` change the dictionary.",
+      "`copy()` makes an independent copy; `dict.fromkeys()` builds a new dictionary."
+    ],
+    "tryIt": [
+      {
+        "task": "Type a different word and count its letters",
+        "lang": "Python",
+        "code": "word = \"banana\"\ncounts = {}\nfor letter in word:\n    counts[letter] = counts.get(letter, 0) + 1\nprint(counts)\nprint(\"Letters used:\", list(counts.keys()))"
+      },
+      {
+        "task": "Add another subject, then see what popitem() removes",
+        "lang": "Python",
+        "code": "marks = {\"maths\": 90, \"science\": 85, \"english\": 78}\nbackup = marks.copy()\nlast = marks.popitem()\nprint(\"Removed:\", last)\nprint(\"Now:\", marks)\nprint(\"Backup:\", backup)"
+      }
+    ]
+  },
+  "Defining and calling functions": {
+    "intro": "A function is a named block of code that does one job. You write it once and then run it as many times as you like just by using its name. You have already used built-in functions such as `print()` and `len()`; now you can make your own.\n\nYou define a function with the keyword `def`, followed by its name, brackets and a colon. The lines that belong to the function are indented below it. Defining a function does not run it.\n\nTo run the code, you call the function by writing its name followed by brackets, such as `greet()`. Each call runs the body from the top. Functions make programs shorter, easier to read and easier to fix.",
+    "useWhen": [
+      "When you need to do the same job in several places in your program.",
+      "When a program is getting long and you want to split it into small, named steps.",
+      "When you want to test one piece of logic on its own.",
+      "When a block of code deserves a clear name that explains what it does."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "def function_name():\n    \"\"\"Optional short description.\"\"\"\n    statement\n    statement\n\nfunction_name()   # call it",
+      "note": "`def`, a name, brackets and a colon start the function. The indented lines are its body. Calling it needs the brackets."
+    },
+    "examples": [
+      {
+        "text": "Define a function and call it",
+        "code": "def greet():\n    print(\"Welcome to Python!\")\n\ngreet()   # Welcome to Python!"
+      },
+      {
+        "text": "Call the same function several times",
+        "code": "def line():\n    print(\"-\" * 10)\n\nline()\nprint(\"Report\")\nline()"
+      },
+      {
+        "text": "A function can call another function",
+        "code": "def say_hello():\n    print(\"Hello\")\n\ndef say_hello_twice():\n    say_hello()\n    say_hello()\n\nsay_hello_twice()   # Hello, then Hello"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Use functions to print a small receipt\ndef print_line():\n    print(\"=\" * 24)\n\ndef print_header():\n    print_line()\n    print(\"     KALVI STATIONERY\")\n    print_line()\n\ndef print_footer():\n    print_line()\n    print(\"  Thank you, visit again\")\n    print_line()\n\nprint_header()\nprint(\"Notebook x 2      90.00\")\nprint(\"Pen x 3           30.00\")\nprint_footer()",
+      "output": "========================\n     KALVI STATIONERY\n========================\nNotebook x 2      90.00\nPen x 3           30.00\n========================\n  Thank you, visit again\n========================",
+      "note": "`print_line()` is written once but used four times, so changing the border style needs only one edit."
+    },
+    "notes": [
+      "A function must be defined before the line that calls it runs, or Python raises `NameError`.",
+      "Writing `greet` without brackets does not call the function; it only refers to it.",
+      "The body must be indented. An empty function needs `pass` as its body.",
+      "Use clear, lowercase names with underscores, such as `print_report`, that say what the function does."
+    ],
+    "summary": [
+      "A function is a named, reusable block of code.",
+      "Define it with `def name():` and an indented body.",
+      "Call it with `name()` — defining alone does not run it.",
+      "Functions keep programs short, organised and easy to change."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the message inside the function and call it three times",
+        "lang": "Python",
+        "code": "def welcome():\n    print(\"Welcome to Python class\")\n    print(\"Let's write some code today\")\n\nwelcome()"
+      },
+      {
+        "task": "Add one more row to the triangle and call show_triangle() twice",
+        "lang": "Python",
+        "code": "def show_star_row():\n    print(\"* * * * *\")\n\ndef show_triangle():\n    print(\"*\")\n    print(\"* *\")\n    print(\"* * *\")\n\nshow_triangle()\nshow_star_row()"
+      }
+    ]
+  },
+  "Parameters and arguments": {
+    "intro": "Most functions need some information to do their job. Parameters are the names you list inside the brackets when you define a function. Arguments are the actual values you pass in when you call it.\n\nIn `def greet(name):`, `name` is a parameter. In `greet(\"Asha\")`, `\"Asha\"` is the argument. When the function runs, the parameter `name` holds the value `\"Asha\"`, and you use it like any other variable.\n\nA function can have several parameters separated by commas. By default, arguments are matched to parameters by position: the first argument goes to the first parameter, the second to the second, and so on.",
+    "useWhen": [
+      "When a function should work with different values each time it is called.",
+      "When you want one function, such as `area(length, width)`, to handle many cases.",
+      "When the same steps apply to different names, numbers or lists.",
+      "When you want to avoid relying on global variables inside a function."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "def function_name(param1, param2):\n    # use param1 and param2 here\n    ...\n\nfunction_name(arg1, arg2)   # arg1 -> param1, arg2 -> param2",
+      "note": "Parameters are the names in the definition; arguments are the values in the call. They are matched in order."
+    },
+    "examples": [
+      {
+        "text": "A function with one parameter",
+        "code": "def greet(name):\n    print(\"Hello,\", name)\n\ngreet(\"Asha\")   # Hello, Asha\ngreet(\"Ravi\")   # Hello, Ravi"
+      },
+      {
+        "text": "A function with two parameters",
+        "code": "def show_area(length, width):\n    print(\"Area:\", length * width)\n\nshow_area(5, 3)   # Area: 15"
+      },
+      {
+        "text": "Pass a list as an argument",
+        "code": "def show_total(numbers):\n    print(\"Total:\", sum(numbers))\n\nshow_total([10, 20, 30])   # Total: 60"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Print simple report cards using parameters\ndef report(name, marks):\n    total = sum(marks)\n    average = total / len(marks)\n    print(\"Student:\", name)\n    print(\"  Total:\", total)\n    print(\"  Average:\", round(average, 1))\n\nreport(\"Asha\", [78, 85, 90])\nreport(\"Ravi\", [60, 72, 55])",
+      "output": "Student: Asha\n  Total: 253\n  Average: 84.3\nStudent: Ravi\n  Total: 187\n  Average: 62.3",
+      "note": "The same function printed two different report cards because each call passed different arguments."
+    },
+    "notes": [
+      "The number of arguments must match the number of parameters, or Python raises a `TypeError`.",
+      "Order matters: `show_area(3, 5)` gives `length=3` and `width=5`.",
+      "Parameters exist only inside the function; you cannot use them outside it.",
+      "Inside a function, changing a list passed as an argument also changes the caller's list."
+    ],
+    "summary": [
+      "Parameters are names in the function definition.",
+      "Arguments are the values you pass when calling the function.",
+      "Arguments are matched to parameters by position.",
+      "Parameters let one function work with many different values."
+    ],
+    "tryIt": [
+      {
+        "task": "Call multiply() with your own numbers",
+        "lang": "Python",
+        "code": "def multiply(a, b):\n    print(a, \"x\", b, \"=\", a * b)\n\nmultiply(6, 7)\nmultiply(12, 3)"
+      },
+      {
+        "task": "Call introduce() with your own name and city",
+        "lang": "Python",
+        "code": "def introduce(name, city):\n    print(\"My name is\", name)\n    print(\"I live in\", city)\n\nintroduce(\"Divya\", \"Coimbatore\")"
+      }
+    ]
+  },
+  "Return values": {
+    "intro": "A function can send a result back to the code that called it by using the `return` statement. The value after `return` becomes the value of the function call, so you can store it in a variable, print it or use it in a calculation.\n\n`print()` and `return` are different. `print()` only shows a value on the screen; `return` hands the value back so the rest of your program can use it.\n\nWhen Python reaches `return`, the function stops immediately. A function with no `return` statement still gives back a value: the special value `None`. You can return several values at once by separating them with commas — they come back as a tuple.",
+    "useWhen": [
+      "When a function calculates something that the rest of the program needs to use.",
+      "When you want to store the result of a function in a variable.",
+      "When you want to use a function inside an expression, such as `total = price(a) + price(b)`.",
+      "When a function needs to stop early once it knows the answer."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "def function_name(params):\n    ...\n    return value\n\nresult = function_name(args)\n\ndef two_results():\n    return value1, value2    # returned as a tuple\na, b = two_results()",
+      "note": "`return` sends a value back and ends the function. Without `return`, the function gives back `None`."
+    },
+    "examples": [
+      {
+        "text": "Return a result and store it",
+        "code": "def square(n):\n    return n * n\n\nresult = square(6)\nprint(result)   # 36"
+      },
+      {
+        "text": "Use returned values in an expression",
+        "code": "def add(a, b):\n    return a + b\n\ntotal = add(2, 3) + add(10, 20)\nprint(total)   # 35"
+      },
+      {
+        "text": "Return two values at once",
+        "code": "def min_max(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = min_max([7, 2, 9, 4])\nprint(low, high)   # 2 9"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Functions that return results for the rest of the program\ndef average(marks):\n    return sum(marks) / len(marks)\n\ndef grade(avg):\n    if avg >= 90:\n        return \"A\"\n    if avg >= 75:\n        return \"B\"\n    if avg >= 50:\n        return \"C\"\n    return \"F\"\n\ndef no_return():\n    x = 5\n\nasha_avg = average([88, 92, 95])\nravi_avg = average([60, 70, 65])\nprint(\"Asha:\", round(asha_avg, 1), grade(asha_avg))\nprint(\"Ravi:\", ravi_avg, grade(ravi_avg))\nprint(\"Without return:\", no_return())",
+      "output": "Asha: 91.7 A\nRavi: 65.0 C\nWithout return: None",
+      "note": "Each `return` inside `grade()` ends the function as soon as the right grade is found, so no `elif` is needed."
+    },
+    "notes": [
+      "`print()` inside a function is not the same as `return`; a printed value cannot be stored or reused.",
+      "Any code after a `return` in the same block never runs.",
+      "A function without `return` gives back `None`, which often causes surprising `None` values in output.",
+      "`return a, b` returns one tuple; unpack it with `x, y = func()`."
+    ],
+    "summary": [
+      "`return` sends a value back to the caller and ends the function.",
+      "The returned value can be stored, printed or used in calculations.",
+      "A function without `return` gives back `None`.",
+      "Return several values with commas; they arrive as a tuple."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the temperatures and see the converted values",
+        "lang": "Python",
+        "code": "def to_fahrenheit(celsius):\n    return celsius * 9 / 5 + 32\n\nprint(to_fahrenheit(30))\nprint(to_fahrenheit(100))"
+      },
+      {
+        "task": "Try different numbers and check whether each one is even",
+        "lang": "Python",
+        "code": "def is_even(number):\n    return number % 2 == 0\n\nfor n in [4, 7, 10]:\n    print(n, \"is even:\", is_even(n))"
+      }
+    ]
+  },
+  "Default and keyword arguments": {
+    "intro": "A default argument gives a parameter a value to use when the caller does not pass one. You set it in the definition with an equals sign: `def greet(name, greeting=\"Hello\"):`. Now `greet(\"Asha\")` works, and `greet(\"Asha\", \"Hi\")` overrides the default.\n\nKeyword arguments let the caller name the parameter they are filling, as in `greet(name=\"Asha\", greeting=\"Hi\")`. Because each value is labelled, the order no longer matters, and the call is easier to read.\n\nYou can mix the two styles, but positional arguments must come first, and in the definition, parameters with defaults must come after those without.",
+    "useWhen": [
+      "When a parameter usually has the same value and the caller should not have to type it every time.",
+      "When a function has several parameters and named arguments make calls clearer.",
+      "When you want to skip some optional parameters and set only the ones you need.",
+      "When you add a new option to an existing function without breaking older calls."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "def function_name(required, optional=default_value):\n    ...\n\nfunction_name(value)                       # uses the default\nfunction_name(value, other_value)          # overrides it\nfunction_name(required=value, optional=x)  # keyword arguments",
+      "note": "Defaults are set in the definition with `=`. Keyword arguments are named in the call with `=`."
+    },
+    "examples": [
+      {
+        "text": "Use a default value",
+        "code": "def greet(name, greeting=\"Hello\"):\n    print(greeting + \",\", name)\n\ngreet(\"Asha\")          # Hello, Asha\ngreet(\"Ravi\", \"Hi\")    # Hi, Ravi"
+      },
+      {
+        "text": "Call with keyword arguments in any order",
+        "code": "def describe(name, age):\n    print(name, \"is\", age)\n\ndescribe(age=20, name=\"Meena\")   # Meena is 20"
+      },
+      {
+        "text": "Built-in functions use keyword arguments too",
+        "code": "print(\"a\", \"b\", \"c\", sep=\"-\")   # a-b-c\nprint(\"No new line\", end=\"!\\n\")  # No new line!"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Calculate prices with optional tax and discount\ndef final_price(price, tax=0.18, discount=0):\n    after_discount = price - discount\n    return round(after_discount * (1 + tax), 2)\n\nprint(\"Default tax:\", final_price(100))\nprint(\"5% tax:\", final_price(100, 0.05))\nprint(\"With discount:\", final_price(100, discount=20))\nprint(\"All named:\", final_price(discount=10, price=200, tax=0))",
+      "output": "Default tax: 118.0\n5% tax: 105.0\nWith discount: 94.4\nAll named: 190",
+      "note": "The third call skips `tax` and sets only `discount` by naming it, which is only possible with keyword arguments."
+    },
+    "notes": [
+      "Parameters with defaults must come after those without: `def f(a=1, b):` is a syntax error.",
+      "Positional arguments must come before keyword arguments in a call: `f(x=1, 2)` is an error.",
+      "Do not use a list or dictionary as a default value (`def f(items=[])`); use `None` and create the list inside.",
+      "Naming the same parameter twice, by position and by keyword, raises a `TypeError`."
+    ],
+    "summary": [
+      "Default arguments give parameters a value when none is passed.",
+      "Keyword arguments name the parameter, so order does not matter.",
+      "Defaults go after required parameters; positional arguments go before keyword ones.",
+      "Use `None` as the default for lists and dictionaries."
+    ],
+    "tryIt": [
+      {
+        "task": "Call make_tea() with your own choices using keyword arguments",
+        "lang": "Python",
+        "code": "def make_tea(sugar=1, milk=True):\n    if milk:\n        print(\"Tea with milk and\", sugar, \"spoon(s) of sugar\")\n    else:\n        print(\"Black tea with\", sugar, \"spoon(s) of sugar\")\n\nmake_tea()\nmake_tea(sugar=2)\nmake_tea(milk=False, sugar=0)"
+      },
+      {
+        "task": "Change the default exponent to 3 and call the function again",
+        "lang": "Python",
+        "code": "def power(base, exponent=2):\n    return base ** exponent\n\nprint(power(5))\nprint(power(2, 10))\nprint(power(exponent=3, base=4))"
+      }
+    ]
+  },
+  "*args and **kwargs": {
+    "intro": "Sometimes you do not know in advance how many arguments a function will receive. Python gives you two special parameters for this. `*args` collects any number of extra positional arguments into a tuple.\n\n`**kwargs` does the same for keyword arguments: it collects any number of `name=value` arguments into a dictionary. The names `args` and `kwargs` are only a convention; the important parts are the single star `*` and the double star `**`.\n\nYou can use them together with normal parameters. The order in the definition must be: normal parameters, then `*args`, then any parameters with defaults or keyword-only parameters, then `**kwargs`. The stars also work in reverse in a call, unpacking a list or dictionary into separate arguments.",
+    "useWhen": [
+      "When a function should accept any number of values, like `print()` or `max()`.",
+      "When you want to accept optional named settings without listing each one.",
+      "When you write a function that passes its arguments on to another function.",
+      "When you have values in a list or dictionary and want to pass them as separate arguments."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "def function_name(normal, *args, **kwargs):\n    # args   -> tuple of extra positional values\n    # kwargs -> dict of extra keyword values\n    ...\n\nfunction_name(1, 2, 3, a=4, b=5)\nfunction_name(*my_list, **my_dict)   # unpack into arguments",
+      "note": "`*` gathers extra positional arguments into a tuple; `**` gathers extra keyword arguments into a dictionary."
+    },
+    "examples": [
+      {
+        "text": "Add any number of values with *args",
+        "code": "def total(*args):\n    return sum(args)\n\nprint(total(1, 2))          # 3\nprint(total(5, 10, 15, 20)) # 50"
+      },
+      {
+        "text": "Accept any named values with **kwargs",
+        "code": "def show_info(**kwargs):\n    for key, value in kwargs.items():\n        print(key, \"=\", value)\n\nshow_info(name=\"Asha\", city=\"Madurai\")   # name = Asha, city = Madurai"
+      },
+      {
+        "text": "Unpack a list and a dictionary into a call",
+        "code": "def area(length, width):\n    return length * width\n\nsizes = [4, 5]\nprint(area(*sizes))             # 20\nprint(area(**{\"length\": 2, \"width\": 3}))   # 6"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Build a student profile with *args and **kwargs\ndef make_profile(name, *subjects, **details):\n    print(\"Name:\", name)\n    print(\"Subjects:\", subjects)\n    print(\"Number of subjects:\", len(subjects))\n    for key, value in details.items():\n        print(f\"{key.title()}: {value}\")\n    print()\n\nmake_profile(\"Asha\", \"Maths\", \"Physics\", age=19, city=\"Chennai\")\nmake_profile(\"Ravi\", \"Python\")",
+      "output": "Name: Asha\nSubjects: ('Maths', 'Physics')\nNumber of subjects: 2\nAge: 19\nCity: Chennai\n\nName: Ravi\nSubjects: ('Python',)\nNumber of subjects: 1",
+      "note": "`subjects` is always a tuple and `details` is always a dictionary — even when nothing extra is passed, they are just empty."
+    },
+    "notes": [
+      "`*args` is a tuple and `**kwargs` is a dictionary inside the function.",
+      "The order in the definition must be: normal parameters, `*args`, then `**kwargs`. Getting it wrong is a syntax error.",
+      "Parameters written after `*args` can only be passed by keyword.",
+      "Use these only when you really need a flexible number of arguments; plain parameters are clearer otherwise."
+    ],
+    "summary": [
+      "`*args` collects any number of positional arguments into a tuple.",
+      "`**kwargs` collects any number of keyword arguments into a dictionary.",
+      "In a call, `*list` and `**dict` unpack values into separate arguments.",
+      "Order in a definition: normal, `*args`, then `**kwargs`."
+    ],
+    "tryIt": [
+      {
+        "task": "Pass more numbers to average() and see the result change",
+        "lang": "Python",
+        "code": "def average(*numbers):\n    return sum(numbers) / len(numbers)\n\nprint(average(10, 20, 30))\nprint(average(4, 8))"
+      },
+      {
+        "task": "Add another option to the order and run it again",
+        "lang": "Python",
+        "code": "def order(item, **options):\n    print(\"Order:\", item)\n    for key, value in options.items():\n        print(\" \", key, \"->\", value)\n\norder(\"Pizza\", size=\"large\", cheese=\"extra\")"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+/* The reading surface stays fixed while the product illustrations move. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .kt-chapter i {
+      transform-origin: left;
+      animation: kalvi-rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    .ks-frame .ks-frame-title {
+      animation: kalvi-print-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    @keyframes kalvi-rule-draw { from { transform: scaleX(.08); } to { transform: scaleX(1); } }
+    @keyframes kalvi-print-arrive { from { transform: translateY(12px); } to { transform: translateY(0); } }
+  }
+}

@@ -1,0 +1,1170 @@
+{
+  "Why Python is easy to learn": {
+    "intro": "Python was designed to be easy to read and easy to write. Its creator wanted code that looks clean and uncluttered, so Python uses ordinary English words such as `if`, `else`, `for`, `in`, `and`, `or` and `not` instead of lots of symbols.\n\nA Python program is usually much shorter than the same program in languages like Java or C. You do not have to declare the type of a variable, you do not end lines with semicolons, and you do not wrap blocks in curly braces. Indentation shows the structure, so the code is tidy by default.\n\nPython also gives you fast feedback. You can type a line into the interpreter and see the result straight away, and when something goes wrong the error message tells you the line number and what kind of mistake it was.",
+    "useWhen": [
+      "When you are writing your very first programs and want to focus on ideas, not punctuation.",
+      "When you want to try something quickly and see the result immediately.",
+      "When you need code that classmates or teammates can read and understand easily.",
+      "When you want a language you can keep using later for real jobs in data, web and AI."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "# Python reads close to plain English\nif condition and other_condition:\n    do_something()\nelse:\n    do_something_else()",
+      "note": "Keywords are normal words, blocks are shown by indentation, and there is no extra punctuation to remember."
+    },
+    "examples": [
+      {
+        "text": "Print a message in a single line",
+        "code": "print(\"Learning Python is fun!\")"
+      },
+      {
+        "text": "Create variables without declaring a type",
+        "code": "price = 250\nitem = \"Notebook\"\nprint(item, price)      # Notebook 250"
+      },
+      {
+        "text": "Loop through a list in a way that reads like English",
+        "code": "for fruit in [\"apple\", \"mango\", \"banana\"]:\n    print(fruit)"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Find the total and average of some marks\nmarks = [78, 92, 85, 64, 90]\n\ntotal = sum(marks)\naverage = total / len(marks)\n\nprint(\"Total:\", total)\nprint(\"Average:\", average)\n\nif average >= 75:\n    print(\"Great work!\")\nelse:\n    print(\"Keep practising.\")",
+      "output": "Total: 409\nAverage: 81.8\nGreat work!",
+      "note": "Built-in tools like `sum()` and `len()` do the hard work, so the whole program is only a few readable lines."
+    },
+    "notes": [
+      "Easy to learn does not mean Python is only for beginners — large companies use it for serious software.",
+      "Python is strict about indentation. Mixing tabs and spaces is a common beginner mistake; always use 4 spaces.",
+      "Python is case-sensitive: `Total` and `total` are two different names.",
+      "Read error messages from the bottom up — the last line says what went wrong."
+    ],
+    "summary": [
+      "Python uses simple English keywords and very little punctuation.",
+      "Programs are short because there are no type declarations, semicolons or braces.",
+      "You can test ideas instantly and get clear error messages.",
+      "Readable code is easier to fix, share and maintain."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the item, the price and the quantity, then run it again",
+        "lang": "Python",
+        "code": "item = \"Pen\"\nprice = 15\nquantity = 4\ntotal = price * quantity\nprint(\"Item:\", item)\nprint(\"Total cost:\", total)"
+      },
+      {
+        "task": "Change the temperature to 25 and see which message prints",
+        "lang": "Python",
+        "code": "temperature = 32\nif temperature > 30:\n    print(\"It is a hot day\")\nelse:\n    print(\"It is a pleasant day\")"
+      }
+    ]
+  },
+  "How Python executes code": {
+    "intro": "When you run a Python program, the Python interpreter does the work in two steps. First it checks your source code (the `.py` file) and translates it into a simpler form called bytecode. Then the Python Virtual Machine (PVM) runs that bytecode, one instruction at a time.\n\nAll of this happens automatically when you type `python program.py`. You never see a separate compile step, which is why Python is called an interpreted language.\n\nThe statements in a file run from top to bottom, in order. If Python finds a syntax mistake, nothing runs at all. If a line fails while running (for example dividing by zero), the lines above it have already run, and the program stops at that line with an error.",
+    "useWhen": [
+      "When you want to understand why your program prints things in a certain order.",
+      "When you need to read an error message and find which line caused it.",
+      "When you wonder why some mistakes stop the whole program but others stop it halfway.",
+      "When you see `__pycache__` folders or `.pyc` files and want to know what they are."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "python program.py\n\n# What happens inside:\n# program.py (source code)\n#   -> compiled to bytecode\n#   -> bytecode run by the Python Virtual Machine\n#   -> output appears on the screen",
+      "note": "You only run one command. Python compiles and runs the program for you."
+    },
+    "examples": [
+      {
+        "text": "Statements run from top to bottom",
+        "code": "print(\"first\")\nprint(\"second\")\nprint(\"third\")"
+      },
+      {
+        "text": "A value must be created before it is used",
+        "code": "x = 10\nprint(x + 5)      # 15"
+      },
+      {
+        "text": "A runtime error stops the program at that line",
+        "code": "print(\"start\")\nprint(10 / 0)     # ZeroDivisionError — program stops here\nprint(\"end\")      # never runs"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Each line runs in order, top to bottom\nprint(\"Step 1: set up the values\")\nlength = 8\nwidth = 5\n\nprint(\"Step 2: calculate the area\")\narea = length * width\n\nprint(\"Step 3: show the result\")\nprint(\"Area =\", area)",
+      "output": "Step 1: set up the values\nStep 2: calculate the area\nStep 3: show the result\nArea = 40",
+      "note": "The output appears in exactly the same order as the `print()` lines in the file."
+    },
+    "notes": [
+      "Python is compiled to bytecode and then interpreted by the PVM — this happens behind the scenes.",
+      "A syntax error (for example a missing `:`) is found before running, so not even the first line runs.",
+      "A runtime error (for example dividing by zero) happens while running, so earlier lines have already run.",
+      "Using a variable before the line that creates it gives a `NameError`.",
+      "The `__pycache__` folder holds saved bytecode so imports load faster next time. It is safe to delete."
+    ],
+    "summary": [
+      "Python turns your source code into bytecode, then the PVM runs it.",
+      "Statements run in order from top to bottom.",
+      "Syntax errors stop the program before it starts; runtime errors stop it at the failing line.",
+      "You run everything with a single command: `python file.py`."
+    ],
+    "tryIt": [
+      {
+        "task": "Swap the order of the print lines and see how the output changes",
+        "lang": "Python",
+        "code": "print(\"Wake up\")\nprint(\"Brush teeth\")\nprint(\"Eat breakfast\")\nprint(\"Go to school\")"
+      },
+      {
+        "task": "Change the starting value of total and follow how each line updates it",
+        "lang": "Python",
+        "code": "total = 10\nprint(\"Start:\", total)\ntotal = total + 5\nprint(\"After adding 5:\", total)\ntotal = total * 2\nprint(\"After doubling:\", total)"
+      }
+    ]
+  },
+  "Python Interactive Mode vs Script Mode": {
+    "intro": "There are two ways to run Python code. In interactive mode you type `python` in a terminal and get the `>>>` prompt. Each line you type runs immediately and the result is shown straight away. This mode is also called the REPL (Read, Evaluate, Print, Loop).\n\nIn script mode you write your code in a file such as `hello.py` and run the whole file with `python hello.py`. The code is saved, so you can run it again, change it and share it.\n\nOne important difference: in interactive mode, typing an expression like `2 + 3` shows `5` automatically. In a script, nothing is shown unless you use `print()`.",
+    "useWhen": [
+      "When you want to test a small idea or check what a function does — use interactive mode.",
+      "When you want to use Python as a quick calculator — use interactive mode.",
+      "When you write a program you want to keep, run again or share — use script mode.",
+      "When your program is longer than a few lines — use script mode."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "# Interactive mode: start Python, then type at the >>> prompt\n>>> 2 + 3\n5\n>>> exit()\n\n# Script mode: save code in a file, then run the file\npython hello.py",
+      "note": "`>>>` is the interactive prompt — you do not type it yourself. Leave interactive mode with `exit()`."
+    },
+    "examples": [
+      {
+        "text": "Interactive mode shows the value of an expression automatically",
+        "code": ">>> 10 * 3\n30\n>>> \"hi\" * 2\n'hihi'"
+      },
+      {
+        "text": "In a script, an expression on its own shows nothing",
+        "code": "10 * 3            # no output in script mode"
+      },
+      {
+        "text": "In a script, use print() to see a value",
+        "code": "print(10 * 3)     # 30"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Save this as shopping.py and run: python shopping.py\nitems = 3\nprice_each = 40\n\ntotal = items * price_each\ntotal              # shows nothing in a script\nprint(\"Total cost:\", total)",
+      "output": "Total cost: 120",
+      "note": "The bare `total` line prints nothing in script mode. Only `print()` produces output."
+    },
+    "notes": [
+      "Interactive mode is for trying things out; nothing you type there is saved.",
+      "In interactive mode, a line that ends with `:` (like an `if`) shows a `...` prompt for the indented lines. Press Enter on an empty line to finish.",
+      "Do not type `>>>` into a script file — it is only the prompt shown by the interpreter.",
+      "In a script, forgetting `print()` is the most common reason for \"my program shows nothing\"."
+    ],
+    "summary": [
+      "Interactive mode (`>>>`) runs each line at once and shows results automatically.",
+      "Script mode runs a saved `.py` file with `python file.py`.",
+      "In scripts you must use `print()` to see output.",
+      "Use interactive mode to experiment and script mode to build real programs."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the numbers, then add your own print() line to see a new result",
+        "lang": "Python",
+        "code": "length = 12\nwidth = 7\nprint(length + width)\nprint(length * width)\nprint(\"Perimeter:\", 2 * (length + width))"
+      },
+      {
+        "task": "Change the last line to just len(greeting) and see that it prints nothing in a script",
+        "lang": "Python",
+        "code": "name = \"Ravi\"\ngreeting = \"Hello, \" + name\nprint(greeting)\nprint(len(greeting))"
+      }
+    ]
+  },
+  "Python Block Structure and Indentation": {
+    "intro": "A block is a group of statements that belong together — for example the lines that run when an `if` condition is true, or the lines inside a loop or a function. Many languages mark blocks with curly braces `{ }`. Python uses indentation instead.\n\nA block always starts after a line that ends with a colon `:`. Every line in the block is indented by the same amount, usually 4 spaces. When the indentation goes back to the previous level, the block has ended.\n\nBecause indentation is part of the rules, wrong indentation is not just ugly — it is an error, or it changes what your program does.",
+    "useWhen": [
+      "When you write an `if`, `elif` or `else` statement.",
+      "When you write a `for` or `while` loop.",
+      "When you define a function with `def` or a class with `class`.",
+      "When you put one block inside another (nested blocks)."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "header line:\n    statement in the block\n    statement in the block\n    inner header:\n        statement in the inner block\nstatement after the block",
+      "note": "The header ends with `:`. Each level of nesting adds 4 more spaces."
+    },
+    "examples": [
+      {
+        "text": "Two lines inside an if block",
+        "code": "age = 20\nif age >= 18:\n    print(\"Adult\")\n    print(\"Can vote\")\nprint(\"Done\")       # outside the block, always runs"
+      },
+      {
+        "text": "A block inside a loop",
+        "code": "for n in [1, 2, 3]:\n    print(\"Number:\", n)\nprint(\"Loop finished\")"
+      },
+      {
+        "text": "Wrong indentation causes an error",
+        "code": "if True:\nprint(\"Hi\")        # IndentationError: expected an indented block"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Nested blocks: a loop with an if-else inside\nscores = [45, 82, 67]\n\nfor score in scores:\n    print(\"Score:\", score)\n    if score >= 50:\n        print(\"  Pass\")\n    else:\n        print(\"  Fail\")\n\nprint(\"All scores checked\")",
+      "output": "Score: 45\n  Fail\nScore: 82\n  Pass\nScore: 67\n  Pass\nAll scores checked",
+      "note": "The `if` and `else` are indented once (inside the loop); `Pass` and `Fail` are indented twice (inside the if/else)."
+    },
+    "notes": [
+      "Always use 4 spaces per level. Do not mix tabs and spaces.",
+      "Forgetting the `:` at the end of the header line is a very common `SyntaxError`.",
+      "All lines in the same block must line up exactly — one extra space causes an `IndentationError`.",
+      "Moving a line in or out by one level changes whether it is part of the block, which changes how the program behaves.",
+      "An empty block is not allowed. Use `pass` as a placeholder if you need one."
+    ],
+    "summary": [
+      "Python uses indentation, not braces, to group statements into blocks.",
+      "A block starts after a line ending in `:` and is indented by 4 spaces.",
+      "Blocks can be nested; each level adds 4 more spaces.",
+      "Wrong indentation causes errors or changes the program's meaning."
+    ],
+    "tryIt": [
+      {
+        "task": "Change marks to 30 and see which indented lines run",
+        "lang": "Python",
+        "code": "marks = 75\nif marks >= 40:\n    print(\"You passed\")\n    print(\"Well done\")\nelse:\n    print(\"You did not pass\")\n    print(\"Try again next time\")\nprint(\"Result checked\")"
+      },
+      {
+        "task": "Indent the last print() line so it moves inside the loop, then run it again",
+        "lang": "Python",
+        "code": "for day in [\"Mon\", \"Tue\", \"Wed\"]:\n    print(\"Today is\", day)\n    print(\"Go to class\")\nprint(\"Week plan printed\")"
+      }
+    ]
+  },
+  "Comments in Python": {
+    "intro": "A comment is a note in your code for people to read. Python ignores comments completely when it runs the program. A comment starts with `#` and continues to the end of the line.\n\nComments explain why the code does something, mark sections of a program, or temporarily switch a line off while you test. Good comments make your code easier for others — and for you, later — to understand.\n\nPython has no special multi-line comment symbol. For several lines, start each line with `#`. You will also see triple-quoted strings (`\"\"\" ... \"\"\"`) used as docstrings to describe functions, but those are strings, not true comments.",
+    "useWhen": [
+      "When you want to explain why a line of code is written the way it is.",
+      "When you want to split a long program into labelled sections.",
+      "When you want to stop a line from running for a while without deleting it.",
+      "When you want to describe what a function does (using a docstring)."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "# a full-line comment\nstatement   # an inline comment after code\n\n# a comment over\n# several lines\n\n\"\"\"A docstring: a string used to describe\na module, function or class.\"\"\"",
+      "note": "Everything after `#` on a line is ignored. Leave two spaces before an inline comment."
+    },
+    "examples": [
+      {
+        "text": "A full-line comment and an inline comment",
+        "code": "# Work out the price after discount\nprice = 500\nprice = price - 50   # flat Rs. 50 off\nprint(price)         # 450"
+      },
+      {
+        "text": "Commenting out a line to switch it off",
+        "code": "print(\"This runs\")\n# print(\"This does not run\")"
+      },
+      {
+        "text": "A docstring describing a function",
+        "code": "def area(r):\n    \"\"\"Return the area of a circle of radius r.\"\"\"\n    return 3.14 * r * r"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Program: simple bill calculator\n\n# --- input values ---\nquantity = 4\nrate = 125      # price of one item\n\n# --- calculation ---\nbill = quantity * rate\n# tax = bill * 0.05   (tax not applied yet)\n\n# --- output ---\nprint(\"Bill amount:\", bill)",
+      "output": "Bill amount: 500",
+      "note": "None of the comment lines produce output, and the commented-out tax line is never run."
+    },
+    "notes": [
+      "A `#` inside a string is not a comment: `print(\"#1 rank\")` prints `#1 rank`.",
+      "Write comments that explain why, not comments that repeat the code (`x = 5  # set x to 5` adds nothing).",
+      "Keep comments up to date. A wrong comment is worse than no comment.",
+      "A docstring must be the first line inside a function or class to count as its description."
+    ],
+    "summary": [
+      "Comments start with `#` and Python ignores them.",
+      "Use them to explain intent, label sections and switch lines off while testing.",
+      "For multiple lines, put `#` at the start of each line.",
+      "Docstrings (`\"\"\" ... \"\"\"`) describe functions, classes and modules."
+    ],
+    "tryIt": [
+      {
+        "task": "Remove the # from the last line and run it again",
+        "lang": "Python",
+        "code": "# Find the perimeter of a rectangle\nlength = 10   # in cm\nwidth = 4     # in cm\nperimeter = 2 * (length + width)\nprint(\"Perimeter:\", perimeter)\n# print(\"Area:\", length * width)"
+      },
+      {
+        "task": "Add a comment explaining each line, then run it and check the output stays the same",
+        "lang": "Python",
+        "code": "# Distance = speed x time\nspeed = 60\ntime = 3\ndistance = speed * time\nprint(\"Distance travelled:\", distance, \"km\")"
+      }
+    ]
+  },
+  "Creating variables and assignment": {
+    "intro": "A variable is a name that refers to a value stored in memory. You create a variable simply by assigning a value to a name with the `=` sign, for example `age = 18`. There is no separate step to declare it first.\n\nThe `=` sign means \"store the value on the right in the name on the left\". It is not the same as equals in maths. Python works out the right-hand side first, then gives that result the name on the left.\n\nYou can change a variable at any time by assigning a new value. The old value is replaced, and from then on the name refers to the new one.",
+    "useWhen": [
+      "When you need to remember a value so you can use it later in the program.",
+      "When you want to give a meaningful name to a number or piece of text.",
+      "When you need to store the result of a calculation.",
+      "When a value changes as the program runs, such as a counter or a running total."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "variable_name = value\n\n# the right side is worked out first\nresult = expression",
+      "note": "The name goes on the left, the value or expression on the right. Python creates the variable the first time you assign to it."
+    },
+    "examples": [
+      {
+        "text": "Create variables of different kinds",
+        "code": "name = \"Arun\"\nage = 17\nheight = 5.6\nprint(name, age, height)    # Arun 17 5.6"
+      },
+      {
+        "text": "Store the result of a calculation",
+        "code": "a = 12\nb = 8\ntotal = a + b\nprint(total)                # 20"
+      },
+      {
+        "text": "Update a variable using its own old value",
+        "code": "count = 10\ncount = count + 1\nprint(count)                # 11"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Track money in a wallet\nwallet = 500\nprint(\"Start:\", wallet)\n\nwallet = wallet - 120     # bought a book\nprint(\"After book:\", wallet)\n\nwallet = wallet + 200     # received pocket money\nprint(\"After pocket money:\", wallet)",
+      "output": "Start: 500\nAfter book: 380\nAfter pocket money: 580",
+      "note": "Each assignment replaces the old value of `wallet` with a new one worked out from it."
+    },
+    "notes": [
+      "`=` assigns a value; `==` compares two values. Do not mix them up.",
+      "A variable must be assigned before it is used, otherwise you get a `NameError`.",
+      "The name always goes on the left: `5 = x` is a `SyntaxError`.",
+      "Assigning a new value replaces the old one; the old value is not kept.",
+      "Spaces around `=` are not required, but `x = 5` is easier to read than `x=5`."
+    ],
+    "summary": [
+      "Create a variable by assigning a value with `=`.",
+      "The right side is evaluated first, then stored in the name on the left.",
+      "Variables can be reassigned at any time.",
+      "Use a variable only after it has been given a value."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the values of the three variables and run it again",
+        "lang": "Python",
+        "code": "city = \"Coimbatore\"\npopulation = 1050000\nis_capital = False\nprint(\"City:\", city)\nprint(\"Population:\", population)\nprint(\"Capital?\", is_capital)"
+      },
+      {
+        "task": "Add one more step that adds steps for an evening walk and print the new value",
+        "lang": "Python",
+        "code": "steps = 2000\nprint(\"Morning:\", steps)\nsteps = steps + 3500\nprint(\"Afternoon:\", steps)"
+      }
+    ]
+  },
+  "Naming rules and conventions": {
+    "intro": "Variable names (also called identifiers) must follow a few strict rules. A name can contain letters, digits and the underscore `_`. It must not start with a digit, must not contain spaces or symbols like `-` or `@`, and must not be a Python keyword such as `if`, `for` or `class`.\n\nNames are case-sensitive, so `score`, `Score` and `SCORE` are three different variables.\n\nBeyond the rules, Python programmers follow conventions from the style guide PEP 8. Variable and function names use lowercase words joined by underscores (`total_marks`), constants use capitals (`MAX_SIZE`), and class names use CapitalisedWords (`StudentRecord`). Following these makes your code look like everyone else's Python.",
+    "useWhen": [
+      "When you choose a name for a new variable or function.",
+      "When you get a `SyntaxError` and suspect the name is not allowed.",
+      "When you want your code to be readable by other Python programmers.",
+      "When you need a value that should never change and want to mark it as a constant."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "variable_name = value        # snake_case for variables and functions\nCONSTANT_NAME = value        # UPPER_CASE for constants\nclass ClassName:             # CapWords for classes\n    pass",
+      "note": "Allowed characters: a–z, A–Z, 0–9 and `_`. The first character cannot be a digit."
+    },
+    "examples": [
+      {
+        "text": "Valid names",
+        "code": "student_name = \"Meena\"\nmark1 = 88\n_temp = 0\nMAX_MARKS = 100"
+      },
+      {
+        "text": "Invalid names (each line is a SyntaxError)",
+        "code": "1st_place = \"Ravi\"     # starts with a digit\nmy-score = 90          # hyphen not allowed\nclass = \"10A\"          # class is a keyword"
+      },
+      {
+        "text": "Check whether a word is a keyword",
+        "code": "import keyword\nprint(keyword.iskeyword(\"for\"))     # True\nprint(keyword.iskeyword(\"total\"))   # False"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "import keyword\n\n# Good, descriptive names in snake_case\nstudent_name = \"Kavya\"\nmaths_mark = 91\nscience_mark = 87\nMAX_MARK = 100          # a constant\n\naverage_mark = (maths_mark + science_mark) / 2\nprint(student_name, \"scored an average of\", average_mark, \"out of\", MAX_MARK)\n\n# Names are case-sensitive\nScore = 1\nscore = 2\nprint(Score, score)\n\nprint(\"Is 'while' a keyword?\", keyword.iskeyword(\"while\"))",
+      "output": "Kavya scored an average of 89.0 out of 100\n1 2\nIs 'while' a keyword? True",
+      "note": "`Score` and `score` are separate variables, and the `keyword` module confirms that `while` cannot be used as a name."
+    },
+    "notes": [
+      "Choose names that describe the value: `total_price` is better than `tp` or `x`.",
+      "Avoid using built-in names like `list`, `str`, `sum` or `print` as variable names — it hides the built-in function.",
+      "Do not use a single `l`, `O` or `I` as a name; they look like the digits 1 and 0.",
+      "Python does not stop you from changing an UPPER_CASE constant — the capitals are only a signal to other programmers."
+    ],
+    "summary": [
+      "Names may use letters, digits and `_`, but cannot start with a digit or be a keyword.",
+      "Names are case-sensitive.",
+      "Use snake_case for variables and functions, UPPER_CASE for constants, CapWords for classes.",
+      "Pick short, meaningful names that describe the value."
+    ],
+    "tryIt": [
+      {
+        "task": "Rename the variables to your own snake_case names and update every line that uses them",
+        "lang": "Python",
+        "code": "book_title = \"Wings of Fire\"\ntotal_pages = 180\npages_read = 45\npages_left = total_pages - pages_read\nprint(book_title, \"- pages left:\", pages_left)"
+      },
+      {
+        "task": "Add a few words of your own to the list and see which ones are keywords",
+        "lang": "Python",
+        "code": "import keyword\n\nwords = [\"if\", \"name\", \"while\", \"total\", \"True\", \"print\"]\nfor word in words:\n    print(word, \"is a keyword:\", keyword.iskeyword(word))"
+      }
+    ]
+  },
+  "Dynamic typing": {
+    "intro": "Every value in Python has a type — for example `10` is an `int` and `\"hello\"` is a `str`. In some languages you must declare a variable's type before using it, and the variable can only ever hold that type. Python does not work this way.\n\nPython is dynamically typed: the type belongs to the value, not to the variable name. Python works out the type automatically while the program runs. The same variable can refer to a number now and to a string later.\n\nThis makes code shorter and quicker to write, but it also means you must keep track of what kind of value a variable holds, because Python will not warn you in advance if you mix types in a way that does not make sense.",
+    "useWhen": [
+      "When you want to create variables quickly without writing their types.",
+      "When a variable may hold different kinds of values at different times.",
+      "When you get a `TypeError` and need to understand why two values cannot be combined.",
+      "When you want to check what type a variable currently holds, using `type()`."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "x = 10          # x refers to an int\nx = \"ten\"       # now x refers to a str\nx = 10.5        # now x refers to a float",
+      "note": "No type is written anywhere. Python decides the type from the value at run time."
+    },
+    "examples": [
+      {
+        "text": "The same name can hold different types",
+        "code": "data = 42\nprint(type(data))     # <class 'int'>\ndata = \"forty-two\"\nprint(type(data))     # <class 'str'>"
+      },
+      {
+        "text": "Python decides the type from the value",
+        "code": "a = 5\nb = 5.0\nprint(type(a), type(b))   # <class 'int'> <class 'float'>"
+      },
+      {
+        "text": "Mixing incompatible types fails at run time",
+        "code": "age = 15\nprint(\"Age: \" + age)    # TypeError: can only concatenate str (not \"int\") to str"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# One variable, several types over time\nvalue = 100\nprint(value, type(value))\n\nvalue = 3.75\nprint(value, type(value))\n\nvalue = \"Python\"\nprint(value, type(value))\n\nvalue = True\nprint(value, type(value))",
+      "output": "100 <class 'int'>\n3.75 <class 'float'>\nPython <class 'str'>\nTrue <class 'bool'>",
+      "note": "`value` is the same name each time, but the type is decided by whatever value it refers to at that moment."
+    },
+    "notes": [
+      "Dynamic typing is not the same as weak typing: Python still refuses to add a `str` and an `int`.",
+      "Type errors are found only when the line runs, so test your code properly.",
+      "Changing a variable's type in the middle of a program is allowed but can be confusing; keep one meaning per name where possible.",
+      "Use `type(x)` to check what type a value has."
+    ],
+    "summary": [
+      "In Python, values have types; variable names do not.",
+      "You never declare types — Python works them out at run time.",
+      "A variable can be reassigned to a value of a different type.",
+      "Incompatible types still cause a `TypeError` when the line runs."
+    ],
+    "tryIt": [
+      {
+        "task": "Add another line that gives box a new value and print its type",
+        "lang": "Python",
+        "code": "box = [10, 20, 30]\nprint(box, type(box))\nbox = len(box)\nprint(box, type(box))\nbox = box / 2\nprint(box, type(box))"
+      },
+      {
+        "task": "Change a and b to the text values \"5\" and \"7\" and see how + behaves",
+        "lang": "Python",
+        "code": "a = 5\nb = 7\nresult = a + b\nprint(result, type(result))"
+      }
+    ]
+  },
+  "Multiple assignment and swapping": {
+    "intro": "Python lets you assign several variables in a single line. Write the names on the left separated by commas and the values on the right in the same order: `x, y = 10, 20`. This is called multiple assignment (or tuple unpacking).\n\nYou can also give the same value to several names at once with chained assignment: `a = b = c = 0`.\n\nA very useful trick is swapping. In many languages you need a third, temporary variable to swap two values. In Python you can write `a, b = b, a`. Python works out the whole right-hand side first, then assigns, so the values swap safely.",
+    "useWhen": [
+      "When you want to set up several related variables in one line.",
+      "When you need to swap the values of two variables.",
+      "When you want to start several counters or totals at the same value.",
+      "When a function or list gives you several values and you want each in its own variable."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "a, b, c = value1, value2, value3    # multiple assignment\nx = y = z = value                   # same value to many names\na, b = b, a                         # swap",
+      "note": "The number of names on the left must match the number of values on the right."
+    },
+    "examples": [
+      {
+        "text": "Assign three variables in one line",
+        "code": "name, age, city = \"Asha\", 16, \"Chennai\"\nprint(name, age, city)    # Asha 16 Chennai"
+      },
+      {
+        "text": "Give several variables the same starting value",
+        "code": "total = count = 0\nprint(total, count)       # 0 0"
+      },
+      {
+        "text": "Unpack values from a list",
+        "code": "point = [3, 7]\nx, y = point\nprint(x, y)               # 3 7"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Swapping two values: the long way and the Python way\na = 5\nb = 9\nprint(\"Before:\", a, b)\n\n# long way, with a temporary variable\ntemp = a\na = b\nb = temp\nprint(\"After temp swap:\", a, b)\n\n# Python way, in one line\na, b = b, a\nprint(\"After Python swap:\", a, b)",
+      "output": "Before: 5 9\nAfter temp swap: 9 5\nAfter Python swap: 5 9",
+      "note": "Both methods swap the values; `a, b = b, a` does it without an extra variable."
+    },
+    "notes": [
+      "If the counts do not match, Python raises a `ValueError` (for example `a, b = 1, 2, 3`).",
+      "Doing `a = b` and then `b = a` does not swap — both end up with the same value.",
+      "Chained assignment `a = b = []` makes both names refer to the same list, so changing one changes the other. It is safe with numbers and strings.",
+      "The right side of `a, b = b, a` is fully evaluated before anything is assigned; that is why the swap works."
+    ],
+    "summary": [
+      "`a, b = 1, 2` assigns several variables in one line.",
+      "`a = b = 0` gives several names the same value.",
+      "`a, b = b, a` swaps two values without a temporary variable.",
+      "The number of names and values must match."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the order of z, x, y in the second assignment and see how the values move",
+        "lang": "Python",
+        "code": "x, y, z = 1, 2, 3\nprint(x, y, z)\nx, y, z = z, x, y\nprint(x, y, z)"
+      },
+      {
+        "task": "Put your own objects in each hand and run it again",
+        "lang": "Python",
+        "code": "left_hand = \"pen\"\nright_hand = \"book\"\nprint(\"Left:\", left_hand, \"| Right:\", right_hand)\nleft_hand, right_hand = right_hand, left_hand\nprint(\"Left:\", left_hand, \"| Right:\", right_hand)"
+      }
+    ]
+  },
+  "type() and id()": {
+    "intro": "`type()` and `id()` are two built-in functions that help you look inside your variables.\n\n`type(x)` tells you what kind of value `x` refers to — for example `<class 'int'>` for a whole number or `<class 'str'>` for text. It is very useful when you are not sure what a variable holds, or when you are debugging a `TypeError`.\n\n`id(x)` gives a unique number that identifies the object `x` refers to while the program is running. Two names that refer to the very same object have the same id. The actual number is different every time you run the program, so you compare ids rather than remember them.",
+    "useWhen": [
+      "When you want to check the type of a value before using it.",
+      "When you are debugging and a value is not the type you expected.",
+      "When you want to see whether two variables refer to the same object.",
+      "When you want to understand what happens to a variable after reassignment."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "type(value)    # returns the type (class) of the value\nid(value)      # returns a unique number for the object\n\nid(a) == id(b) # True if a and b are the same object",
+      "note": "`type()` is useful in everyday code; `id()` is mainly a learning and debugging tool."
+    },
+    "examples": [
+      {
+        "text": "Find the type of different values",
+        "code": "print(type(25))        # <class 'int'>\nprint(type(2.5))       # <class 'float'>\nprint(type(\"25\"))      # <class 'str'>"
+      },
+      {
+        "text": "Compare a type directly",
+        "code": "x = 3.14\nprint(type(x) == float)    # True"
+      },
+      {
+        "text": "Two names for the same object share an id",
+        "code": "a = [1, 2, 3]\nb = a\nprint(id(a) == id(b))      # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Using type() and id() together\nmarks = [80, 90]\ncopy_ref = marks             # same object, second name\nnew_list = [80, 90]          # a different object with equal contents\n\nprint(type(marks))\nprint(\"Same object as copy_ref?\", id(marks) == id(copy_ref))\nprint(\"Same object as new_list?\", id(marks) == id(new_list))\nprint(\"Equal values?\", marks == new_list)\n\ncount = 10\nold_id = id(count)\ncount = count + 1\nprint(\"Same object after change?\", id(count) == old_id)",
+      "output": "<class 'list'>\nSame object as copy_ref? True\nSame object as new_list? False\nEqual values? True\nSame object after change? False",
+      "note": "The real id numbers change every run, so the program compares them instead of printing them."
+    },
+    "notes": [
+      "The number returned by `id()` changes from run to run; never store it or rely on its value.",
+      "Equal values do not mean the same object: `[80, 90] == [80, 90]` is True, but the two lists have different ids.",
+      "Use the `is` operator as a shorter way to write `id(a) == id(b)`.",
+      "To check a type in real code, `isinstance(x, int)` is usually preferred over `type(x) == int`."
+    ],
+    "summary": [
+      "`type(x)` tells you the kind of value `x` holds.",
+      "`id(x)` gives a unique identity number for the object while the program runs.",
+      "Same id means the same object; equal values do not guarantee the same id.",
+      "Compare ids — do not print or save them, since they change every run."
+    ],
+    "tryIt": [
+      {
+        "task": "Add your own values to the list and see what type() says for each",
+        "lang": "Python",
+        "code": "values = [7, 7.0, \"7\", True, None]\nfor value in values:\n    print(value, \"is\", type(value))"
+      },
+      {
+        "task": "Change the second line to my_list = [\"rice\", \"milk\"] and see which answer changes",
+        "lang": "Python",
+        "code": "shop_list = [\"rice\", \"milk\"]\nmy_list = shop_list\nprint(\"Same object?\", id(shop_list) == id(my_list))\nprint(\"Equal values?\", shop_list == my_list)"
+      }
+    ]
+  },
+  "Numbers: int and float": {
+    "intro": "Python has two main number types. An `int` (integer) is a whole number with no decimal point, such as `7`, `-3` or `1000000`. A `float` is a number with a decimal point, such as `3.14`, `-0.5` or `2.0`.\n\nIntegers in Python can be as large as you like — there is no fixed limit. Floats are stored in a way that is very fast but sometimes slightly inexact, so `0.1 + 0.2` gives `0.30000000000000004` rather than exactly `0.3`.\n\nWhen you mix an `int` and a `float` in a calculation, the result is a `float`. Ordinary division `/` always gives a float, even when the answer is a whole number.",
+    "useWhen": [
+      "When you count things or store whole quantities — use `int`.",
+      "When you store measurements, prices or averages that need decimals — use `float`.",
+      "When you do calculations with very large whole numbers.",
+      "When you need to round a decimal result for display."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "whole = 42          # int\ndecimal = 42.5      # float\nbig = 1_000_000     # underscores make big numbers readable\nsci = 2.5e3         # scientific notation: 2500.0",
+      "note": "A number with a decimal point (or `e`) is a float; without one it is an int."
+    },
+    "examples": [
+      {
+        "text": "int and float values",
+        "code": "a = 10\nb = 2.5\nprint(type(a), type(b))    # <class 'int'> <class 'float'>"
+      },
+      {
+        "text": "Mixing int and float gives a float",
+        "code": "print(4 + 2.0)      # 6.0\nprint(10 / 2)       # 5.0"
+      },
+      {
+        "text": "Floats can be slightly inexact; use round() to tidy them",
+        "code": "print(0.1 + 0.2)             # 0.30000000000000004\nprint(round(0.1 + 0.2, 2))   # 0.3"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Working out the cost of a trip\npeople = 4              # int\nticket_price = 152.50   # float\n\ntotal = people * ticket_price\nper_person_share = total / people\n\nprint(\"Total cost:\", total)\nprint(\"Type of total:\", type(total))\nprint(\"Each pays:\", per_person_share)\n\nbig_number = 2 ** 100\nprint(\"2 to the power 100:\", big_number)",
+      "output": "Total cost: 610.0\nType of total: <class 'float'>\nEach pays: 152.5\n2 to the power 100: 1267650600228229401496703205376",
+      "note": "`int * float` gives a float, and Python handles the huge `2 ** 100` without any overflow."
+    },
+    "notes": [
+      "`10 / 2` is `5.0` (a float). Use `//` if you need a whole-number result.",
+      "Do not write leading zeros: `07` is a `SyntaxError`.",
+      "Do not compare floats for exact equality; compare after rounding or check the difference is very small.",
+      "Python also has a `complex` type (for example `3 + 4j`), but you will rarely need it at this stage.",
+      "`abs()`, `round()`, `min()` and `max()` are handy built-in functions for numbers."
+    ],
+    "summary": [
+      "`int` stores whole numbers of any size; `float` stores numbers with decimals.",
+      "Mixing int and float, or using `/`, gives a float.",
+      "Floats can have tiny rounding errors — use `round()` for display.",
+      "Underscores like `1_000_000` make large numbers easier to read."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the two numbers and see when the result is an int and when it is a float",
+        "lang": "Python",
+        "code": "a = 17\nb = 4\nprint(a + b, type(a + b))\nprint(a * b, type(a * b))\nprint(a / b, type(a / b))\nprint(a + 0.5, type(a + 0.5))"
+      },
+      {
+        "task": "Change the distance and the fuel, then round the answer to a different number of places",
+        "lang": "Python",
+        "code": "distance_km = 245\nfuel_litres = 13.5\nmileage = distance_km / fuel_litres\nprint(\"Mileage:\", mileage)\nprint(\"Rounded:\", round(mileage, 2))"
+      }
+    ]
+  },
+  "Strings (str)": {
+    "intro": "A string (type `str`) is a piece of text: a sequence of characters such as letters, digits, spaces and symbols. You write a string inside quotes — single `'hello'`, double `\"hello\"`, or triple `\"\"\"hello\"\"\"` for text that spans several lines.\n\nEach character has a position number called an index, starting at 0. You can get one character with `text[0]`, or a part of the string (a slice) with `text[0:3]`. Negative indexes count from the end, so `text[-1]` is the last character.\n\nStrings come with many useful methods such as `upper()`, `lower()`, `strip()` and `replace()`. Strings are immutable: these methods return a new string and never change the original.",
+    "useWhen": [
+      "When you store names, messages, addresses or any other text.",
+      "When you need to join pieces of text together or repeat text.",
+      "When you want to pick out a letter or part of a word.",
+      "When you need to clean up or change text, such as making it uppercase."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "text = \"some text\"     # or 'some text'\ntext[index]            # one character (index starts at 0)\ntext[start:end]        # a slice: from start up to, not including, end\ntext.method()          # e.g. text.upper()",
+      "note": "Use whichever quote type you like, but start and end with the same one."
+    },
+    "examples": [
+      {
+        "text": "Join and repeat strings",
+        "code": "first = \"Good\"\nsecond = \"Morning\"\nprint(first + \" \" + second)    # Good Morning\nprint(\"ha\" * 3)                # hahaha"
+      },
+      {
+        "text": "Indexing and slicing",
+        "code": "word = \"Python\"\nprint(word[0])       # P\nprint(word[-1])      # n\nprint(word[0:3])     # Pyt"
+      },
+      {
+        "text": "Common string methods",
+        "code": "city = \"  Madurai  \"\nprint(city.strip())           # Madurai\nprint(city.strip().upper())   # MADURAI\nprint(len(\"hello\"))           # 5"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Build a neat greeting from messy input\nraw_name = \"   kumar   \"\n\nname = raw_name.strip().title()\nprint(\"Hello, \" + name + \"!\")\nprint(\"Your name has\", len(name), \"letters.\")\nprint(\"First letter:\", name[0])\nprint(\"Shouted:\", name.upper())\n\n# f-strings put values inside text\nage = 19\nprint(f\"{name} is {age} years old.\")",
+      "output": "Hello, Kumar!\nYour name has 5 letters.\nFirst letter: K\nShouted: KUMAR\nKumar is 19 years old.",
+      "note": "`strip()` removes spaces, `title()` capitalises the first letter, and the f-string inserts values directly into the text."
+    },
+    "notes": [
+      "Strings are immutable: `name.upper()` returns a new string; `name` itself is unchanged unless you reassign it.",
+      "You cannot join a string and a number with `+`. Use `str(n)`, a comma in `print()`, or an f-string.",
+      "Indexing past the end, such as `\"abc\"[5]`, gives an `IndexError`.",
+      "To put a quote inside a string, use the other quote type: `\"It's fine\"`, or escape it: `'It\\'s fine'`.",
+      "`\\n` inside a string starts a new line, and `\\t` adds a tab."
+    ],
+    "summary": [
+      "A string is text written inside single, double or triple quotes.",
+      "Use indexes and slices to get characters and parts of a string; indexes start at 0.",
+      "Methods like `upper()`, `strip()` and `replace()` return new strings.",
+      "f-strings like `f\"{name} is {age}\"` are the easiest way to mix text and values."
+    ],
+    "tryIt": [
+      {
+        "task": "Write your own sentence and try the same methods on it",
+        "lang": "Python",
+        "code": "sentence = \"python is fun to learn\"\nprint(sentence.upper())\nprint(sentence.title())\nprint(sentence.replace(\"fun\", \"easy\"))\nprint(sentence.count(\"n\"))"
+      },
+      {
+        "task": "Change the name, city and marks, then make the dashed line longer",
+        "lang": "Python",
+        "code": "name = \"Lakshmi\"\ncity = \"Salem\"\nmarks = 92\nprint(f\"{name} lives in {city}.\")\nprint(f\"{name} scored {marks} marks.\")\nprint(\"-\" * 20)"
+      }
+    ]
+  },
+  "Booleans (bool)": {
+    "intro": "A Boolean (type `bool`) has only two possible values: `True` and `False`. They are written with a capital first letter and without quotes.\n\nYou usually get a Boolean as the answer to a question, such as a comparison: `5 > 3` gives `True` and `10 == 4` gives `False`. Booleans are what `if` statements and `while` loops use to decide what to do next.\n\nEvery value in Python can also be treated as true or false. Zero, empty strings, empty lists and `None` count as false (they are \"falsy\"); almost everything else counts as true (\"truthy\"). You can check this with `bool(value)`.",
+    "useWhen": [
+      "When you need to store a yes/no answer, such as whether a user is logged in.",
+      "When you write a condition for an `if` statement or a `while` loop.",
+      "When you want to remember whether something has happened, using a flag variable.",
+      "When you want to check whether a value is empty or zero."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "is_ready = True\nis_done = False\n\nresult = value1 > value2     # a comparison gives a bool\nbool(value)                  # True or False for any value",
+      "note": "`True` and `False` are keywords. `true`, `TRUE` or `\"True\"` are not Booleans."
+    },
+    "examples": [
+      {
+        "text": "Comparisons give Boolean results",
+        "code": "print(7 > 2)        # True\nprint(7 == 2)       # False\nprint(type(True))   # <class 'bool'>"
+      },
+      {
+        "text": "Use a Boolean in an if statement",
+        "code": "has_ticket = True\nif has_ticket:\n    print(\"You may enter\")"
+      },
+      {
+        "text": "Truthy and falsy values",
+        "code": "print(bool(0))       # False\nprint(bool(\"\"))      # False\nprint(bool(\"hi\"))    # True\nprint(bool(25))      # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Decide entry to an exam hall\nhas_hall_ticket = True\nage = 17\nis_adult = age >= 18\n\nprint(\"Has hall ticket:\", has_hall_ticket)\nprint(\"Is adult:\", is_adult)\n\nif has_hall_ticket:\n    print(\"Entry allowed\")\nelse:\n    print(\"Entry denied\")\n\nprint(\"True + True =\", True + True)",
+      "output": "Has hall ticket: True\nIs adult: False\nEntry allowed\nTrue + True = 2",
+      "note": "`age >= 18` stores a Boolean in `is_adult`. Booleans also act like the numbers 1 and 0, so `True + True` is 2."
+    },
+    "notes": [
+      "Write `True` and `False` with a capital letter and no quotes. `\"False\"` is a non-empty string, so it is truthy.",
+      "`bool` is a kind of `int`: `True` equals 1 and `False` equals 0.",
+      "Write `if is_ready:` rather than `if is_ready == True:` — it is shorter and clearer.",
+      "Empty values (`0`, `0.0`, `\"\"`, `[]`, `{}`, `None`) are falsy; most other values are truthy."
+    ],
+    "summary": [
+      "A Boolean is either `True` or `False`.",
+      "Comparisons produce Booleans, and conditions in `if` and `while` use them.",
+      "Every value is truthy or falsy; check with `bool(value)`.",
+      "`True` behaves like 1 and `False` like 0 in arithmetic."
+    ],
+    "tryIt": [
+      {
+        "task": "Change battery to 80 and see what changes",
+        "lang": "Python",
+        "code": "battery = 15\nis_low = battery < 20\nprint(\"Battery low?\", is_low)\nprint(\"Type:\", type(is_low))\nif is_low:\n    print(\"Please charge your phone\")"
+      },
+      {
+        "task": "Change some answers between True and False and see how the count changes",
+        "lang": "Python",
+        "code": "answers = [True, False, True, True, False]\ncorrect = sum(answers)\nprint(\"Correct answers:\", correct)\nprint(\"All correct?\", correct == len(answers))"
+      }
+    ]
+  },
+  "None": {
+    "intro": "`None` is a special value that means \"no value\" or \"nothing here yet\". It is not the same as `0`, an empty string `\"\"` or `False` — it is its own value with its own type, `NoneType`.\n\nYou use `None` when a variable must exist but does not have a real value yet, for example a result that has not been calculated. Functions that do not `return` anything give back `None` automatically.\n\nTo check whether something is `None`, use `is None` or `is not None`. There is only one `None` object in a Python program, so checking identity with `is` is the correct and fastest way.",
+    "useWhen": [
+      "When you create a variable now but will give it a real value later.",
+      "When you want to show that a result is missing or not found.",
+      "When a function does not need to return anything.",
+      "When you want a default value for an optional function parameter."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "result = None            # no value yet\n\nif result is None:\n    statement\n\nif result is not None:\n    statement",
+      "note": "`None` starts with a capital N. Compare it using `is`, not `==`."
+    },
+    "examples": [
+      {
+        "text": "None has its own type",
+        "code": "x = None\nprint(x)          # None\nprint(type(x))    # <class 'NoneType'>"
+      },
+      {
+        "text": "A function with no return gives None",
+        "code": "def greet():\n    print(\"Hi\")\n\nvalue = greet()   # prints Hi\nprint(value)      # None"
+      },
+      {
+        "text": "None is falsy but is not 0 or False",
+        "code": "print(bool(None))     # False\nprint(None == 0)      # False\nprint(None is None)   # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Search for a student and use None when not found\nstudents = [\"Anu\", \"Babu\", \"Charu\"]\nsearch = \"Deepa\"\nfound = None\n\nfor s in students:\n    if s == search:\n        found = s\n\nif found is None:\n    print(search, \"was not found\")\nelse:\n    print(\"Found:\", found)",
+      "output": "Deepa was not found",
+      "note": "`found` starts as `None`. It only gets a real value if the name is in the list, so `is None` tells us the search failed."
+    },
+    "notes": [
+      "`None`, `0`, `\"\"` and `False` are all falsy, but they are different values. Use `is None` when you specifically mean \"no value\".",
+      "`none` or `NULL` do not exist in Python — only `None`.",
+      "You cannot do arithmetic with `None`: `None + 1` raises a `TypeError`.",
+      "A common bug is using the result of a function that forgot to `return`; the value is silently `None`."
+    ],
+    "summary": [
+      "`None` means \"no value\" and has the type `NoneType`.",
+      "Functions without a `return` give back `None`.",
+      "Check for it with `is None` or `is not None`.",
+      "`None` is falsy but is not equal to `0`, `\"\"` or `False`."
+    ],
+    "tryIt": [
+      {
+        "task": "Set winner to a name instead of None and run it again",
+        "lang": "Python",
+        "code": "winner = None\nif winner is None:\n    print(\"The match has not finished yet\")\nelse:\n    print(\"The winner is\", winner)"
+      },
+      {
+        "task": "Replace one None with a real mark and see how the count changes",
+        "lang": "Python",
+        "code": "marks = [78, None, 91, None, 65]\nmissing = 0\nfor mark in marks:\n    if mark is None:\n        missing = missing + 1\nprint(\"Missing marks:\", missing)"
+      }
+    ]
+  },
+  "Type conversion": {
+    "intro": "Type conversion means changing a value from one type to another, such as turning the text `\"25\"` into the number `25`. Python does some conversion automatically (implicit conversion): when you add an `int` and a `float`, the int is turned into a float for you.\n\nMost of the time you convert values yourself (explicit conversion, also called type casting) using built-in functions: `int()`, `float()`, `str()` and `bool()`.\n\nThis is very common with user input, because `input()` always returns a string. To do maths with what the user typed, you must convert it to `int` or `float` first.",
+    "useWhen": [
+      "When you read input from the user and need to do calculations with it.",
+      "When you want to join a number to a piece of text.",
+      "When you need to remove the decimal part of a float.",
+      "When you read numbers stored as text in a file."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "int(value)      # to a whole number\nfloat(value)    # to a decimal number\nstr(value)      # to text\nbool(value)     # to True or False",
+      "note": "The original value is not changed; the function returns a new value of the new type."
+    },
+    "examples": [
+      {
+        "text": "Convert text to numbers",
+        "code": "print(int(\"42\") + 8)       # 50\nprint(float(\"3.5\") * 2)    # 7.0"
+      },
+      {
+        "text": "Convert a number to text so it can be joined",
+        "code": "score = 95\nprint(\"Score: \" + str(score))   # Score: 95"
+      },
+      {
+        "text": "int() cuts off the decimal part, it does not round",
+        "code": "print(int(9.99))      # 9\nprint(round(9.99))    # 10"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Values read from a form arrive as strings\nqty_text = \"3\"\nprice_text = \"49.50\"\n\nqty = int(qty_text)\nprice = float(price_text)\ntotal = qty * price\n\nprint(\"Quantity:\", qty, type(qty))\nprint(\"Price:\", price, type(price))\nprint(\"Total: \" + str(total))\n\n# implicit conversion: int + float gives float\nprint(5 + 2.0)",
+      "output": "Quantity: 3 <class 'int'>\nPrice: 49.5 <class 'float'>\nTotal: 148.5\n7.0",
+      "note": "Without `int()` and `float()`, multiplying the two strings would fail. `str()` lets the total be joined to text."
+    },
+    "notes": [
+      "`int(\"3.5\")` fails with a `ValueError`; use `int(float(\"3.5\"))` instead.",
+      "`int(\"abc\")` also raises a `ValueError` because the text is not a number.",
+      "`bool(\"False\")` is `True`, because any non-empty string is truthy.",
+      "Remember to convert `input()` results: `age = int(input(\"Age: \"))`.",
+      "Converting a float to int drops the decimals (towards zero); use `round()` if you want rounding."
+    ],
+    "summary": [
+      "Use `int()`, `float()`, `str()` and `bool()` to convert between types.",
+      "Python converts automatically in safe cases, such as int + float.",
+      "Text from `input()` must be converted before doing maths.",
+      "Invalid conversions raise a `ValueError`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the two text values and see how the converted results change",
+        "lang": "Python",
+        "code": "a_text = \"12\"\nb_text = \"30\"\nprint(\"As text:\", a_text + b_text)\nprint(\"As numbers:\", int(a_text) + int(b_text))\nprint(\"As decimals:\", float(a_text) + float(b_text))"
+      },
+      {
+        "task": "Change value to 0 or -2.5 and see what each conversion gives back",
+        "lang": "Python",
+        "code": "value = 7.8\nprint(int(value))\nprint(str(value) + \" kg\")\nprint(bool(value))"
+      }
+    ]
+  },
+  "Arithmetic operators": {
+    "intro": "Arithmetic operators do maths with numbers. Python has seven: `+` (add), `-` (subtract), `*` (multiply), `/` (divide), `//` (floor division), `%` (modulus, the remainder) and `**` (power).\n\n`/` always gives a float, for example `7 / 2` is `3.5`. `//` divides and rounds down to a whole number, so `7 // 2` is `3`. `%` gives what is left over, so `7 % 2` is `1`.\n\nSome operators also work on strings: `+` joins two strings and `*` repeats a string a number of times.",
+    "useWhen": [
+      "When you do any calculation, such as totals, averages or areas.",
+      "When you need to split items into equal groups and find what is left over (`//` and `%`).",
+      "When you want to check whether a number is even or odd (`% 2`).",
+      "When you need powers or square roots (`**`)."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "a + b     # addition\na - b     # subtraction\na * b     # multiplication\na / b     # division (always a float)\na // b    # floor division (rounds down)\na % b     # modulus (remainder)\na ** b    # power",
+      "note": "Put spaces around operators to make expressions easy to read."
+    },
+    "examples": [
+      {
+        "text": "The basic four operators",
+        "code": "print(15 + 4)     # 19\nprint(15 - 4)     # 11\nprint(15 * 4)     # 60\nprint(15 / 4)     # 3.75"
+      },
+      {
+        "text": "Floor division, remainder and power",
+        "code": "print(15 // 4)    # 3\nprint(15 % 4)     # 3\nprint(2 ** 5)     # 32"
+      },
+      {
+        "text": "Even or odd using %",
+        "code": "n = 14\nprint(n % 2 == 0)   # True, so 14 is even"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Share chocolates equally among friends\nchocolates = 47\nfriends = 5\n\neach = chocolates // friends\nleft_over = chocolates % friends\n\nprint(\"Each friend gets:\", each)\nprint(\"Chocolates left:\", left_over)\nprint(\"Exact share:\", chocolates / friends)\n\nside = 6\nprint(\"Area of square:\", side ** 2)",
+      "output": "Each friend gets: 9\nChocolates left: 2\nExact share: 9.4\nArea of square: 36",
+      "note": "`//` gives the whole share, `%` gives what remains, and `/` gives the exact decimal answer."
+    },
+    "notes": [
+      "Dividing by zero with `/`, `//` or `%` raises a `ZeroDivisionError`.",
+      "`//` rounds down, not towards zero: `-7 // 2` is `-4`.",
+      "`^` is not power in Python. Use `**` (for example `3 ** 2` is 9).",
+      "`x ** 0.5` gives the square root of `x`.",
+      "With a float involved, `//` returns a float: `7.0 // 2` is `3.0`."
+    ],
+    "summary": [
+      "Python's arithmetic operators are `+ - * / // % **`.",
+      "`/` always returns a float; `//` returns the rounded-down quotient.",
+      "`%` returns the remainder and is handy for even/odd checks.",
+      "`**` raises a number to a power."
+    ],
+    "tryIt": [
+      {
+        "task": "Change total_seconds and see the hours, minutes and seconds update",
+        "lang": "Python",
+        "code": "total_seconds = 7384\nhours = total_seconds // 3600\nminutes = (total_seconds % 3600) // 60\nseconds = total_seconds % 60\nprint(hours, \"h\", minutes, \"m\", seconds, \"s\")"
+      },
+      {
+        "task": "Change the price and the discount percent, then run it again",
+        "lang": "Python",
+        "code": "price = 1200\ndiscount_percent = 15\ndiscount = price * discount_percent / 100\nfinal_price = price - discount\nprint(\"Discount:\", discount)\nprint(\"Pay:\", final_price)"
+      }
+    ]
+  },
+  "Comparison operators": {
+    "intro": "Comparison operators compare two values and give back a Boolean: `True` or `False`. There are six of them: `==` (equal to), `!=` (not equal to), `>` (greater than), `<` (less than), `>=` (greater than or equal to) and `<=` (less than or equal to).\n\nThey are used mostly in conditions, for example `if marks >= 35:`. You can compare numbers, and you can also compare strings, which are compared alphabetically, character by character.\n\nPython lets you chain comparisons the way you would in maths: `0 <= age <= 120` checks that age is between 0 and 120 in one expression.",
+    "useWhen": [
+      "When you need to decide between two paths in an `if` statement.",
+      "When you want to check whether a value is inside a range.",
+      "When you want to check whether two values are the same, such as a password match.",
+      "When you control how long a `while` loop keeps running."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "a == b    # equal to\na != b    # not equal to\na > b     # greater than\na < b     # less than\na >= b    # greater than or equal to\na <= b    # less than or equal to",
+      "note": "Each comparison produces `True` or `False`. Note that equality uses two equals signs."
+    },
+    "examples": [
+      {
+        "text": "Compare numbers",
+        "code": "print(10 > 7)      # True\nprint(10 == 7)     # False\nprint(10 != 7)     # True"
+      },
+      {
+        "text": "Compare strings",
+        "code": "print(\"apple\" == \"apple\")   # True\nprint(\"apple\" < \"banana\")   # True\nprint(\"Apple\" == \"apple\")   # False"
+      },
+      {
+        "text": "Chained comparison for a range",
+        "code": "age = 25\nprint(18 <= age <= 60)     # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Check results against a pass mark\npass_mark = 35\nmarks = 72\n\nprint(\"Passed?\", marks >= pass_mark)\nprint(\"Full marks?\", marks == 100)\nprint(\"Distinction range?\", 70 <= marks <= 100)\n\nif marks >= pass_mark:\n    print(\"Result: Pass\")\nelse:\n    print(\"Result: Fail\")",
+      "output": "Passed? True\nFull marks? False\nDistinction range? True\nResult: Pass",
+      "note": "Each comparison prints `True` or `False`, and the same kind of expression drives the `if`."
+    },
+    "notes": [
+      "`=` assigns a value, `==` compares. Writing `if x = 5:` is a `SyntaxError`.",
+      "String comparison is case-sensitive: uppercase letters come before lowercase ones, so `\"Z\" < \"a\"` is `True`.",
+      "Comparing a number with a string using `<` or `>` raises a `TypeError`; `==` simply returns `False`.",
+      "`1 == 1.0` is `True`, because the values are equal even though the types differ."
+    ],
+    "summary": [
+      "Comparison operators return `True` or `False`.",
+      "The six operators are `== != > < >= <=`.",
+      "Strings compare alphabetically and are case-sensitive.",
+      "Chains like `a <= x <= b` check a range in one step."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the two heights and see which comparisons become True",
+        "lang": "Python",
+        "code": "ravi_height = 165\nsita_height = 158\nprint(\"Ravi taller?\", ravi_height > sita_height)\nprint(\"Same height?\", ravi_height == sita_height)\nprint(\"Different?\", ravi_height != sita_height)\nprint(\"Sita at least 160?\", sita_height >= 160)"
+      },
+      {
+        "task": "Change the guess to \"Delhi\" and see both answers become True",
+        "lang": "Python",
+        "code": "correct_answer = \"Delhi\"\nguess = \"delhi\"\nprint(\"Exact match?\", guess == correct_answer)\nprint(\"Match ignoring case?\", guess.lower() == correct_answer.lower())"
+      }
+    ]
+  },
+  "Logical operators": {
+    "intro": "Logical operators combine or reverse Boolean values. Python has three, and they are plain English words: `and`, `or` and `not`.\n\n`a and b` is `True` only if both sides are true. `a or b` is `True` if at least one side is true. `not a` flips the value: `not True` is `False`.\n\nPython stops checking as soon as it knows the answer. This is called short-circuit evaluation: in `a and b`, if `a` is false, `b` is never checked; in `a or b`, if `a` is true, `b` is never checked.",
+    "useWhen": [
+      "When a decision depends on two or more conditions being true at once (`and`).",
+      "When any one of several conditions is enough (`or`).",
+      "When you want to check that something is NOT the case (`not`).",
+      "When you want to skip a risky check if an earlier check already failed."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "condition1 and condition2   # True if both are True\ncondition1 or condition2    # True if at least one is True\nnot condition               # reverses True and False",
+      "note": "Use the words `and`, `or`, `not` — the symbols `&&`, `||` and `!` from other languages do not work."
+    },
+    "examples": [
+      {
+        "text": "and needs both sides to be true",
+        "code": "age = 20\nhas_id = True\nprint(age >= 18 and has_id)     # True"
+      },
+      {
+        "text": "or needs at least one side to be true",
+        "code": "day = \"Sunday\"\nprint(day == \"Saturday\" or day == \"Sunday\")   # True"
+      },
+      {
+        "text": "not reverses a Boolean",
+        "code": "is_raining = False\nprint(not is_raining)    # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Decide whether a student gets a scholarship\nmarks = 88\nattendance = 92\nfamily_income = 180000\n\ngood_marks = marks >= 85\ngood_attendance = attendance >= 90\nlow_income = family_income < 200000\n\nprint(\"Merit scholarship:\", good_marks and good_attendance)\nprint(\"Any support:\", good_marks or low_income)\nprint(\"Needs improvement:\", not good_marks)",
+      "output": "Merit scholarship: True\nAny support: True\nNeeds improvement: False",
+      "note": "`and` needs both conditions, `or` needs just one, and `not` turns `True` into `False`."
+    },
+    "notes": [
+      "Write `x > 0 and x < 10`, not `x > 0 and < 10` — each side must be a full condition. Or use `0 < x < 10`.",
+      "`not` is applied before `and`, and `and` before `or`. Use brackets to make mixed conditions clear.",
+      "Short-circuiting is useful: `y != 0 and x / y > 2` never divides by zero.",
+      "With non-Boolean values, `and`/`or` return one of the original values, e.g. `\"\" or \"guest\"` gives `\"guest\"`."
+    ],
+    "summary": [
+      "`and` is true only when both sides are true.",
+      "`or` is true when at least one side is true.",
+      "`not` reverses a Boolean value.",
+      "Python stops evaluating as soon as the result is known (short-circuit)."
+    ],
+    "tryIt": [
+      {
+        "task": "Change is_weekend and is_raining and see when you can go to the park",
+        "lang": "Python",
+        "code": "is_weekend = True\nis_raining = False\ngo_to_park = is_weekend and not is_raining\nprint(\"Weekend?\", is_weekend)\nprint(\"Raining?\", is_raining)\nprint(\"Go to the park?\", go_to_park)"
+      },
+      {
+        "task": "Change the age and see which ticket rules become True",
+        "lang": "Python",
+        "code": "age = 8\nchild_ticket = age < 12\nsenior_ticket = age >= 60\nprint(\"Child ticket:\", child_ticket)\nprint(\"Senior ticket:\", senior_ticket)\nprint(\"Gets a discount:\", child_ticket or senior_ticket)"
+      }
+    ]
+  },
+  "Assignment operators": {
+    "intro": "The basic assignment operator `=` stores a value in a variable. Python also has compound assignment operators that update a variable using its current value, such as `+=`, `-=`, `*=`, `/=`, `//=`, `%=` and `**=`.\n\n`x += 5` is a shorter way of writing `x = x + 5`. In the same way, `x *= 2` means `x = x * 2`. They save typing and make it clear that you are updating a variable rather than creating a new one.\n\nThe variable must already have a value before you use a compound operator on it, because Python needs the old value to work out the new one.",
+    "useWhen": [
+      "When you keep a running total, such as adding up prices.",
+      "When you count things, for example `count += 1` inside a loop.",
+      "When you reduce a balance or a number of lives (`-=`).",
+      "When you keep building up a string, such as adding words to a sentence."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "x = value      # assign\nx += y         # x = x + y\nx -= y         # x = x - y\nx *= y         # x = x * y\nx /= y         # x = x / y\nx //= y        # x = x // y\nx %= y         # x = x % y\nx **= y        # x = x ** y",
+      "note": "There is no space between the two symbols: write `+=`, not `+ =`."
+    },
+    "examples": [
+      {
+        "text": "Add to and subtract from a value",
+        "code": "score = 10\nscore += 5\nprint(score)    # 15\nscore -= 3\nprint(score)    # 12"
+      },
+      {
+        "text": "Multiply, divide and power",
+        "code": "n = 4\nn *= 3\nprint(n)        # 12\nn /= 2\nprint(n)        # 6.0\nn **= 2\nprint(n)        # 36.0"
+      },
+      {
+        "text": "+= also works with strings",
+        "code": "msg = \"Hello\"\nmsg += \" World\"\nprint(msg)      # Hello World"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# A simple game score tracker\nscore = 0\nlives = 3\n\nscore += 50        # collected a coin\nscore += 50        # collected another\nlives -= 1         # hit an obstacle\nscore *= 2         # double-points bonus\n\nprint(\"Score:\", score)\nprint(\"Lives left:\", lives)\n\ncount = 0\nfor level in [1, 2, 3]:\n    count += 1\nprint(\"Levels played:\", count)",
+      "output": "Score: 200\nLives left: 2\nLevels played: 3",
+      "note": "Each compound operator updates the variable from its current value. `count += 1` is the usual way to count in a loop."
+    },
+    "notes": [
+      "The variable must exist first: `total += 5` without `total = 0` earlier gives a `NameError`.",
+      "`/=` always produces a float, even when the result is a whole number.",
+      "Python has no `++` or `--` operators. Use `x += 1` and `x -= 1`.",
+      "`=+` is not the same as `+=`: `x =+ 5` just sets `x` to `+5`."
+    ],
+    "summary": [
+      "`=` assigns; compound operators like `+=` update a variable from its old value.",
+      "`x += y` is short for `x = x + y`, and the same idea works for `-= *= /= //= %= **=`.",
+      "The variable must already have a value.",
+      "Use `x += 1` because Python has no `++`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the deposit and withdrawal amounts, then add one more step of your own",
+        "lang": "Python",
+        "code": "balance = 1000\nbalance += 500\nprint(\"After deposit:\", balance)\nbalance -= 200\nprint(\"After withdrawal:\", balance)\nbalance *= 2\nprint(\"After doubling:\", balance)"
+      },
+      {
+        "task": "Add more numbers to the list and watch the running total grow",
+        "lang": "Python",
+        "code": "total = 0\nfor number in [5, 10, 15, 20]:\n    total += number\n    print(\"Running total:\", total)"
+      }
+    ]
+  },
+  "Operator precedence": {
+    "intro": "When an expression has more than one operator, such as `2 + 3 * 4`, Python needs to know which part to work out first. Operator precedence is the set of rules that decides this. Multiplication has higher precedence than addition, so `2 + 3 * 4` is `2 + 12`, which is `14`.\n\nFrom highest to lowest, the main levels are: brackets `()`, power `**`, unary minus `-x`, then `* / // %`, then `+ -`, then comparisons, then `not`, then `and`, and finally `or`.\n\nOperators at the same level usually run from left to right, so `20 - 5 - 3` is `12`. The exception is `**`, which runs from right to left. When in doubt, add brackets — they always win and they make your intention clear.",
+    "useWhen": [
+      "When one line of code contains several different operators.",
+      "When your calculation gives an unexpected answer.",
+      "When you mix arithmetic, comparisons and logical operators in one condition.",
+      "When you want to write formulas, like averages, correctly."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "# highest\n()                       # brackets\n**                       # power (right to left)\n+x  -x                   # unary plus and minus\n*  /  //  %              # multiply, divide\n+  -                     # add, subtract\n==  !=  >  <  >=  <=     # comparisons\nnot\nand\nor\n# lowest",
+      "note": "Higher rows are worked out first. Use brackets to force a different order."
+    },
+    "examples": [
+      {
+        "text": "Multiplication before addition",
+        "code": "print(2 + 3 * 4)       # 14\nprint((2 + 3) * 4)     # 20"
+      },
+      {
+        "text": "Same level runs left to right; ** runs right to left",
+        "code": "print(20 - 5 - 3)      # 12\nprint(2 ** 3 ** 2)     # 512, same as 2 ** 9"
+      },
+      {
+        "text": "Arithmetic happens before comparison, and and before or",
+        "code": "print(5 + 5 > 8)                 # True\nprint(True or False and False)   # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Average of three marks: brackets matter\na, b, c = 70, 80, 90\n\nwrong = a + b + c / 3\nright = (a + b + c) / 3\n\nprint(\"Without brackets:\", wrong)\nprint(\"With brackets:\", right)\n\nprint(\"Unary minus vs power:\", -3 ** 2)\nprint(\"Bracketed:\", (-3) ** 2)",
+      "output": "Without brackets: 180.0\nWith brackets: 80.0\nUnary minus vs power: -9\nBracketed: 9",
+      "note": "Without brackets only `c` is divided by 3. Also, `**` is applied before the minus sign, so `-3 ** 2` is `-9`."
+    },
+    "notes": [
+      "Forgetting brackets in averages is the most common precedence mistake: write `(a + b) / 2`.",
+      "`-3 ** 2` is `-9`, not `9`, because power is done before the unary minus.",
+      "`2 ** 3 ** 2` is `2 ** 9`, because `**` groups from right to left.",
+      "`not a == b` means `not (a == b)`, because comparisons come before `not`.",
+      "Extra brackets never hurt and make code easier to read."
+    ],
+    "summary": [
+      "Precedence decides which operator in an expression runs first.",
+      "Order: brackets, `**`, unary minus, `* / // %`, `+ -`, comparisons, `not`, `and`, `or`.",
+      "Same-level operators run left to right, except `**`, which runs right to left.",
+      "Use brackets whenever the order is not obvious."
+    ],
+    "tryIt": [
+      {
+        "task": "Move the brackets to a different place and predict the answer before you run it",
+        "lang": "Python",
+        "code": "print(10 + 6 / 2)\nprint((10 + 6) / 2)\nprint(10 - 2 * 3 + 1)\nprint((10 - 2) * (3 + 1))"
+      },
+      {
+        "task": "Change the temperature in Celsius and compare the two answers",
+        "lang": "Python",
+        "code": "celsius = 40\nfahrenheit = celsius * 9 / 5 + 32\nwrong = celsius * 9 / (5 + 32)\nprint(\"Fahrenheit:\", fahrenheit)\nprint(\"With wrong brackets:\", round(wrong, 2))"
+      }
+    ]
+  }
+}

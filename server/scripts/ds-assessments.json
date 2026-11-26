@@ -1,0 +1,162 @@
+[
+  {
+    "module": "Strings",
+    "title": "Strings — timed test",
+    "questions": [
+      {
+        "title": "Character counts",
+        "prompt": "Read a line of text. Print three lines: the number of letters, the number of digits, and the number of spaces.\n\nExample: Room 101 is ready → 11, 3, 3",
+        "starter": "text = input()\n",
+        "constraints": ["1 ≤ length ≤ 200"],
+        "hints": ["ch.isalpha(), ch.isdigit() and ch == ' ' check one character."],
+        "solution": "text = input()\nprint(sum(ch.isalpha() for ch in text))\nprint(sum(ch.isdigit() for ch in text))\nprint(text.count(' '))\n",
+        "tests": [
+          { "input": "Room 101 is ready", "output": "11\n3\n3", "sample": true },
+          { "input": "abc", "output": "3\n0\n0", "sample": true },
+          { "input": "2026 batch A1", "output": "6\n5\n2", "hidden": true }
+        ]
+      },
+      {
+        "title": "Mask the number",
+        "prompt": "Read a card or phone number (digits only). Print it with every digit except the last four replaced by *.\n\nExample: 9876543210 → ******3210",
+        "starter": "number = input()\n",
+        "constraints": ["4 ≤ length ≤ 20"],
+        "hints": ["'*' * (len(number) - 4) + number[-4:]"],
+        "solution": "number = input()\nprint('*' * (len(number) - 4) + number[-4:])\n",
+        "tests": [
+          { "input": "9876543210", "output": "******3210", "sample": true },
+          { "input": "1234", "output": "1234", "sample": true },
+          { "input": "4111111111111111", "output": "************1111", "hidden": true }
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Lists",
+    "title": "Lists — timed test",
+    "questions": [
+      {
+        "title": "Rotate the list",
+        "prompt": "The first line has numbers; the second has k. Rotate the list k places to the right and print it as a list.\n\nExample: 1 2 3 4 5 and 2 → [4, 5, 1, 2, 3]",
+        "starter": "nums = list(map(int, input().split()))\nk = int(input())\n",
+        "constraints": ["k may be larger than the list's length", "At least one number"],
+        "hints": ["k = k % len(nums)", "nums[-k:] + nums[:-k] — careful when k is 0."],
+        "solution": "nums = list(map(int, input().split()))\nk = int(input()) % len(nums)\nprint(nums[-k:] + nums[:-k] if k else nums)\n",
+        "tests": [
+          { "input": "1 2 3 4 5\n2", "output": "[4, 5, 1, 2, 3]", "sample": true },
+          { "input": "7 8 9\n0", "output": "[7, 8, 9]", "sample": true },
+          { "input": "1 2 3\n4", "output": "[3, 1, 2]", "hidden": true }
+        ]
+      },
+      {
+        "title": "Merge and sort",
+        "prompt": "Read two lines of numbers. Join them into one list, sort it from smallest to largest, and print it. On the next line print how many numbers it has.\n\nExample: 5 1 9 and 3 7 → [1, 3, 5, 7, 9], then 5",
+        "starter": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\n",
+        "constraints": ["Keep duplicates"],
+        "hints": ["merged = a + b", "merged.sort() sorts it in place."],
+        "solution": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\nmerged = sorted(a + b)\nprint(merged)\nprint(len(merged))\n",
+        "tests": [
+          { "input": "5 1 9\n3 7", "output": "[1, 3, 5, 7, 9]\n5", "sample": true },
+          { "input": "2 2\n2", "output": "[2, 2, 2]\n3", "sample": true },
+          { "input": "-1 10\n0 -5 3", "output": "[-5, -1, 0, 3, 10]\n5", "hidden": true }
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Tuples",
+    "title": "Tuples — timed test",
+    "questions": [
+      {
+        "title": "Point distance",
+        "prompt": "Each of two lines has a point as x y. Store each point as a tuple, unpack them, and print the distance between them rounded to 2 decimal places.\n\nExample: 0 0 and 3 4 → 5.0",
+        "starter": "p = tuple(map(int, input().split()))\nq = tuple(map(int, input().split()))\n",
+        "constraints": ["Coordinates are whole numbers"],
+        "hints": ["x1, y1 = p", "Distance = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5"],
+        "solution": "p = tuple(map(int, input().split()))\nq = tuple(map(int, input().split()))\nx1, y1 = p\nx2, y2 = q\nprint(round(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5, 2))\n",
+        "tests": [
+          { "input": "0 0\n3 4", "output": "5.0", "sample": true },
+          { "input": "1 1\n1 1", "output": "0.0", "sample": true },
+          { "input": "-2 3\n4 -1", "output": "7.21", "hidden": true }
+        ]
+      },
+      {
+        "title": "Sort students by marks",
+        "prompt": "The first line has n. The next n lines have a name and marks. Store each as a tuple (name, marks) in a list, sort it by marks from highest to lowest (equal marks keep their order), and print each as name - marks.\n\nExample: asha 70, ravi 92, meena 85 → ravi - 92, meena - 85, asha - 70",
+        "starter": "n = int(input())\nstudents = []\n",
+        "constraints": ["1 ≤ n ≤ 50"],
+        "hints": ["students.append((name, int(m)))", "sorted(students, key=lambda s: s[1], reverse=True)"],
+        "solution": "n = int(input())\nstudents = []\nfor _ in range(n):\n    name, m = input().split()\n    students.append((name, int(m)))\nfor name, m in sorted(students, key=lambda s: s[1], reverse=True):\n    print(f'{name} - {m}')\n",
+        "tests": [
+          { "input": "3\nasha 70\nravi 92\nmeena 85", "output": "ravi - 92\nmeena - 85\nasha - 70", "sample": true },
+          { "input": "1\nkiran 50", "output": "kiran - 50", "sample": true },
+          { "input": "3\na 80\nb 90\nc 80", "output": "b - 90\na - 80\nc - 80", "hidden": true }
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Sets",
+    "title": "Sets — timed test",
+    "questions": [
+      {
+        "title": "Is it a pangram?",
+        "prompt": "Read a sentence. Print Pangram if it uses every letter from a to z at least once (ignoring case), otherwise print Missing: followed by the missing letters in alphabetical order.\n\nExample: The quick brown fox jumps over the lazy dog → Pangram",
+        "starter": "text = input()\n",
+        "constraints": ["1 ≤ length ≤ 300"],
+        "hints": ["import string — string.ascii_lowercase is every letter.", "set(string.ascii_lowercase) - set(text.lower())"],
+        "solution": "import string\ntext = input()\nmissing = set(string.ascii_lowercase) - set(text.lower())\nprint('Pangram' if not missing else 'Missing: ' + ''.join(sorted(missing)))\n",
+        "tests": [
+          { "input": "The quick brown fox jumps over the lazy dog", "output": "Pangram", "sample": true },
+          { "input": "Hello world", "output": "Missing: abcfgijkmnpqstuvxyz", "sample": true },
+          { "input": "Pack my box with five dozen liquor jugs", "output": "Pangram", "hidden": true }
+        ]
+      },
+      {
+        "title": "Students in both clubs",
+        "prompt": "The first line has the names in the coding club; the second, the names in the music club. Print three lines: how many are in both clubs, the names in both (sorted, joined by commas, or None), and how many students there are in all.\n\nExample: asha ravi meena and ravi kiran meena → 2, meena,ravi, 4",
+        "starter": "coding = set(input().split())\nmusic = set(input().split())\n",
+        "constraints": ["Names have no spaces"],
+        "hints": ["coding & music gives the names in both.", "coding | music gives everyone."],
+        "solution": "coding = set(input().split())\nmusic = set(input().split())\nboth = coding & music\nprint(len(both))\nprint(','.join(sorted(both)) if both else None)\nprint(len(coding | music))\n",
+        "tests": [
+          { "input": "asha ravi meena\nravi kiran meena", "output": "2\nmeena,ravi\n4", "sample": true },
+          { "input": "a b\nc d", "output": "0\nNone\n4", "sample": true },
+          { "input": "x y z\nz y x", "output": "3\nx,y,z\n3", "hidden": true }
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Dictionaries",
+    "title": "Dictionaries — timed test",
+    "questions": [
+      {
+        "title": "Group words by first letter",
+        "prompt": "Read words on one line. Group them by their first letter (lower case) in a dictionary. Print each letter in alphabetical order as letter: words, with the words in the order they came, separated by spaces.\n\nExample: apple bat ant cow ball → a: apple ant, b: bat ball, c: cow",
+        "starter": "words = input().split()\ngroups = {}\n",
+        "constraints": ["Words are separated by single spaces"],
+        "hints": ["groups.setdefault(w[0].lower(), []).append(w)", "for letter in sorted(groups): ..."],
+        "solution": "words = input().split()\ngroups = {}\nfor w in words:\n    groups.setdefault(w[0].lower(), []).append(w)\nfor letter in sorted(groups):\n    print(f'{letter}: ' + ' '.join(groups[letter]))\n",
+        "tests": [
+          { "input": "apple bat ant cow ball", "output": "a: apple ant\nb: bat ball\nc: cow", "sample": true },
+          { "input": "Zebra zoo", "output": "z: Zebra zoo", "sample": true },
+          { "input": "dog cat duck", "output": "c: cat\nd: dog duck", "hidden": true }
+        ]
+      },
+      {
+        "title": "Shopping bill",
+        "prompt": "The first line has the price list as item=price pairs. The second line has the items bought (an item may repeat). Print the total bill. If an item is not in the price list, skip it and, after the total, print Not found: with those items in the order they came.\n\nExample: tea=10 coffee=15 bun=8 and tea bun tea → 28",
+        "starter": "prices = {}\nfor pair in input().split():\n    item, price = pair.split('=')\n    prices[item] = int(price)\nbought = input().split()\n",
+        "constraints": ["Prices are whole numbers"],
+        "hints": ["Add prices[item] when item in prices.", "Keep a list of the items not found."],
+        "solution": "prices = {}\nfor pair in input().split():\n    item, price = pair.split('=')\n    prices[item] = int(price)\nbought = input().split()\ntotal = 0\nmissing = []\nfor item in bought:\n    if item in prices:\n        total += prices[item]\n    else:\n        missing.append(item)\nprint(total)\nif missing:\n    print('Not found: ' + ' '.join(missing))\n",
+        "tests": [
+          { "input": "tea=10 coffee=15 bun=8\ntea bun tea", "output": "28", "sample": true },
+          { "input": "pen=5 book=40\nbook pencil pen", "output": "45\nNot found: pencil", "sample": true },
+          { "input": "a=1\nb c", "output": "0\nNot found: b c", "hidden": true }
+        ]
+      }
+    ]
+  }
+]

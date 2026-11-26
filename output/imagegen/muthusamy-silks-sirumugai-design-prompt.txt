@@ -1,0 +1,24 @@
+Generation mode: built-in image_gen edit tool.
+
+Use case: text-localization.
+Edit target: the supplied Tamil recruitment pamphlet.
+Make exactly two factual text corrections in the header:
+1. Replace the entire existing shop name "V. முத்துக்குமார் சில்க்ஸ்" with the exact corrected shop name "V. முத்துசாமி சில்க்ஸ்".
+2. Replace the existing location "சின்னமனூர்" with the exact corrected location "சிறுமுகை".
+These are the Tamil spellings for V. Muthusamy Silks, Sirumugai, as corrected by the user.
+Fit the new header text naturally within the same space, matching the existing bold maroon Tamil typography and centered alignment. Do not retain any trace of the wrong shop name or wrong town.
+Preserve ALL other content and layout exactly, including colors, decorative textile border, folded sarees, job headline, role, qualification, salary, benefits and contact footer.
+Critical unchanged text:
+"ஆட்கள் தேவை!"
+"பட்டுச் சேலை விற்பனைப் பிரிவு"
+"அனுபவமுள்ள ஆண் / பெண்"
+"விற்பனையாளர்கள் தேவை"
+"மாதச் சம்பளம்"
+"₹12,000 - ₹18,000"
+"அனுபவத்திற்கேற்ப சம்பளம் வழங்கப்படும்"
+"ஊக்கத்தொகை மற்றும் இதர சலுகைகள் உண்டு"
+"உடனே தொடர்பு கொள்ளுங்கள்"
+"9080711511"
+"9443718651"
+Ensure all Tamil glyphs are correctly formed, all digits exact, no misspellings. Same portrait aspect ratio, same full artwork, crisp high resolution. Do not add or remove any other element.
+

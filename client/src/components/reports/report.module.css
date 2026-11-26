@@ -1,0 +1,124 @@
+/* Reports tabs (Companies, People) — same vocabulary as the directories: hairlines, ink primary, teal for selection and data. */
+
+/* ── Open layout on the page: filter row, what's showing, the table, the pager — no boxes around them ── */
+.card { --ease-out: cubic-bezier(.2, .7, .2, 1); display: flex; min-width: 0; flex-direction: column; gap: 12px; animation: rise .45s var(--ease-out) both; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.filters { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filter { width: 176px; }
+.filterNarrow { width: 132px; }
+/* Filters that take all the room up to the buttons, sharing it evenly — none narrower than its label (Companies). */
+.filtersFill { flex: 1 1 auto; }
+.filtersFill > .filter, .filtersFill > .filterNarrow { width: auto; min-width: max-content; flex: 1 1 0; }
+.reset { display: inline-flex; height: 30px; align-items: center; gap: 5px; padding: 0 9px; border-radius: 8px; color: var(--color-ink-3); font-size: 12.5px; font-weight: 500; animation: fadeIn .2s ease-out; transition: background .15s, color .15s; }
+.reset:hover { background: var(--color-wash); color: var(--color-ink); }
+.actions { display: flex; align-items: center; gap: 6px; }
+.showing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.showingLabel { margin-right: 2px; color: var(--color-ink-3); font-size: 12px; font-weight: 500; }
+.showingCount { margin-left: auto; color: var(--color-ink-4); font-size: 12px; font-variant-numeric: tabular-nums; }
+.stale { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--color-warn-ink); font-size: 12px; font-weight: 500; animation: fadeIn .2s ease-out; }
+.appear { animation: popIn .25s var(--ease-out) both; }
+/* Filters changed since the last Generate: the button breathes until it's clicked. */
+.pulseButton { animation: nudge 1.8s ease-out infinite; }
+
+/* Before the first Generate */
+.prompt {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 56px 24px; border: 1px dashed var(--color-card); border-radius: 12px; text-align: center;
+  background-color: var(--color-subtle); background-image: radial-gradient(rgb(23 24 27 / .05) 1px, transparent 1px); background-size: 14px 14px;
+  animation: rise .45s var(--ease-out) .08s both;
+}
+.prompt b { margin-top: 4px; color: var(--color-ink); font-size: 15px; font-weight: 600; }
+.prompt p { max-width: 470px; margin-bottom: 8px; color: var(--color-ink-3); font-size: 13px; line-height: 1.55; }
+.promptIcon {
+  display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: white; color: var(--color-ink-2);
+  box-shadow: 0 0 0 1px var(--color-card), 0 8px 20px -10px rgb(23 24 27 / .35); animation: float 3.6s ease-in-out infinite;
+}
+
+/* Filter summary — information badges, not controls. */
+.badge {
+  display: inline-flex; max-width: 320px; height: 22px; align-items: center; overflow: hidden; padding: 0 9px; border-radius: 999px;
+  background: var(--color-wash); color: var(--color-ink-3); font-size: 11.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.badgeActive { background: var(--color-accent-wash); color: var(--color-accent-ink); animation: pop .2s var(--ease-out); }
+
+/* ── Table: straight on the page, rows split by hairlines only ── */
+.scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--color-card) transparent; animation: fadeIn .4s ease-out .1s both; }
+.table { width: 100%; min-width: 1000px; border: 1px solid var(--color-card); border-collapse: collapse; font-size: 12.5px; text-align: left; }
+/* Outer edge all round; inside, rows are split by horizontal lines only. */
+.table th, .table td { border: 0; border-bottom: 1px solid var(--color-line); }
+.table thead th { background: var(--color-subtle); white-space: nowrap; }
+.table thead th { height: 32px; padding: 0 10px; color: var(--color-group); font-size: 11.5px; font-weight: 500; }
+.table thead th[rowspan], .table thead tr:nth-child(2) th { border-bottom-color: var(--color-card); }
+.band { height: 26px !important; color: var(--color-ink-4) !important; font-size: 11px !important; text-align: center; }
+.table td { padding: 8px 10px; color: var(--color-ink-2); vertical-align: middle; transition: background .15s; }
+.group { animation: fadeIn .35s ease-out both; }
+.group tr:last-child td, .group td[rowspan] { border-bottom-color: var(--color-card); }
+.group:hover td { background: var(--color-hover); }
+/* One white background for every cell — merged or not. A group with several lines gets a teal edge on hover. */
+.group:hover td[rowspan] { background: var(--color-hover); }
+.merged:hover td[rowspan]:first-child { box-shadow: inset 2px 0 0 var(--color-accent); }
+.sno { width: 52px; color: var(--color-ink-4) !important; text-align: center !important; font-variant-numeric: tabular-nums; }
+.company { display: flex; min-width: 180px; align-items: center; gap: 10px; }
+.companyText { display: flex; min-width: 0; flex-direction: column; line-height: 1.35; }
+.companyName { color: var(--color-ink); font-size: 13px; font-weight: 600; }
+.companyName:hover { text-decoration: underline; text-decoration-color: var(--color-ink-5); text-underline-offset: 3px; }
+.companyText > span { color: var(--color-ink-4); font-size: 11.5px; }
+.industry { display: inline-block; max-width: 160px; overflow: hidden; padding: 0 6px; border: 1px solid var(--color-line); border-radius: 5px; background: var(--color-wash); color: var(--color-ink-2); font-size: 11px; font-weight: 500; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.none, .zero { color: var(--color-ink-5) !important; font-weight: 400 !important; }
+.nowrapCell { white-space: nowrap; }
+.drive { display: flex; min-width: 170px; flex-direction: column; line-height: 1.35; }
+.drive b { color: var(--color-ink); font-weight: 500; }
+.drive:hover b { text-decoration: underline; text-decoration-color: var(--color-ink-5); text-underline-offset: 3px; }
+.driveMeta { color: var(--color-ink-4); font-size: 11px; white-space: nowrap; }
+.driveMeta code { color: var(--color-ink-3); font-family: var(--font-mono); font-size: 10.5px; }
+.date span { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.date .dateTo { color: var(--color-ink-4); font-size: 11px; }
+.noDrives { color: var(--color-ink-4) !important; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+td.num { color: var(--color-ink) !important; font-weight: 500; }
+.placed { display: inline-flex; min-width: 24px; height: 22px; align-items: center; justify-content: center; padding: 0 6px; border-radius: 6px; background: var(--color-accent-wash); color: var(--color-accent-ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-accent-soft); }
+.table tfoot td { padding: 10px; border-top-color: var(--color-card); background: var(--color-subtle); color: var(--color-ink); font-weight: 600; }
+.empty { padding: 48px 12px !important; text-align: center; }
+.empty b { display: block; color: var(--color-ink); font-size: 14px; font-weight: 600; }
+.empty span { color: var(--color-ink-3); font-size: 12.5px; }
+.loading { display: flex; flex-direction: column; gap: 14px; padding: 20px 6px; }
+
+/* People report: department cell, person cell */
+.deptBadge {
+  display: inline-flex; min-width: 30px; height: 28px; flex-shrink: 0; align-items: center; justify-content: center; padding: 0 6px; border-radius: 8px;
+  background: var(--color-accent-wash); color: var(--color-accent-ink); font-size: 10.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-accent-soft);
+}
+.person { display: flex; min-width: 170px; align-items: center; gap: 9px; }
+.personName { color: var(--color-ink); font-size: 12.5px; font-weight: 600; }
+.plain { color: var(--color-ink-2); font-weight: 500; }
+.mono { font-family: var(--font-mono); font-size: 11px !important; }
+.contact { max-width: 240px; overflow: hidden; color: var(--color-ink-2) !important; font-size: 12.5px !important; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Pager row ── */
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 0; color: var(--color-ink-3); font-size: 12px; font-weight: 500; }
+.perPage { display: inline-flex; align-items: center; gap: 8px; }
+.perPageSelect { width: 68px; }
+.perPageSelect select { height: 28px; border-radius: 7px; font-size: 12px; }
+.range { margin-left: auto; font-variant-numeric: tabular-nums; }
+.pages { display: inline-flex; align-items: center; gap: 4px; }
+.pageOf { padding: 0 4px; font-variant-numeric: tabular-nums; }
+.pageButton { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 7px; color: var(--color-ink-2); transition: background .15s; }
+.pageButton:hover:not(:disabled) { background: var(--color-shell); }
+.pageButton:disabled { opacity: .35; }
+
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { transform: scale(.94); } to { transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes nudge { 0% { box-shadow: 0 0 0 0 rgb(23 24 27 / .3); } 70%, 100% { box-shadow: 0 0 0 6px rgb(23 24 27 / 0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+@media (max-width: 600px) {
+  .filter, .filterNarrow { width: calc(50% - 3px); }
+  .actions { width: 100%; }
+  .actions > * { flex: 1; }
+  .showingCount { margin-left: 0; }
+  .range { margin-left: 0; }
+  .pager { justify-content: space-between; }
+}

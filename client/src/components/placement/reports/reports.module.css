@@ -1,0 +1,146 @@
+/* Placement → Reports: underline tabs, labelled filter rows that fill the width, a foot with the buttons, then the
+   report straight on the page — grouped tables with merged group cells, hairline rows, a pager. */
+.page { --ease-out: cubic-bezier(.2, .7, .2, 1); display: flex; min-height: 100%; flex-direction: column; }
+.content { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 14px; padding: 18px 24px 28px; }
+.panel { display: flex; min-width: 0; flex-direction: column; gap: 12px; animation: rise .4s var(--ease-out) both; }
+.intro { color: var(--color-ink-3); font-size: 12.5px; line-height: 1.5; }
+
+/* Filter rows: a label, then filters sharing the row (none narrower than its label). */
+.rows { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+.row { display: flex; min-width: 0; align-items: flex-start; gap: 10px; }
+.rowLabel { width: 78px; flex-shrink: 0; color: var(--color-ink-3); font-size: 12px; font-weight: 500; line-height: 30px; }
+.rowFilters { display: flex; min-width: 0; flex: 1; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rowFilters > * { width: auto !important; min-width: max-content; flex: 1 1 0; }
+.rowFilters > .wide { flex-grow: 1.4; }
+
+.foot { display: flex; min-height: 30px; align-items: center; gap: 8px 16px; padding-left: 88px; }
+.note { display: flex; min-width: 0; flex: 1; align-items: center; }
+.hint { display: inline-flex; align-items: center; gap: 6px; color: var(--color-ink-4); font-size: 12px; }
+.stale { display: inline-flex; align-items: center; gap: 6px; color: var(--color-warn-ink); font-size: 12px; font-weight: 500; animation: fadeIn .2s ease-out; }
+.actions { display: flex; flex-shrink: 0; align-items: center; gap: 6px; }
+.reset { display: inline-flex; height: 30px; align-items: center; gap: 5px; padding: 0 9px; border-radius: 8px; color: var(--color-ink-3); font-size: 12.5px; font-weight: 500; transition: background .15s, color .15s; }
+.reset:hover { background: var(--color-wash); color: var(--color-ink); }
+.appear { animation: popIn .25s var(--ease-out) both; }
+.pulse { animation: nudge 1.8s ease-out infinite; }
+
+/* Before the first Generate. */
+.prompt {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 52px 24px; border: 1px dashed var(--color-card); border-radius: 12px; text-align: center;
+  background-color: var(--color-subtle); background-image: radial-gradient(rgb(23 24 27 / .05) 1px, transparent 1px); background-size: 14px 14px;
+  animation: rise .45s var(--ease-out) .06s both;
+}
+.prompt b { margin-top: 4px; color: var(--color-ink); font-size: 15px; font-weight: 600; }
+.prompt p { max-width: 520px; margin-bottom: 8px; color: var(--color-ink-3); font-size: 13px; line-height: 1.55; }
+.promptIcon { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: white; color: var(--color-ink-2); box-shadow: 0 0 0 1px var(--color-card), 0 8px 20px -10px rgb(23 24 27 / .35); animation: float 3.6s ease-in-out infinite; }
+.loading { display: flex; flex-direction: column; gap: 14px; padding: 20px 6px; }
+/* Drives → Drive candidates: the drive picker fills its row; the drive's own report sits under it without the workspace padding. */
+.drivePick { min-width: 0; flex: 1 1 auto; max-width: 760px; }
+.embedded { padding: 0 !important; }
+
+/* Headline figures above a report: one compact line — label, number, a short note — split by hairlines. */
+.figures { display: flex; min-width: 0; flex-wrap: wrap; align-items: baseline; gap: 4px 0; padding: 2px 0; animation: fadeIn .3s ease-out both; }
+.figure { display: inline-flex; min-width: 0; align-items: baseline; gap: 6px; padding: 0 14px; border-left: 1px solid var(--color-line); white-space: nowrap; }
+.figure:first-child { padding-left: 0; border-left: 0; }
+.figure span { color: var(--color-ink-3); font-size: 12px; }
+.figure b { color: var(--color-ink); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.figure small { color: var(--color-ink-4); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.figure small::before { content: '· '; }
+.figureOk b { color: var(--color-ok); }
+.figureBad b { color: var(--color-danger); }
+
+/* ── Table: outer edge; rows split by hairlines; a group's own cells merge down its lines ── */
+.scroll { position: relative; overflow-x: auto; scrollbar-color: var(--color-card) transparent; scrollbar-width: thin; animation: fadeIn .35s ease-out .05s both; }
+.table { width: 100%; border: 1px solid var(--color-card); border-collapse: collapse; background: white; font-size: 12.5px; text-align: left; }
+.table th, .table td { border: 0; border-bottom: 1px solid var(--color-line); }
+.table thead th { height: 34px; padding: 4px 10px; background: var(--color-subtle); color: var(--color-group); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.table thead th[rowspan], .table thead tr:nth-child(2) th { border-bottom-color: var(--color-card); }
+.table thead .band { height: 26px; border-bottom-color: var(--color-line); color: var(--color-ink-3); font-size: 11px; text-align: center; }
+.headPair { display: inline-flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+.headPair small { color: var(--color-ink-4); font-size: 10.5px; font-weight: 400; }
+.headRight { align-items: flex-end; }
+/* A sortable two-line numeric heading sits on the right like its numbers. */
+.sortRight { display: inline-flex; }
+.sortRight > span { align-items: flex-end; }
+.table td { padding: 8px 10px; color: var(--color-ink-2); vertical-align: middle; transition: background .15s; }
+.group { animation: fadeIn .3s ease-out both; }
+.group tr:last-child td, .group td[rowspan] { border-bottom-color: var(--color-card); }
+.group:hover td { background: var(--color-hover); }
+/* A merged cell (a company, a drive) sits in the middle of its rows. */
+.merged td[rowspan] { vertical-align: middle; }
+.nowrap { white-space: nowrap; }
+/* A group's name with its description wrapping under it, rather than widening the column. */
+.groupCell { min-width: 130px; max-width: 210px; }
+.wrap { white-space: normal !important; }
+.group:hover td[rowspan] { background: var(--color-hover); }
+.group:hover td:first-child { box-shadow: inset 2px 0 0 var(--color-accent); }
+.sno { width: 52px; color: var(--color-ink-4) !important; text-align: center !important; font-variant-numeric: tabular-nums; }
+.table th.sno { color: var(--color-group) !important; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+td.num { color: var(--color-ink) !important; font-weight: 500; }
+.table tfoot td { padding: 10px; border-top: 1px solid var(--color-card); background: var(--color-subtle); color: var(--color-ink); font-weight: 600; }
+.empty { padding: 44px 12px !important; text-align: center; }
+.empty b { display: block; color: var(--color-ink); font-size: 14px; font-weight: 600; }
+.empty span { color: var(--color-ink-3); font-size: 12.5px; }
+.zero, .none { color: var(--color-ink-5) !important; font-weight: 400 !important; }
+
+/* Cells */
+.stack { display: flex; min-width: 0; flex-direction: column; gap: 1px; line-height: 1.35; }
+.strong { color: var(--color-ink); font-size: 13px; font-weight: 600; }
+.sub { overflow: hidden; color: var(--color-ink-4); font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: var(--font-mono); font-size: 11px; }
+.link { color: var(--color-ink); font-weight: 600; }
+.link:hover { text-decoration: underline; text-decoration-color: var(--color-ink-5); text-underline-offset: 3px; }
+.countLink { min-width: 22px; padding: 1px 6px; border-radius: 6px; color: var(--color-ink); font-weight: 600; font-variant-numeric: tabular-nums; transition: background .15s, color .15s, box-shadow .15s; }
+.countLink:hover { background: var(--color-accent-wash); color: var(--color-accent-ink); box-shadow: inset 0 0 0 1px var(--color-accent-soft); }
+.countLink:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.okNum { color: var(--color-ok) !important; }
+.badNum { color: var(--color-danger) !important; }
+.pctBar { display: inline-flex; align-items: center; gap: 8px; }
+.pctBar i { position: relative; display: block; width: 54px; height: 5px; overflow: hidden; border-radius: 999px; background: var(--color-line-soft); }
+.pctBar i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 999px; background: var(--color-ok); }
+.outs { display: flex; flex-wrap: wrap; gap: 4px; }
+.out { display: inline-flex; padding: 0 6px; border-radius: 5px; background: var(--color-danger-wash); color: var(--color-danger); font-size: 11px; font-weight: 500; line-height: 18px; white-space: nowrap; }
+.outAbsent { background: var(--color-warn-wash); color: var(--color-warn-ink); }
+
+/* Pager */
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; color: var(--color-ink-3); font-size: 12px; font-weight: 500; }
+.perPage { display: inline-flex; align-items: center; gap: 8px; }
+.perPageSelect { width: 68px; }
+.perPageSelect select { height: 28px; border-radius: 7px; font-size: 12px; }
+.range { margin-left: auto; font-variant-numeric: tabular-nums; }
+.pages { display: inline-flex; align-items: center; gap: 4px; }
+.pageOf { padding: 0 4px; font-variant-numeric: tabular-nums; }
+.pageButton { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 7px; color: var(--color-ink-2); transition: background .15s; }
+.pageButton:hover:not(:disabled) { background: var(--color-shell); }
+.pageButton:disabled { opacity: .35; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes nudge { 0% { box-shadow: 0 0 0 0 rgb(23 24 27 / .3); } 70%, 100% { box-shadow: 0 0 0 6px rgb(23 24 27 / 0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+@media (max-width: 900px) {
+  .content { padding: 14px 12px 24px; }
+  .row { flex-direction: column; gap: 4px; }
+  .rowLabel { line-height: 1.4; }
+  .foot { flex-wrap: wrap; padding-left: 0; }
+  .rowFilters > * { min-width: calc(50% - 3px); }
+}
+
+/* A tab holding several reports: the Report chooser is the first filter row, the chosen report's rows follow at the
+   same spacing. Reports without labelled rows (drive list, company list) line up under the label column. */
+.grouped { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+.picker { display: flex; min-width: 0; flex: 1; align-items: center; gap: 12px; }
+.pickerSelect { width: 260px; }
+.pickerSelect select { width: 100%; color: var(--color-ink); font-weight: 500; }
+.pickerHint { min-width: 0; overflow: hidden; color: var(--color-ink-4); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+/* Only the filter row (and its "Filters changed" line) moves in — the table keeps the full width. */
+.indent [class*='toolbar'], .indent [class*='showing'] { padding-left: 88px; }
+.embedded [class*='reportRowLabel'] { width: 78px !important; }
+@media (max-width: 900px) {
+  .indent [class*='toolbar'], .indent [class*='showing'] { padding-left: 0; }
+  .picker { flex-wrap: wrap; }
+  .pickerSelect { width: 100%; }
+  .pickerHint { white-space: normal; }
+}

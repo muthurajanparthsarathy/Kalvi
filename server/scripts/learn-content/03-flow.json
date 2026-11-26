@@ -1,0 +1,1196 @@
+{
+  "Reading input with input()": {
+    "intro": "So far our programs have used fixed values written in the code. To make a program interactive, it needs to ask the user for information while it runs. Python does this with the built-in function `input()`.\n\nWhen Python reaches `input()`, it stops and waits. The user types something and presses Enter, and whatever they typed comes back to your program as a string. You usually store it in a variable so you can use it later.\n\nYou can put a message inside the brackets, such as `input(\"Your name: \")`. This message is called a prompt; it is shown on the screen so the user knows what to type.",
+    "useWhen": [
+      "When your program needs information from the person using it, such as a name or a city.",
+      "When you want the same program to give different results for different users.",
+      "When you want to pause the program until the user presses Enter.",
+      "When you are solving practice problems that read values from the keyboard."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "variable = input(\"prompt message \")",
+      "note": "The prompt is optional. `input()` always returns a string (text), even if the user types digits."
+    },
+    "examples": [
+      {
+        "text": "Ask for a name and greet the user",
+        "code": "name = input(\"What is your name? \")\nprint(\"Hello,\", name)"
+      },
+      {
+        "text": "input() without a prompt still waits for the user",
+        "code": "city = input()\nprint(\"You live in\", city)"
+      },
+      {
+        "text": "The value from input() is always a string",
+        "code": "age = input(\"Your age: \")   # user types 20\nprint(type(age))            # <class 'str'>"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Pretend these values were typed by the user\nname = \"Arjun\"          # in a real program: name = input(\"Name: \")\ncity = \"Chennai\"        # in a real program: city = input(\"City: \")\n\nprint(\"Welcome,\", name)\nprint(name, \"lives in\", city)\nprint(\"Your name has\", len(name), \"letters\")",
+      "output": "Welcome, Arjun\nArjun lives in Chennai\nYour name has 5 letters",
+      "note": "Fixed values are used here so the program runs on its own. In a real program each value could come from `input()`, for example `name = input(\"Name: \")`."
+    },
+    "notes": [
+      "`input()` always returns a string. `\"5\"` typed by the user is text, not the number 5.",
+      "Add a space at the end of your prompt, e.g. `input(\"Name: \")`, so the user's typing does not touch the message.",
+      "The Enter key the user presses is not included in the returned string.",
+      "If the user just presses Enter, `input()` returns an empty string `\"\"`."
+    ],
+    "summary": [
+      "`input()` pauses the program and reads one line typed by the user.",
+      "The text inside the brackets is a prompt shown to the user.",
+      "The result is always a string, so store it in a variable to use it."
+    ],
+    "tryIt": [
+      {
+        "task": "Run it, type your favourite food in the console and press Enter",
+        "lang": "Python",
+        "code": "food = input(\"What is your favourite food? \")\nprint(\"You like\", food)\nprint(\"Good choice!\")"
+      },
+      {
+        "task": "Run it and type the name of your school, then your class, pressing Enter after each",
+        "lang": "Python",
+        "code": "school = input(\"Your school: \")\ngrade = input(\"Your class: \")\nprint(\"You study in class\", grade, \"at\", school)\nprint(\"Your school name has\", len(school), \"letters\")"
+      }
+    ]
+  },
+  "Converting input to numbers": {
+    "intro": "Because `input()` always gives you a string, you cannot do maths with it directly. If the user types `5`, Python sees the text `\"5\"`, and `\"5\" + \"3\"` gives `\"53\"`, not `8`.\n\nTo turn the text into a number, wrap it in a conversion function. `int()` makes a whole number and `float()` makes a number with a decimal point. Most of the time you do the reading and the converting in one line: `age = int(input(\"Age: \"))`.\n\nIf the text cannot be turned into a number, such as `\"abc\"` or `\"\"`, Python stops with a `ValueError`. Later you will learn how to handle this safely.",
+    "useWhen": [
+      "When the user types a number that you want to add, multiply or compare.",
+      "When you read whole numbers such as age, count or marks — use `int()`.",
+      "When you read values that may have decimals such as price or height — use `float()`.",
+      "When you need to turn any numeric text into a real number before doing calculations."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "whole = int(input(\"prompt \"))\ndecimal = float(input(\"prompt \"))",
+      "note": "The inner `input()` runs first and returns a string; the outer `int()` or `float()` then converts that string into a number."
+    },
+    "examples": [
+      {
+        "text": "Without conversion, + joins the text",
+        "code": "a = \"5\"\nb = \"3\"\nprint(a + b)              # 53\nprint(int(a) + int(b))    # 8"
+      },
+      {
+        "text": "Read a whole number and use it in a calculation",
+        "code": "age = int(input(\"Your age: \"))   # user types 17\nprint(\"Next year you will be\", age + 1)   # Next year you will be 18"
+      },
+      {
+        "text": "Use float() for numbers with decimals",
+        "code": "price = float(\"49.50\")\nprint(price * 2)      # 99.0"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Values the user might type (input() always returns strings)\nlength_text = \"12\"      # in a real program: input(\"Length: \")\nwidth_text = \"7.5\"      # in a real program: input(\"Width: \")\n\nlength = int(length_text)\nwidth = float(width_text)\n\narea = length * width\nprint(\"Length:\", length)\nprint(\"Width:\", width)\nprint(\"Area:\", area)",
+      "output": "Length: 12\nWidth: 7.5\nArea: 90.0",
+      "note": "The strings stand in for what `input()` would return. Converting them with `int()` and `float()` makes the multiplication work."
+    },
+    "notes": [
+      "`int(\"3.5\")` gives a `ValueError`. Use `float()` when the user might type a decimal point.",
+      "`int()` ignores spaces at the start and end, so `int(\" 42 \")` is fine.",
+      "Mixing an int and a float in maths gives a float: `2 * 1.5` is `3.0`.",
+      "Forgetting to convert is a very common mistake: `input()` + 1 raises a `TypeError`."
+    ],
+    "summary": [
+      "`input()` returns text; convert it before doing maths.",
+      "Use `int()` for whole numbers and `float()` for decimals.",
+      "The usual pattern is `n = int(input(\"Enter a number: \"))`.",
+      "Text that is not a valid number causes a `ValueError`."
+    ],
+    "tryIt": [
+      {
+        "task": "Run it, type two whole numbers such as 12 and 5, and see the results",
+        "lang": "Python",
+        "code": "a = int(input(\"First number: \"))\nb = int(input(\"Second number: \"))\nprint(\"Sum:\", a + b)\nprint(\"Product:\", a * b)"
+      },
+      {
+        "task": "Run it and type a price with decimals, such as 12.75",
+        "lang": "Python",
+        "code": "price = float(input(\"Price of one pen: \"))\ntotal = price * 3\nprint(\"One pen costs\", price)\nprint(\"Three pens cost\", round(total, 2))"
+      }
+    ]
+  },
+  "print() with sep and end": {
+    "intro": "When you give `print()` several values separated by commas, it puts a space between them and moves to a new line at the end. These two habits can be changed with two optional settings: `sep` and `end`.\n\n`sep` (separator) is the text placed between the values. Its default is a single space `\" \"`. `end` is the text added after the last value. Its default is a newline `\"\\n\"`, which is why each `print()` normally starts on a fresh line.\n\nChanging `sep` and `end` lets you print dates with dashes, lists with commas, or several `print()` calls on the same line.",
+    "useWhen": [
+      "When you want values joined by something other than a space, such as `-` or `,`.",
+      "When you want values printed with nothing between them.",
+      "When you want the next `print()` to continue on the same line.",
+      "When you print items in a loop and want them all on one line."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "print(value1, value2, ..., sep=\" \", end=\"\\n\")",
+      "note": "`sep` and `end` must come after the values and must be written by name. Both take a string."
+    },
+    "examples": [
+      {
+        "text": "Print a date with dashes between the parts",
+        "code": "print(12, 11, 2026, sep=\"-\")      # 12-11-2026"
+      },
+      {
+        "text": "Join values with no space at all",
+        "code": "print(\"Py\", \"thon\", sep=\"\")       # Python"
+      },
+      {
+        "text": "Keep two print() calls on the same line",
+        "code": "print(\"Loading\", end=\"...\")\nprint(\"done\")                     # Loading...done"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "print(\"apple\", \"banana\", \"mango\")\nprint(\"apple\", \"banana\", \"mango\", sep=\", \")\nprint(\"10\", \"20\", \"30\", sep=\" | \")\n\nfor n in range(1, 6):\n    print(n, end=\" \")\nprint()\nprint(\"A\", \"B\", \"C\", sep=\"-\", end=\"!\\n\")",
+      "output": "apple banana mango\napple, banana, mango\n10 | 20 | 30\n1 2 3 4 5 \nA-B-C!",
+      "note": "The empty `print()` after the loop just ends the line, so the next output starts on a new line."
+    },
+    "notes": [
+      "The default `sep` is a space and the default `end` is a newline `\"\\n\"`.",
+      "If you change `end`, remember to add your own newline later, or the next output will run on.",
+      "`sep` only appears between values; it is not added before the first or after the last.",
+      "Write them as keywords: `print(a, b, sep=\"-\")`. Writing `print(a, b, \"-\")` just prints the dash as a third value."
+    ],
+    "summary": [
+      "`sep` controls what goes between values; default is a space.",
+      "`end` controls what goes after the last value; default is a newline.",
+      "`end=\" \"` keeps the next print on the same line."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the sep values to other symbols, such as \"/\" or \" * \", and run it again",
+        "lang": "Python",
+        "code": "print(\"Mon\", \"Tue\", \"Wed\", sep=\" | \")\nprint(9, 30, 45, sep=\":\")\nprint(\"www\", \"kalvi\", \"com\", sep=\".\")"
+      },
+      {
+        "task": "Change end=\"... \" to end=\" -> \" and run it again",
+        "lang": "Python",
+        "code": "for word in [\"Ready\", \"Set\", \"Go\"]:\n    print(word, end=\"... \")\nprint()\nprint(\"The race has started\")"
+      }
+    ]
+  },
+  "Formatted output with f-strings": {
+    "intro": "Printing values mixed with text using commas works, but it quickly gets messy. An f-string is a cleaner way to build a message. You put the letter `f` just before the opening quote and write variable names inside curly braces `{}`.\n\nPython replaces each `{...}` with the value inside it. You can put a variable, a calculation, or even a function call inside the braces, such as `{price * 2}` or `{len(name)}`.\n\nf-strings can also format numbers. For example, `{total:.2f}` shows a number with exactly 2 decimal places, which is perfect for money.",
+    "useWhen": [
+      "When you want to mix text and variable values in one neat message.",
+      "When you want a calculation shown directly inside a sentence.",
+      "When you need numbers rounded to a fixed number of decimal places.",
+      "When you want to line up output in columns."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "f\"text {expression} more text {expression:format}\"",
+      "note": "The `f` must be right before the quote. Anything inside `{}` is run as Python code; the optional part after `:` controls the format."
+    },
+    "examples": [
+      {
+        "text": "Put variables inside a sentence",
+        "code": "name = \"Meena\"\nage = 19\nprint(f\"{name} is {age} years old\")   # Meena is 19 years old"
+      },
+      {
+        "text": "Do a calculation inside the braces",
+        "code": "a = 7\nb = 5\nprint(f\"{a} x {b} = {a * b}\")         # 7 x 5 = 35"
+      },
+      {
+        "text": "Show exactly two decimal places",
+        "code": "price = 49.5\nprint(f\"Price: {price:.2f}\")          # Price: 49.50"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "item = \"Notebook\"\nqty = 3\nprice = 45.5\n\ntotal = qty * price\nprint(f\"Item: {item}\")\nprint(f\"Quantity: {qty}\")\nprint(f\"Unit price: {price:.2f}\")\nprint(f\"Total: {total:.2f}\")\nprint(f\"{item} has {len(item)} letters\")",
+      "output": "Item: Notebook\nQuantity: 3\nUnit price: 45.50\nTotal: 136.50\nNotebook has 8 letters",
+      "note": "Each `{}` is replaced by its value. `:.2f` rounds the number to 2 decimal places for display only; the variable itself is unchanged."
+    },
+    "notes": [
+      "Forgetting the `f` prints the braces literally: `\"{name}\"` shows `{name}`, not the value.",
+      "To show a real curly brace in an f-string, double it: `{{` or `}}`.",
+      "`:.2f` changes only how the number is shown; it does not change the stored value.",
+      "f-strings need Python 3.6 or newer."
+    ],
+    "summary": [
+      "An f-string starts with `f` before the quote and uses `{}` for values.",
+      "Any expression can go inside the braces.",
+      "Use `{value:.2f}` to show a number with 2 decimal places."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the name and the marks, then run it again",
+        "lang": "Python",
+        "code": "name = \"Ravi\"\nmarks = 87\ntotal = 100\nprint(f\"{name} scored {marks} out of {total}\")\nprint(f\"Percentage: {marks / total * 100:.1f}%\")"
+      },
+      {
+        "task": "Change the radius and the number of decimal places, then run it again",
+        "lang": "Python",
+        "code": "radius = 3\npi = 3.14159\narea = pi * radius * radius\nprint(f\"Radius: {radius}\")\nprint(f\"Area: {area:.2f}\")\nprint(f\"Area rounded: {area:.0f}\")"
+      }
+    ]
+  },
+  "if statement": {
+    "intro": "Programs often need to make decisions: do something only if a certain condition is true. The `if` statement does exactly this.\n\nAn `if` statement has a condition followed by a colon `:`. The condition is something that is either `True` or `False`, such as `marks >= 35` or `name == \"Ravi\"`. If it is `True`, the indented lines under it run. If it is `False`, Python skips them and carries on with the next line that is not indented.\n\nConditions usually use comparison operators: `==` (equal), `!=` (not equal), `<`, `>`, `<=` and `>=`.",
+    "useWhen": [
+      "When some code should run only in a certain situation.",
+      "When you want to show a message only if a value is too high or too low.",
+      "When you check a user's answer before doing something with it.",
+      "When an extra step is needed only for some values, such as a discount on big orders."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "if condition:\n    statement      # runs only when condition is True\n    statement\nnext statement     # always runs",
+      "note": "The colon after the condition is required, and the body must be indented (4 spaces is standard)."
+    },
+    "examples": [
+      {
+        "text": "Print a message only when the number is positive",
+        "code": "n = 8\nif n > 0:\n    print(\"Positive\")     # Positive"
+      },
+      {
+        "text": "A condition that is False skips the block",
+        "code": "temperature = 25\nif temperature > 35:\n    print(\"It is very hot\")   # not printed\nprint(\"Done\")                 # Done"
+      },
+      {
+        "text": "Compare text with ==",
+        "code": "password = \"open123\"\nif password == \"open123\":\n    print(\"Access granted\")   # Access granted"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "marks = 82\nprint(\"Marks:\", marks)\n\nif marks >= 35:\n    print(\"Result: Pass\")\n\nif marks >= 75:\n    print(\"Grade: Distinction\")\n\nif marks == 100:\n    print(\"Perfect score!\")\n\nprint(\"Report finished\")",
+      "output": "Marks: 82\nResult: Pass\nGrade: Distinction\nReport finished",
+      "note": "Each `if` is checked separately. The last one is `False`, so its message is skipped. In a real program `marks` could come from `int(input())`."
+    },
+    "notes": [
+      "Use `==` to compare. A single `=` is assignment and causes a `SyntaxError` inside an `if`.",
+      "Do not forget the colon `:` at the end of the `if` line.",
+      "All lines in the block must have the same indentation.",
+      "Comparing text is case-sensitive: `\"Yes\" == \"yes\"` is `False`."
+    ],
+    "summary": [
+      "`if` runs a block of code only when its condition is `True`.",
+      "The condition ends with a colon and the block is indented.",
+      "Use comparison operators like `==`, `!=`, `<`, `>` to build conditions."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the number of items to 12 and run it again",
+        "lang": "Python",
+        "code": "items = 5\nprint(\"Items in cart:\", items)\nif items > 10:\n    print(\"You get free delivery\")\nprint(\"Thank you for shopping\")"
+      },
+      {
+        "task": "Change signal to \"red\" and run it again",
+        "lang": "Python",
+        "code": "signal = \"green\"\nif signal == \"green\":\n    print(\"You may cross\")\nif signal == \"red\":\n    print(\"Please wait\")\nprint(\"Signal checked\")"
+      }
+    ]
+  },
+  "if-else": {
+    "intro": "An `if` on its own does something when a condition is true and nothing otherwise. Often you want to choose between two actions: one when the condition is true and another when it is false. That is what `if-else` is for.\n\nThe `else` part has no condition of its own. It simply catches every case where the `if` condition was `False`. Exactly one of the two blocks always runs — never both and never neither.\n\nThink of it as a fork in the road: the program must take one path or the other.",
+    "useWhen": [
+      "When there are exactly two possible outcomes, such as pass or fail.",
+      "When you check whether a number is even or odd.",
+      "When you accept or reject a value, such as a correct or wrong password.",
+      "When you want a default action if a condition is not met."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "if condition:\n    statements     # runs when condition is True\nelse:\n    statements     # runs when condition is False",
+      "note": "`else` lines up with its `if`, ends with a colon, and never has a condition."
+    },
+    "examples": [
+      {
+        "text": "Even or odd",
+        "code": "n = 7\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")        # Odd"
+      },
+      {
+        "text": "Check eligibility to vote",
+        "code": "age = 16\nif age >= 18:\n    print(\"You can vote\")\nelse:\n    print(\"Too young to vote\")   # Too young to vote"
+      },
+      {
+        "text": "Find the bigger of two numbers",
+        "code": "a, b = 14, 21\nif a > b:\n    print(a, \"is bigger\")\nelse:\n    print(b, \"is bigger\")        # 21 is bigger"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "balance = 1500\nwithdraw = 2000\n\nprint(\"Balance:\", balance)\nprint(\"Requested:\", withdraw)\n\nif withdraw <= balance:\n    balance = balance - withdraw\n    print(\"Please collect your cash\")\nelse:\n    print(\"Insufficient balance\")\n\nprint(\"Remaining balance:\", balance)",
+      "output": "Balance: 1500\nRequested: 2000\nInsufficient balance\nRemaining balance: 1500",
+      "note": "The request is larger than the balance, so the `else` block runs. In a real program `withdraw` could come from `int(input())`."
+    },
+    "notes": [
+      "`else` must be at the same indentation as its `if`.",
+      "`else` never takes a condition: `else n < 5:` is a `SyntaxError`.",
+      "Exactly one of the two blocks runs every time.",
+      "There can be no other code between the end of the `if` block and the `else`."
+    ],
+    "summary": [
+      "`if-else` chooses between two blocks of code.",
+      "The `if` block runs when the condition is `True`; otherwise `else` runs.",
+      "`else` has no condition and is lined up with its `if`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the speed to 45 and run it again",
+        "lang": "Python",
+        "code": "speed = 72\nlimit = 60\nif speed > limit:\n    print(\"Too fast! Slow down\")\nelse:\n    print(\"Speed is fine\")\nprint(\"Your speed:\", speed)"
+      },
+      {
+        "task": "Change n to 42 and run it again",
+        "lang": "Python",
+        "code": "n = 35\nif n % 5 == 0:\n    print(n, \"is a multiple of 5\")\nelse:\n    print(n, \"is not a multiple of 5\")"
+      }
+    ]
+  },
+  "if-elif-else ladder": {
+    "intro": "Some decisions have more than two outcomes. A grade can be A, B, C or F. For these, Python has `elif`, short for \"else if\". You can chain as many `elif` parts as you need between the `if` and the final `else`.\n\nPython checks the conditions from top to bottom. As soon as one is `True`, it runs that block and skips the rest of the ladder. The `else` at the end runs only if none of the conditions were true.\n\nBecause the checks happen in order, the order of the conditions matters. Put the most specific or highest condition first.",
+    "useWhen": [
+      "When there are three or more possible outcomes.",
+      "When you convert marks into grades or a number into a category.",
+      "When you build a simple menu that responds to different choices.",
+      "When ranges must be checked in order, such as temperature levels."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "if condition1:\n    statements\nelif condition2:\n    statements\nelif condition3:\n    statements\nelse:\n    statements     # none of the above were True",
+      "note": "Only the first block whose condition is `True` runs. The final `else` is optional."
+    },
+    "examples": [
+      {
+        "text": "Positive, negative or zero",
+        "code": "n = 0\nif n > 0:\n    print(\"Positive\")\nelif n < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")        # Zero"
+      },
+      {
+        "text": "Respond to a menu choice",
+        "code": "choice = 2\nif choice == 1:\n    print(\"Start game\")\nelif choice == 2:\n    print(\"Show scores\")     # Show scores\nelif choice == 3:\n    print(\"Quit\")\nelse:\n    print(\"Invalid choice\")"
+      },
+      {
+        "text": "Order matters: the first True condition wins",
+        "code": "marks = 95\nif marks >= 50:\n    print(\"Pass\")            # Pass (stops here)\nelif marks >= 90:\n    print(\"Excellent\")       # never reached for 95"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "scores = [92, 78, 64, 41]\n\nfor marks in scores:\n    if marks >= 90:\n        grade = \"A\"\n    elif marks >= 75:\n        grade = \"B\"\n    elif marks >= 50:\n        grade = \"C\"\n    else:\n        grade = \"F\"\n    print(marks, \"->\", grade)",
+      "output": "92 -> A\n78 -> B\n64 -> C\n41 -> F",
+      "note": "Each score is checked from the top. 78 fails `>= 90` but passes `>= 75`, so it gets B and the remaining checks are skipped."
+    },
+    "notes": [
+      "Only one block in the ladder runs, even if several conditions are true.",
+      "Put higher or more specific conditions first, or they will never be reached.",
+      "Write `elif`, not `else if` — `else if` on one line is a `SyntaxError`.",
+      "The final `else` is optional; without it, nothing runs if no condition matches."
+    ],
+    "summary": [
+      "`elif` lets you test many conditions one after another.",
+      "Python runs the first block whose condition is `True` and skips the rest.",
+      "The optional `else` handles every case not caught above.",
+      "The order of conditions changes the result."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the temperature to 15, then to 38, and run it each time",
+        "lang": "Python",
+        "code": "temp = 28\nif temp >= 35:\n    print(\"Hot day\")\nelif temp >= 20:\n    print(\"Pleasant day\")\nelif temp >= 10:\n    print(\"Cool day\")\nelse:\n    print(\"Cold day\")"
+      },
+      {
+        "task": "Change day to 6, then to 9, and run it each time",
+        "lang": "Python",
+        "code": "day = 3\nif day == 6:\n    print(\"Saturday: weekend\")\nelif day == 7:\n    print(\"Sunday: weekend\")\nelif day >= 1 and day <= 5:\n    print(\"Weekday: school day\")\nelse:\n    print(\"Not a valid day number\")"
+      }
+    ]
+  },
+  "Nested conditions": {
+    "intro": "A nested condition is an `if` statement placed inside another `if` (or `else`) block. The inner check only happens if the outer condition has already let the program in.\n\nThis is useful when one decision depends on another. For example, first check that a user is logged in, and only then check whether they are an admin.\n\nEach level of nesting adds another 4 spaces of indentation. Too many levels make code hard to read, so sometimes it is cleaner to combine conditions with `and` / `or` instead.",
+    "useWhen": [
+      "When a second question only makes sense after the first one is answered.",
+      "When you validate a value first and then check it in more detail.",
+      "When different groups need different follow-up checks.",
+      "When combining with `and` would make a single condition too confusing."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "if outer_condition:\n    if inner_condition:\n        statements     # both are True\n    else:\n        statements     # outer True, inner False\nelse:\n    statements         # outer False",
+      "note": "Indentation shows which `else` belongs to which `if`. Each inner block is indented one more level."
+    },
+    "examples": [
+      {
+        "text": "Check a number is positive, then whether it is even",
+        "code": "n = 12\nif n > 0:\n    if n % 2 == 0:\n        print(\"Positive and even\")   # Positive and even"
+      },
+      {
+        "text": "An inner else inside an outer if",
+        "code": "age = 20\nhas_id = False\nif age >= 18:\n    if has_id:\n        print(\"Entry allowed\")\n    else:\n        print(\"Please show ID\")      # Please show ID"
+      },
+      {
+        "text": "The same check written with and",
+        "code": "n = 12\nif n > 0 and n % 2 == 0:\n    print(\"Positive and even\")       # Positive and even"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "username = \"admin\"\npassword = \"kalvi@123\"\n\nif username == \"admin\":\n    print(\"User found\")\n    if password == \"kalvi@123\":\n        print(\"Login successful\")\n    else:\n        print(\"Wrong password\")\nelse:\n    print(\"Unknown user\")\n\nprint(\"Check complete\")",
+      "output": "User found\nLogin successful\nCheck complete",
+      "note": "The password is only checked after the username matches. In a real program both values could come from `input()`."
+    },
+    "notes": [
+      "An inner `if` runs only when the outer condition is `True`.",
+      "Indentation decides which `if` an `else` belongs to — line them up carefully.",
+      "Try to keep nesting to two or three levels; deeper code is hard to follow.",
+      "Many nested `if`s can be flattened using `and`, `or` or `elif`."
+    ],
+    "summary": [
+      "A nested condition is an `if` inside another `if` or `else` block.",
+      "The inner check happens only when the outer one lets the program through.",
+      "Each level adds one more step of indentation."
+    ],
+    "tryIt": [
+      {
+        "task": "Change has_ticket to False, then change age to 10, and run it each time",
+        "lang": "Python",
+        "code": "age = 15\nhas_ticket = True\nif has_ticket:\n    if age >= 12:\n        print(\"Enjoy the movie\")\n    else:\n        print(\"Children must come with an adult\")\nelse:\n    print(\"Please buy a ticket first\")"
+      },
+      {
+        "task": "Change science to 30 and run it again, then try maths below 35",
+        "lang": "Python",
+        "code": "maths = 72\nscience = 58\nif maths >= 35:\n    if science >= 35:\n        print(\"Passed both subjects\")\n    else:\n        print(\"Failed in science\")\nelse:\n    print(\"Failed in maths\")"
+      }
+    ]
+  },
+  "Conditional expressions": {
+    "intro": "A conditional expression is a short, one-line way to choose between two values. It is sometimes called the ternary operator. It reads almost like English: `\"Pass\" if marks >= 35 else \"Fail\"`.\n\nPython checks the condition in the middle. If it is `True`, the whole expression gives the value on the left; otherwise it gives the value on the right. The result is usually stored in a variable or printed directly.\n\nUse it for simple choices between two values. When each side needs several statements, a normal `if-else` is clearer.",
+    "useWhen": [
+      "When you want to pick one of two values and store it in a variable.",
+      "When you want a short label like \"Even\"/\"Odd\" inside a `print()` or f-string.",
+      "When a full `if-else` block would be four lines for a very small choice."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "result = value_if_true if condition else value_if_false",
+      "note": "Both the `if` and the `else` parts are required. It produces a value; it does not run blocks of code."
+    },
+    "examples": [
+      {
+        "text": "Pass or fail in one line",
+        "code": "marks = 48\nresult = \"Pass\" if marks >= 35 else \"Fail\"\nprint(result)       # Pass"
+      },
+      {
+        "text": "Find the larger number",
+        "code": "a, b = 9, 15\nbigger = a if a > b else b\nprint(bigger)       # 15"
+      },
+      {
+        "text": "Use it inside an f-string",
+        "code": "n = 7\nprint(f\"{n} is {'even' if n % 2 == 0 else 'odd'}\")   # 7 is odd"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "numbers = [4, -3, 0, 11]\n\nfor n in numbers:\n    sign = \"negative\" if n < 0 else \"not negative\"\n    kind = \"even\" if n % 2 == 0 else \"odd\"\n    print(f\"{n}: {sign}, {kind}\")\n\nage = 15\nticket = 50 if age < 12 else 100\nprint(\"Ticket price:\", ticket)",
+      "output": "4: not negative, even\n-3: negative, odd\n0: not negative, even\n11: not negative, odd\nTicket price: 100",
+      "note": "Each line picks one of two values. In a real program `age` could come from `int(input())`."
+    },
+    "notes": [
+      "The order is value-if-true, then `if condition`, then `else` value-if-false.",
+      "The `else` part cannot be left out: `x = 5 if ok` is a `SyntaxError`.",
+      "Keep it for simple choices; chaining many of them on one line is hard to read.",
+      "Inside an f-string that uses double quotes, use single quotes for the text values."
+    ],
+    "summary": [
+      "A conditional expression chooses between two values in one line.",
+      "Form: `a if condition else b`.",
+      "Use a normal `if-else` when you need to run several statements."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the hour to 20 and run it again",
+        "lang": "Python",
+        "code": "hour = 9\ngreeting = \"Good morning\" if hour < 12 else \"Good evening\"\nprint(greeting)"
+      },
+      {
+        "task": "Change items to 1 and run it again",
+        "lang": "Python",
+        "code": "items = 3\nword = \"item\" if items == 1 else \"items\"\nprint(\"You have\", items, word, \"in your cart\")\nshipping = 0 if items >= 3 else 40\nprint(\"Shipping charge:\", shipping)"
+      }
+    ]
+  },
+  "Looping with range()": {
+    "intro": "A loop repeats a block of code. The `for` loop with `range()` is the most common way to repeat something a fixed number of times, or to go through a series of numbers.\n\n`range()` produces a sequence of whole numbers. `range(5)` gives 0, 1, 2, 3, 4 — it starts at 0 and stops before 5. `range(1, 6)` gives 1 to 5, and `range(0, 10, 2)` counts in steps of 2.\n\nIn `for i in range(5):`, the variable `i` takes each number in turn, and the indented block runs once for each one.",
+    "useWhen": [
+      "When you want to repeat something an exact number of times.",
+      "When you need the numbers in a series, such as 1 to 10.",
+      "When you print a multiplication table or count in steps.",
+      "When you want to count backwards, such as a countdown."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "for variable in range(stop):\n    statements\n\nfor variable in range(start, stop):\n    statements\n\nfor variable in range(start, stop, step):\n    statements",
+      "note": "`start` defaults to 0 and `step` defaults to 1. The `stop` value itself is never included."
+    },
+    "examples": [
+      {
+        "text": "Repeat a message 3 times",
+        "code": "for i in range(3):\n    print(\"Hello\")      # printed 3 times"
+      },
+      {
+        "text": "Print 1 to 5",
+        "code": "for n in range(1, 6):\n    print(n)            # 1 2 3 4 5 (one per line)"
+      },
+      {
+        "text": "Count down with a negative step",
+        "code": "for n in range(5, 0, -1):\n    print(n, end=\" \")   # 5 4 3 2 1"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "number = 7\nprint(\"Multiplication table of\", number)\n\nfor i in range(1, 11):\n    print(f\"{number} x {i} = {number * i}\")\n\nprint(\"Even numbers below 10:\")\nfor n in range(0, 10, 2):\n    print(n, end=\" \")\nprint()",
+      "output": "Multiplication table of 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70\nEven numbers below 10:\n0 2 4 6 8 ",
+      "note": "`range(1, 11)` gives 1 to 10 because the stop value is left out. In a real program `number` could come from `int(input())`."
+    },
+    "notes": [
+      "`range(5)` starts at 0 and ends at 4, not 5. This off-by-one surprise is very common.",
+      "To include the last number, add 1 to the stop: `range(1, n + 1)`.",
+      "To count down, the step must be negative: `range(10, 0, -1)`.",
+      "`range()` only works with whole numbers; `range(2.5)` raises a `TypeError`."
+    ],
+    "summary": [
+      "`for i in range(n):` repeats a block `n` times.",
+      "`range(start, stop, step)` stops just before `stop`.",
+      "Use a negative step to count backwards."
+    ],
+    "tryIt": [
+      {
+        "task": "Change range(10, 101, 10) to range(5, 51, 5) and run it again",
+        "lang": "Python",
+        "code": "print(\"Counting in tens:\")\nfor n in range(10, 101, 10):\n    print(n, end=\" \")\nprint()"
+      },
+      {
+        "task": "Change times to 7 and run it again",
+        "lang": "Python",
+        "code": "times = 4\nfor i in range(times):\n    print(\"Round\", i + 1, \"of\", times)\nprint(\"All rounds done\")"
+      }
+    ]
+  },
+  "Looping over strings and lists": {
+    "intro": "A `for` loop can go through any collection of items directly, without using `range()`. If you loop over a string, you get one character at a time. If you loop over a list, you get one item at a time.\n\nIn `for fruit in fruits:`, the variable `fruit` holds the first item on the first pass, the second item on the second pass, and so on until the list runs out.\n\nThis is the most natural way to process every item in a collection, and it is easier to read than counting positions with indexes.",
+    "useWhen": [
+      "When you want to do something with every item in a list.",
+      "When you want to check or count each character in a string.",
+      "When you want to add up, search or print all items in a collection.",
+      "When you do not need the position number of each item."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "for item in collection:\n    statements using item",
+      "note": "`collection` can be a string, list, tuple or other sequence. Choose a clear variable name for each item."
+    },
+    "examples": [
+      {
+        "text": "Print each item of a list",
+        "code": "colours = [\"red\", \"green\", \"blue\"]\nfor colour in colours:\n    print(colour)        # red, green, blue (one per line)"
+      },
+      {
+        "text": "Print each letter of a word",
+        "code": "for ch in \"Python\":\n    print(ch, end=\" \")   # P y t h o n"
+      },
+      {
+        "text": "Add up all numbers in a list",
+        "code": "total = 0\nfor n in [10, 20, 30]:\n    total = total + n\nprint(total)             # 60"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "word = \"education\"\nvowels = 0\nfor ch in word:\n    if ch in \"aeiou\":\n        vowels = vowels + 1\nprint(\"Vowels in\", word, \"=\", vowels)\n\nmarks = [78, 92, 65, 88]\nfor m in marks:\n    print(\"Mark:\", m)\nprint(\"Highest:\", max(marks))",
+      "output": "Vowels in education = 5\nMark: 78\nMark: 92\nMark: 65\nMark: 88\nHighest: 92",
+      "note": "The first loop visits each character; the second visits each number in the list."
+    },
+    "notes": [
+      "The loop variable is a copy of each item; changing it does not change the list.",
+      "Spaces and punctuation in a string are characters too, and are visited by the loop.",
+      "Avoid adding or removing items from a list while looping over it.",
+      "Use `range(len(items))` only when you really need the index; otherwise loop directly."
+    ],
+    "summary": [
+      "`for item in collection:` visits every item in order.",
+      "Looping over a string gives one character at a time.",
+      "Looping over a list gives one item at a time."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the word to your own name and run it again",
+        "lang": "Python",
+        "code": "word = \"school\"\nposition = 1\nfor ch in word:\n    print(\"Letter\", position, \"is\", ch)\n    position = position + 1"
+      },
+      {
+        "task": "Add two more prices to the list and run it again",
+        "lang": "Python",
+        "code": "prices = [120, 45, 300, 80]\nfor p in prices:\n    if p > 100:\n        print(p, \"is expensive\")\n    else:\n        print(p, \"is cheap\")"
+      }
+    ]
+  },
+  "Nested for loops": {
+    "intro": "A nested loop is a loop inside another loop. For every single pass of the outer loop, the inner loop runs all the way through from start to finish.\n\nIf the outer loop runs 3 times and the inner loop runs 4 times, the inner body runs 3 x 4 = 12 times in total. A good way to picture this is rows and columns: the outer loop picks the row, and the inner loop moves across the columns.\n\nNested loops are used for tables, grids, patterns of stars and comparing every item with every other item.",
+    "useWhen": [
+      "When you work with rows and columns, such as a table or a grid.",
+      "When you print patterns such as triangles of stars.",
+      "When you need every combination of items from two groups.",
+      "When you process a list of lists."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "for outer in sequence1:\n    for inner in sequence2:\n        statements        # runs for every pair\n    statements            # runs once per outer pass",
+      "note": "The inner loop is indented inside the outer loop. Lines after the inner loop (at the outer level) run once per outer pass."
+    },
+    "examples": [
+      {
+        "text": "Show every pair of numbers",
+        "code": "for i in range(1, 3):\n    for j in range(1, 4):\n        print(i, j)       # 1 1, 1 2, 1 3, 2 1, 2 2, 2 3"
+      },
+      {
+        "text": "Print a 3 x 4 block of stars",
+        "code": "for row in range(3):\n    for col in range(4):\n        print(\"*\", end=\"\")\n    print()               # move to the next line"
+      },
+      {
+        "text": "Go through a list of lists",
+        "code": "grid = [[1, 2], [3, 4]]\nfor row in grid:\n    for value in row:\n        print(value, end=\" \")   # 1 2 3 4"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# A star triangle\nrows = 4\nfor i in range(1, rows + 1):\n    for j in range(i):\n        print(\"*\", end=\" \")\n    print()\n\n# A small multiplication grid\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(f\"{i * j:3}\", end=\"\")\n    print()",
+      "output": "* \n* * \n* * * \n* * * * \n  1  2  3\n  2  4  6\n  3  6  9",
+      "note": "In the triangle, the inner loop runs `i` times, so each row has one more star. `{i * j:3}` pads each number to a width of 3. In a real program `rows` could come from `int(input())`."
+    },
+    "notes": [
+      "The inner loop restarts from the beginning on every pass of the outer loop.",
+      "Use different variable names for the two loops, such as `i` and `j`.",
+      "Watch the indentation: a `print()` inside the inner loop runs far more often than one after it.",
+      "The work grows quickly: 100 x 100 is already 10,000 passes."
+    ],
+    "summary": [
+      "A nested loop is a loop inside another loop.",
+      "The inner loop runs completely for each pass of the outer loop.",
+      "Nested loops are ideal for grids, tables and patterns."
+    ],
+    "tryIt": [
+      {
+        "task": "Change rows to 6 and run it again",
+        "lang": "Python",
+        "code": "rows = 4\nfor i in range(1, rows + 1):\n    for j in range(1, i + 1):\n        print(j, end=\" \")\n    print()"
+      },
+      {
+        "task": "Add \"green\" to the colours list and run it again",
+        "lang": "Python",
+        "code": "colours = [\"red\", \"blue\"]\nsizes = [\"S\", \"M\", \"L\"]\nfor colour in colours:\n    for size in sizes:\n        print(colour, size)"
+      }
+    ]
+  },
+  "enumerate() and zip()": {
+    "intro": "Two built-in functions make `for` loops much tidier. `enumerate()` gives you each item together with its position number, so you do not have to keep a separate counter.\n\n`zip()` lets you walk through two (or more) lists side by side. On each pass you get one item from each list, matched up by position: the first with the first, the second with the second, and so on.\n\nBoth give back pairs of values, and you unpack them into two variables right in the `for` line, as in `for i, name in enumerate(names):`.",
+    "useWhen": [
+      "When you need both the position and the value of each item.",
+      "When you print numbered lists, such as 1. Apple, 2. Mango.",
+      "When two lists belong together, such as names and their marks.",
+      "When you want to avoid writing `range(len(...))` and indexes."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "for index, item in enumerate(sequence, start=0):\n    statements\n\nfor a, b in zip(sequence1, sequence2):\n    statements",
+      "note": "`enumerate()` counts from 0 unless you set `start`. `zip()` stops when the shortest list runs out."
+    },
+    "examples": [
+      {
+        "text": "Number the items starting from 1",
+        "code": "fruits = [\"apple\", \"mango\", \"grape\"]\nfor i, fruit in enumerate(fruits, start=1):\n    print(i, fruit)      # 1 apple, 2 mango, 3 grape"
+      },
+      {
+        "text": "Pair names with marks",
+        "code": "names = [\"Asha\", \"Bala\"]\nmarks = [88, 74]\nfor name, mark in zip(names, marks):\n    print(name, mark)    # Asha 88, Bala 74"
+      },
+      {
+        "text": "zip() stops at the shorter list",
+        "code": "for a, b in zip([1, 2, 3], [\"x\", \"y\"]):\n    print(a, b)          # 1 x, 2 y"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "students = [\"Kavin\", \"Divya\", \"Rahul\"]\nscores = [72, 95, 58]\n\nprint(\"Rank list\")\nfor pos, name in enumerate(students, start=1):\n    print(f\"{pos}. {name}\")\n\nprint(\"Scores\")\nfor name, score in zip(students, scores):\n    status = \"Pass\" if score >= 60 else \"Fail\"\n    print(f\"{name}: {score} ({status})\")",
+      "output": "Rank list\n1. Kavin\n2. Divya\n3. Rahul\nScores\nKavin: 72 (Pass)\nDivya: 95 (Pass)\nRahul: 58 (Fail)",
+      "note": "`enumerate()` supplies the numbers 1, 2, 3; `zip()` matches each student with the score at the same position."
+    },
+    "notes": [
+      "`enumerate()` starts counting at 0 by default; use `start=1` for human-friendly numbering.",
+      "`zip()` silently drops extra items from the longer list.",
+      "Unpack into two variables in the `for` line: `for i, x in enumerate(items):`.",
+      "Both work with any sequence, including strings."
+    ],
+    "summary": [
+      "`enumerate()` gives (position, item) pairs.",
+      "`zip()` walks through several lists in step.",
+      "Both remove the need for manual counters and indexes."
+    ],
+    "tryIt": [
+      {
+        "task": "Change start=1 to start=101 and run it again",
+        "lang": "Python",
+        "code": "tasks = [\"Read chapter 3\", \"Solve 5 problems\", \"Revise notes\"]\nfor number, task in enumerate(tasks, start=1):\n    print(number, \"-\", task)"
+      },
+      {
+        "task": "Add one more item and its price to the two lists, then run it again",
+        "lang": "Python",
+        "code": "items = [\"pen\", \"book\", \"bag\"]\nprices = [10, 60, 450]\ntotal = 0\nfor item, price in zip(items, prices):\n    print(item, \"costs\", price)\n    total = total + price\nprint(\"Total:\", total)"
+      }
+    ]
+  },
+  "while loop basics": {
+    "intro": "A `while` loop repeats a block of code as long as a condition stays `True`. Before every pass, Python checks the condition. If it is `True`, the block runs; if it is `False`, the loop ends and the program moves on.\n\nUse `for` when you know how many times to repeat or have a collection to go through. Use `while` when you do not know in advance how many passes are needed — you only know when to stop.\n\nSomething inside the loop must change the condition eventually, usually by updating a variable. Otherwise the loop never ends.",
+    "useWhen": [
+      "When you repeat until something happens, not a fixed number of times.",
+      "When you keep asking the user until they give a valid answer.",
+      "When you keep doubling, halving or adding until a limit is reached.",
+      "When you process a number digit by digit."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "initialise variable\nwhile condition:\n    statements\n    update variable    # so the condition can become False",
+      "note": "The condition is checked before every pass. If it is `False` at the start, the body never runs at all."
+    },
+    "examples": [
+      {
+        "text": "Count from 1 to 5",
+        "code": "i = 1\nwhile i <= 5:\n    print(i)       # 1 2 3 4 5 (one per line)\n    i = i + 1"
+      },
+      {
+        "text": "Double a value until it passes 100",
+        "code": "n = 3\nwhile n <= 100:\n    n = n * 2\nprint(n)           # 192"
+      },
+      {
+        "text": "The body may never run",
+        "code": "x = 10\nwhile x < 5:\n    print(\"never printed\")\nprint(\"after loop\")  # after loop"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Count the digits in a number\nnumber = 507312\ncount = 0\ntemp = number\n\nwhile temp > 0:\n    temp = temp // 10\n    count = count + 1\n\nprint(\"Number:\", number)\nprint(\"Digits:\", count)\n\n# Savings goal\nsavings = 0\nweeks = 0\nwhile savings < 1000:\n    savings = savings + 150\n    weeks = weeks + 1\nprint(\"Weeks needed:\", weeks, \"Saved:\", savings)",
+      "output": "Number: 507312\nDigits: 6\nWeeks needed: 7 Saved: 1050",
+      "note": "Neither loop knows in advance how many passes it needs; each stops when its condition becomes `False`. In a real program `number` could come from `int(input())`."
+    },
+    "notes": [
+      "Always update the loop variable inside the body, or the loop runs forever.",
+      "The condition is checked only at the top of each pass, not in the middle.",
+      "`i += 1` is a shorter way to write `i = i + 1`.",
+      "Prefer `for` when you are simply counting through a fixed range."
+    ],
+    "summary": [
+      "`while` repeats as long as its condition is `True`.",
+      "The condition is checked before every pass.",
+      "Something in the body must eventually make the condition `False`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the starting number to 10 and run it again",
+        "lang": "Python",
+        "code": "n = 5\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Lift off!\")"
+      },
+      {
+        "task": "Change 64 to 1000 and run it again",
+        "lang": "Python",
+        "code": "n = 64\nsteps = 0\nwhile n > 1:\n    n = n // 2\n    steps = steps + 1\nprint(\"Halved\", steps, \"times to reach\", n)"
+      }
+    ]
+  },
+  "Counters and accumulators": {
+    "intro": "Two small patterns appear in almost every loop. A counter is a variable that counts how many times something happens. An accumulator is a variable that builds up a running total.\n\nBoth follow the same three steps: set the variable to a starting value before the loop (usually `0`), update it inside the loop (`count += 1` or `total += value`), and use the final value after the loop.\n\nAn accumulator does not have to be a sum. It can also be a product (start at `1`) or a string that grows (start at `\"\"`).",
+    "useWhen": [
+      "When you need to count how many items match a condition.",
+      "When you want the sum or average of a list of numbers.",
+      "When you build a product, such as a factorial.",
+      "When you build up a string piece by piece inside a loop."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "count = 0\ntotal = 0\nfor item in collection:\n    count += 1         # counter\n    total += item      # accumulator\nprint(count, total)",
+      "note": "Initialise before the loop, update inside the loop, use after the loop. `x += 1` means `x = x + 1`."
+    },
+    "examples": [
+      {
+        "text": "Count the even numbers",
+        "code": "evens = 0\nfor n in [3, 8, 10, 7, 4]:\n    if n % 2 == 0:\n        evens += 1\nprint(evens)        # 3"
+      },
+      {
+        "text": "Sum the numbers 1 to 100",
+        "code": "total = 0\nfor n in range(1, 101):\n    total += n\nprint(total)        # 5050"
+      },
+      {
+        "text": "A product accumulator starts at 1",
+        "code": "fact = 1\nfor n in range(1, 6):\n    fact *= n\nprint(fact)         # 120"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "marks = [67, 82, 45, 90, 33, 76]\n\ntotal = 0\npassed = 0\nfor m in marks:\n    total += m\n    if m >= 50:\n        passed += 1\n\naverage = total / len(marks)\nprint(\"Total:\", total)\nprint(\"Average:\", round(average, 2))\nprint(\"Passed:\", passed, \"out of\", len(marks))",
+      "output": "Total: 393\nAverage: 65.5\nPassed: 4 out of 6",
+      "note": "`total` is an accumulator and `passed` is a counter. Both start at 0 before the loop."
+    },
+    "notes": [
+      "Set the starting value before the loop. Setting it inside the loop resets it every pass.",
+      "Sums and counts start at `0`; products start at `1` (starting at 0 always gives 0).",
+      "Print or use the result after the loop, not inside it, unless you want every step.",
+      "Do not name your variable `sum`; that hides Python's built-in `sum()` function."
+    ],
+    "summary": [
+      "A counter counts events; an accumulator builds a running total.",
+      "Initialise before the loop, update inside, use after.",
+      "Start sums and counts at 0 and products at 1."
+    ],
+    "tryIt": [
+      {
+        "task": "Change 4 to 3 and run it again",
+        "lang": "Python",
+        "code": "words = [\"sun\", \"planet\", \"moon\", \"galaxy\", \"star\"]\nlong_words = 0\nfor w in words:\n    if len(w) > 4:\n        long_words += 1\nprint(\"Words longer than 4 letters:\", long_words)"
+      },
+      {
+        "task": "Add your own expenses to the list and run it again",
+        "lang": "Python",
+        "code": "expenses = [250, 120, 75, 300]\nspent = 0\nfor e in expenses:\n    spent += e\nprint(\"Spent:\", spent)\nprint(\"Left from 1000:\", 1000 - spent)"
+      }
+    ]
+  },
+  "Sentinel-controlled loops": {
+    "intro": "Sometimes you do not know how many values the user will enter. A sentinel is a special value that means \"stop\", such as `0`, `-1` or the word `\"done\"`. The loop keeps reading values until it sees the sentinel.\n\nThe usual pattern is a `while` loop that keeps going while the value is not the sentinel. The sentinel itself is only a signal; it must not be counted or added to the results.\n\nChoose a sentinel that can never be a real data value. For example, `-1` works well for marks, because no student can score -1.",
+    "useWhen": [
+      "When the user enters an unknown number of values.",
+      "When the user should type a special word like \"quit\" to finish.",
+      "When reading a list of numbers that ends with a stop marker.",
+      "When building a simple menu that repeats until the user exits."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "value = input(\"Enter value (or sentinel to stop): \")\nwhile value != SENTINEL:\n    process value\n    value = input(\"Enter value (or sentinel to stop): \")",
+      "note": "Read the first value before the loop and the next value at the end of each pass, so the sentinel is checked before it is processed."
+    },
+    "examples": [
+      {
+        "text": "Read numbers until 0 is typed",
+        "code": "n = int(input(\"Number (0 to stop): \"))\nwhile n != 0:\n    print(\"You typed\", n)\n    n = int(input(\"Number (0 to stop): \"))"
+      },
+      {
+        "text": "Stop when the user types quit",
+        "code": "cmd = input(\"> \")\nwhile cmd != \"quit\":\n    print(\"Running\", cmd)\n    cmd = input(\"> \")\nprint(\"Bye\")"
+      },
+      {
+        "text": "Process a list that ends with -1",
+        "code": "data = [5, 9, 2, -1]\ni = 0\nwhile data[i] != -1:\n    print(data[i])      # 5 9 2\n    i += 1"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# These values stand in for what the user would type, one at a time\nentries = [\"45\", \"78\", \"62\", \"-1\"]\nposition = 0\n\ntotal = 0\ncount = 0\nvalue = int(entries[position])          # first read\nwhile value != -1:\n    total += value\n    count += 1\n    position += 1\n    value = int(entries[position])      # next read\n\nprint(\"Values entered:\", count)\nprint(\"Total:\", total)\nprint(\"Average:\", round(total / count, 2))",
+      "output": "Values entered: 3\nTotal: 185\nAverage: 61.67",
+      "note": "-1 is the sentinel: it stops the loop and is not added to the total. In a real program each value would come from `int(input())`."
+    },
+    "notes": [
+      "Do not count or add the sentinel; check it before processing.",
+      "Pick a sentinel that can never be real data.",
+      "Forgetting to read the next value inside the loop causes an infinite loop.",
+      "If the very first value is the sentinel, the loop body never runs, so guard against dividing by a count of 0."
+    ],
+    "summary": [
+      "A sentinel is a special value that signals the end of input.",
+      "Read once before the loop and again at the end of each pass.",
+      "The sentinel itself is never processed as data."
+    ],
+    "tryIt": [
+      {
+        "task": "Move \"quit\" to a different position in the list and run it again",
+        "lang": "Python",
+        "code": "commands = [\"start\", \"jump\", \"run\", \"quit\", \"jump\"]\ni = 0\ncmd = commands[i]\nwhile cmd != \"quit\":\n    print(\"Doing:\", cmd)\n    i += 1\n    cmd = commands[i]\nprint(\"Bye\")"
+      },
+      {
+        "task": "Put the 0 in a different position in the list and run it again",
+        "lang": "Python",
+        "code": "numbers = [12, 7, 30, 0, 99]\ntotal = 0\ni = 0\nwhile numbers[i] != 0:\n    total += numbers[i]\n    i += 1\nprint(\"Sum before the 0:\", total)"
+      }
+    ]
+  },
+  "Avoiding infinite loops": {
+    "intro": "An infinite loop is a loop that never stops. It happens when the loop's condition never becomes `False`. The program seems to freeze, or prints the same thing again and again forever.\n\nThe most common causes are forgetting to update the loop variable, updating it in the wrong direction, or writing a condition that can never be false, such as `i != 10` when `i` jumps from 9 to 11.\n\nIf a program gets stuck, press Ctrl + C in the terminal to stop it. Then check that every `while` loop has a variable that changes and moves towards the stopping point.",
+    "useWhen": [
+      "When a program hangs or keeps printing the same output.",
+      "When you write any `while` loop and want to check it will finish.",
+      "When you use `while True:` and need to make sure there is a way out."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "i = start\nwhile i < limit:      # condition depends on i\n    statements\n    i += step         # i moves towards limit",
+      "note": "Ask three questions: where does the variable start, where does it change, and will that change ever make the condition `False`?"
+    },
+    "examples": [
+      {
+        "text": "Wrong: i never changes, so this runs forever",
+        "code": "i = 1\nwhile i <= 5:\n    print(i)\n    # missing: i += 1"
+      },
+      {
+        "text": "Wrong: i moves away from the limit",
+        "code": "i = 1\nwhile i <= 5:\n    print(i)\n    i -= 1          # should be i += 1"
+      },
+      {
+        "text": "Safer: use < instead of != when stepping",
+        "code": "i = 0\nwhile i < 10:       # i != 10 would never stop when stepping by 3\n    print(i)        # 0 3 6 9\n    i += 3"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Correct loop: i moves towards the limit every pass\ni = 1\nwhile i <= 5:\n    print(\"Pass\", i)\n    i += 1\nprint(\"Loop ended with i =\", i)\n\n# Safety limit: stop after at most 10 tries\nattempts = 0\nfound = False\nwhile not found and attempts < 10:\n    attempts += 1\n    if attempts * 7 > 30:\n        found = True\nprint(\"Stopped after\", attempts, \"attempts\")",
+      "output": "Pass 1\nPass 2\nPass 3\nPass 4\nPass 5\nLoop ended with i = 6\nStopped after 5 attempts",
+      "note": "The second loop has two ways to finish: it finds what it needs or it runs out of tries, so it can never run forever."
+    },
+    "notes": [
+      "Press Ctrl + C to stop a program stuck in an infinite loop.",
+      "Make sure the loop variable is updated inside the loop body, not outside it.",
+      "Prefer `<` or `>` over `!=` in conditions, so overshooting the target still stops the loop.",
+      "`while True:` is fine only when there is a `break` that is sure to be reached."
+    ],
+    "summary": [
+      "An infinite loop happens when the condition never becomes `False`.",
+      "Always change the loop variable in a direction that ends the loop.",
+      "Use Ctrl + C to stop a stuck program, then fix the condition or the update."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the step from 2 to 3 and run it again",
+        "lang": "Python",
+        "code": "n = 1\nwhile n <= 20:\n    print(n, end=\" \")\n    n += 2\nprint()\nprint(\"Stopped safely at\", n)"
+      },
+      {
+        "task": "Change target to 49 and run it again",
+        "lang": "Python",
+        "code": "target = 50\nguess = 1\ntries = 0\nwhile guess * guess != target and tries < 10:\n    guess += 1\n    tries += 1\nprint(\"Stopped after\", tries, \"tries with guess\", guess)"
+      }
+    ]
+  },
+  "break": {
+    "intro": "`break` stops a loop immediately, even if the loop's condition is still true or there are more items left. The program jumps straight to the first line after the loop.\n\nIt is most often used together with an `if`: as soon as you find what you are looking for, there is no need to keep looping, so you break out.\n\n`break` also gives you a clean way out of a `while True:` loop. Inside nested loops, `break` only leaves the innermost loop it is in.",
+    "useWhen": [
+      "When you are searching and want to stop as soon as the item is found.",
+      "When the user types a command like \"exit\" to leave a loop.",
+      "When you use `while True:` and need a way out.",
+      "When continuing the loop would be pointless or wrong."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "for item in collection:\n    if condition:\n        break          # leave the loop now\n    statements\nnext statement         # program continues here",
+      "note": "`break` works in both `for` and `while` loops and must be inside the loop."
+    },
+    "examples": [
+      {
+        "text": "Stop at the first negative number",
+        "code": "for n in [4, 7, -2, 9]:\n    if n < 0:\n        break\n    print(n)          # 4 7"
+      },
+      {
+        "text": "Leave a while True loop",
+        "code": "count = 0\nwhile True:\n    count += 1\n    if count == 3:\n        break\nprint(count)          # 3"
+      },
+      {
+        "text": "break only leaves the inner loop",
+        "code": "for i in range(2):\n    for j in range(5):\n        if j == 2:\n            break\n        print(i, j)   # 0 0, 0 1, 1 0, 1 1"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "names = [\"Anu\", \"Karthik\", \"Sneha\", \"Vijay\", \"Zara\"]\ntarget = \"Sneha\"\n\nfor i, name in enumerate(names):\n    print(\"Checking\", name)\n    if name == target:\n        print(target, \"found at position\", i)\n        break\n\nprint(\"Search over\")",
+      "output": "Checking Anu\nChecking Karthik\nChecking Sneha\nSneha found at position 2\nSearch over",
+      "note": "Once Sneha is found, `break` stops the loop, so Vijay and Zara are never checked. In a real program `target` could come from `input()`."
+    },
+    "notes": [
+      "`break` exits only the loop it is directly inside, not any outer loops.",
+      "Code after `break` in the same block never runs.",
+      "Using `break` outside a loop is a `SyntaxError`.",
+      "Too many `break`s make a loop hard to follow; use them for clear stop points."
+    ],
+    "summary": [
+      "`break` ends a loop immediately.",
+      "It is usually placed inside an `if` to stop when a condition is met.",
+      "In nested loops it only leaves the innermost loop."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the limit to 50 and run it again",
+        "lang": "Python",
+        "code": "limit = 20\ntotal = 0\nfor n in range(1, 100):\n    total += n\n    if total > limit:\n        break\nprint(\"Stopped at\", n, \"with total\", total)"
+      },
+      {
+        "task": "Change a to 4 and b to 6, then run it again",
+        "lang": "Python",
+        "code": "a = 5\nb = 7\nn = 1\nwhile True:\n    if n % a == 0 and n % b == 0:\n        break\n    n += 1\nprint(\"Smallest number divisible by\", a, \"and\", b, \"is\", n)"
+      }
+    ]
+  },
+  "continue": {
+    "intro": "`continue` skips the rest of the current pass of a loop and jumps straight to the next one. Unlike `break`, the loop does not end; only this one pass is cut short.\n\nIn a `for` loop, Python moves on to the next item. In a `while` loop, Python goes back to check the condition again.\n\n`continue` is handy for ignoring items you do not want to process, such as blank entries or negative numbers, without wrapping the rest of the loop in a big `if` block.",
+    "useWhen": [
+      "When you want to skip certain items but keep looping.",
+      "When you want to ignore invalid or empty values.",
+      "When skipping early keeps the rest of the loop body simple."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "for item in collection:\n    if condition:\n        continue       # skip to the next item\n    statements         # not run for skipped items",
+      "note": "After `continue`, the remaining lines of the body are skipped for this pass only."
+    },
+    "examples": [
+      {
+        "text": "Print only odd numbers",
+        "code": "for n in range(1, 8):\n    if n % 2 == 0:\n        continue\n    print(n, end=\" \")   # 1 3 5 7"
+      },
+      {
+        "text": "Skip spaces in a string",
+        "code": "for ch in \"a b c\":\n    if ch == \" \":\n        continue\n    print(ch, end=\"\")   # abc"
+      },
+      {
+        "text": "continue in a while loop: update before continuing",
+        "code": "i = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        continue\n    print(i, end=\" \")   # 1 2 4 5"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "readings = [23, -1, 25, 0, 27, -5, 24]\ntotal = 0\ncount = 0\n\nfor r in readings:\n    if r <= 0:\n        print(\"Skipping invalid reading:\", r)\n        continue\n    total += r\n    count += 1\n\nprint(\"Valid readings:\", count)\nprint(\"Average:\", total / count)",
+      "output": "Skipping invalid reading: -1\nSkipping invalid reading: 0\nSkipping invalid reading: -5\nValid readings: 4\nAverage: 24.75",
+      "note": "Invalid readings are skipped with `continue`, so they never reach the lines that add to `total` and `count`."
+    },
+    "notes": [
+      "`continue` skips one pass; `break` ends the whole loop.",
+      "In a `while` loop, update the loop variable before `continue`, or you may create an infinite loop.",
+      "Lines after `continue` in the same block never run.",
+      "If you only skip in one place, an `if` with the opposite condition can be just as clear."
+    ],
+    "summary": [
+      "`continue` jumps to the next pass of the loop.",
+      "The loop keeps running; only the current pass is cut short.",
+      "Be careful to update `while` loop variables before `continue`."
+    ],
+    "tryIt": [
+      {
+        "task": "Add another empty name \"\" and another real name to the list, then run it again",
+        "lang": "Python",
+        "code": "names = [\"Asha\", \"\", \"Bala\", \"\", \"Chitra\"]\nfor name in names:\n    if name == \"\":\n        continue\n    print(\"Welcome,\", name)"
+      },
+      {
+        "task": "Change the word and run it again",
+        "lang": "Python",
+        "code": "word = \"programming\"\nresult = \"\"\nfor ch in word:\n    if ch in \"aeiou\":\n        continue\n    result = result + ch\nprint(\"Without vowels:\", result)"
+      }
+    ]
+  },
+  "pass": {
+    "intro": "`pass` is a statement that does nothing at all. It exists because Python requires at least one line inside every block — after an `if`, a loop, a function and so on. An empty block is a `SyntaxError`.\n\nWhen you are planning a program, you often know a block is needed but have not written it yet. Writing `pass` there lets the rest of the program run while you work on other parts.\n\n`pass` is a placeholder, not a way to skip or stop. The loop or block simply carries on as if the line were not there.",
+    "useWhen": [
+      "When you are sketching a program and want to fill in a block later.",
+      "When a condition needs a branch that should deliberately do nothing.",
+      "When you create an empty function or class to complete later."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "if condition:\n    pass           # do nothing for now\n\nfor item in collection:\n    pass\n\ndef function_name():\n    pass",
+      "note": "`pass` fills a block that would otherwise be empty. It has no effect when it runs."
+    },
+    "examples": [
+      {
+        "text": "An empty if block causes an error; pass fixes it",
+        "code": "x = 5\nif x > 0:\n    pass          # TODO: handle positive numbers\nprint(\"ok\")       # ok"
+      },
+      {
+        "text": "A placeholder function",
+        "code": "def calculate_tax():\n    pass\n\ncalculate_tax()   # runs and does nothing"
+      },
+      {
+        "text": "pass does not skip the rest of the loop",
+        "code": "for n in range(3):\n    if n == 1:\n        pass\n    print(n)      # 0 1 2"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "def show_menu():\n    pass    # will be written later\n\nfor n in range(1, 6):\n    if n % 2 == 0:\n        pass        # nothing to do for even numbers yet\n    else:\n        print(n, \"is odd\")\n\nshow_menu()\nprint(\"Program finished\")",
+      "output": "1 is odd\n3 is odd\n5 is odd\nProgram finished",
+      "note": "The program runs even though `show_menu()` and the even-number branch are not written yet."
+    },
+    "notes": [
+      "`pass` does nothing; `continue` skips to the next pass; `break` ends the loop.",
+      "Without `pass`, an empty block raises `IndentationError: expected an indented block`.",
+      "Leave a comment next to `pass` saying what still needs to be written.",
+      "Remove `pass` once you add real code to the block."
+    ],
+    "summary": [
+      "`pass` is a do-nothing statement.",
+      "Use it as a placeholder where Python requires a block.",
+      "It does not skip or stop anything."
+    ],
+    "tryIt": [
+      {
+        "task": "Replace pass with print(n, \"is small\") and run it again",
+        "lang": "Python",
+        "code": "for n in [3, 15, 8, 20]:\n    if n < 10:\n        pass\n    else:\n        print(n, \"is 10 or more\")"
+      },
+      {
+        "task": "Change choice to 1 and run it again",
+        "lang": "Python",
+        "code": "choice = 2\nif choice == 1:\n    pass    # option 1 is coming soon\nelif choice == 2:\n    print(\"Showing your profile\")\nelse:\n    print(\"Unknown choice\")\nprint(\"Menu done\")"
+      }
+    ]
+  },
+  "Loop else clause": {
+    "intro": "Python lets you add an `else` block to a `for` or `while` loop. This is unusual, and it does not mean \"otherwise\". The loop's `else` runs when the loop finishes normally — that is, without being stopped by `break`.\n\nIf the loop ends because of `break`, the `else` block is skipped. This makes it perfect for searches: break out when you find the item, and use `else` to handle the case where it was never found.\n\nWithout the `else` clause you would need an extra variable, such as `found = False`, to remember whether the search succeeded.",
+    "useWhen": [
+      "When you search a collection and need to act if nothing was found.",
+      "When you check whether a number is prime by looking for a divisor.",
+      "When you allow a limited number of attempts and react if all of them fail."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "for item in collection:\n    if condition:\n        break\nelse:\n    statements     # runs only if the loop did not break",
+      "note": "The `else` lines up with the `for` or `while`, not with the `if` inside the loop."
+    },
+    "examples": [
+      {
+        "text": "No break happens, so else runs",
+        "code": "for n in [1, 3, 5]:\n    if n % 2 == 0:\n        print(\"Found even:\", n)\n        break\nelse:\n    print(\"No even numbers\")   # No even numbers"
+      },
+      {
+        "text": "break happens, so else is skipped",
+        "code": "for n in [1, 4, 5]:\n    if n % 2 == 0:\n        print(\"Found even:\", n)   # Found even: 4\n        break\nelse:\n    print(\"No even numbers\")"
+      },
+      {
+        "text": "else on a while loop",
+        "code": "i = 0\nwhile i < 3:\n    i += 1\nelse:\n    print(\"Finished, i =\", i)  # Finished, i = 3"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "for number in [13, 21, 29]:\n    for d in range(2, number):\n        if number % d == 0:\n            print(number, \"is not prime; divisible by\", d)\n            break\n    else:\n        print(number, \"is prime\")",
+      "output": "13 is prime\n21 is not prime; divisible by 3\n29 is prime",
+      "note": "For 21 the inner loop finds a divisor and breaks, so its `else` is skipped. For 13 and 29 no divisor is found, the loop ends normally and `else` runs."
+    },
+    "notes": [
+      "The loop `else` runs when the loop ends normally, not when the loop body is skipped by a condition.",
+      "A `break` skips the `else`; `continue` does not affect it.",
+      "If a `for` loop has no items at all, its `else` still runs.",
+      "Indent `else` at the same level as the `for` or `while`; at the `if` level it becomes a normal if-else."
+    ],
+    "summary": [
+      "A loop can have an `else` block.",
+      "It runs only if the loop finishes without `break`.",
+      "It is a neat way to handle \"not found\" after a search."
+    ],
+    "tryIt": [
+      {
+        "task": "Add \"Ravi\" to the names list and run it again",
+        "lang": "Python",
+        "code": "names = [\"Asha\", \"Bala\", \"Chitra\"]\ntarget = \"Ravi\"\nfor name in names:\n    if name == target:\n        print(target, \"is in the class\")\n        break\nelse:\n    print(target, \"is not in the class\")"
+      },
+      {
+        "task": "Change 30 to 15 and run it again",
+        "lang": "Python",
+        "code": "balance = 100\nday = 0\nwhile day < 5:\n    day += 1\n    balance -= 30\n    if balance < 0:\n        print(\"Overdrawn on day\", day)\n        break\nelse:\n    print(\"Balance never went below zero\")"
+      }
+    ]
+  }
+}

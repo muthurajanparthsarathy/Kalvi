@@ -1,0 +1,98 @@
+Generation mode: built-in image_gen tool, one call per design.
+
+Final follow-up for design 03 (applied after initial generation):
+Use case: precise layout correction.
+Edit this Tamil recruitment pamphlet with ONE targeted correction: the lowest descending curved stroke of the huge word "தேவை!" currently meets and appears clipped by the top edge of the pale peach department information band. Restore that Tamil letter's complete shape and add a clearly visible narrow ivory gap of about 20 pixels between the bottom of the complete headline and the peach band.
+Preserve the huge headline's exact font size and prominence. Do not shrink it. Make room by lowering the top edge / first line of the peach information band slightly and tightening the band's interior vertical padding. Keep salary panel position and salary type sizes unchanged. Preserve all other artwork, logo, colors, content, Tamil spelling, salary and phone digits exactly as in the target.
+Exact contacts must remain 9080711511 and 9443718651; salary ₹12,000 - ₹18,000. Shop V. முத்துசாமி சில்க்ஸ், town சிறுமுகை. No new text. No other redesign. Final A5 portrait aspect unchanged, crisp artwork.
+
+
+
+DESIGN 01-navy-gold
+
+Use case: ads-marketing. Create one new finished Tamil recruitment pamphlet variant, flat artwork, portrait ISO A5 aspect ratio 148:210, high resolution and crisp edges.
+Image 1 is the approved content source and minimum headline/salary type-size benchmark, NOT a layout to merely recolor.
+Image 2 is the actual user's circular floral VM logo. Faithfully incorporate this crest, VM lettering, circles, ornament and proportions. Keep its warm copper tone compatible with the chosen palette, no white rectangle, ignore the tiny stray dot at extreme right of the logo reference.
+The new design must look professional, polished, attractive and clear in a glance for a silk saree retail shop, with a genuinely different composition from image 1.
+NONNEGOTIABLE HIERARCHY: "ஆட்கள் தேவை!" must remain enormous, the same letter height and visual prominence as image 1 or larger, can break across two lines. "மாதச் சம்பளம்" must stay as large as image 1. The amount "₹12,000 - ₹18,000" must stay as huge as image 1, ideally nearly full width, never shrink salary to a small bullet. Both phone numbers remain very large and bold. The department and experienced male/female requirement lines must be secondary, smaller than the headline and salary, roughly the reduced sizes in image 1.
+All information must be exactly this copy, each phrase once only, expertly typeset in Tamil with correct glyphs:
+"V. முத்துசாமி சில்க்ஸ்"
+"சிறுமுகை"
+"ஆட்கள் தேவை!"
+"பட்டுச் சேலை விற்பனைப் பிரிவு"
+"அனுபவமுள்ள ஆண் / பெண்"
+"விற்பனையாளர்கள் தேவை"
+"மாதச் சம்பளம்"
+"₹12,000 - ₹18,000"
+"அனுபவத்திற்கேற்ப சம்பளம் வழங்கப்படும்"
+"ஊக்கத்தொகை மற்றும் இதர சலுகைகள் உண்டு"
+"உடனே தொடர்பு கொள்ளுங்கள்"
+"9080711511"
+"9443718651"
+VM must also appear inside supplied logo.
+Constraints: exact V. முத்துசாமி சில்க்ஸ், exact சிறுமுகை. Salary 12000 to 18000 only. Exact contacts 9080711511 and 9443718651. No additional roles, qualifications, age, freshers, accommodation, hours, address, promises or invented contact information. No watermark, no QR, no English "design" or variant labels printed in artwork. No mockup. Comfortable print-safe margins. No clipping, misspellings or crowded copy.
+
+DESIGN DIRECTION 1: ROYAL NAVY AND CHAMPAGNE GOLD.
+A dramatic, luxurious, primarily midnight-navy poster with warm ivory and champagne gold. This is a symmetrical typographic design with no people and no showroom photograph. Use subtle matte silk fabric texture on navy, sparse zari-inspired gold corner details, not a heavy all-over ornamental border.
+A refined light ivory brand header with the real VM logo aligned with shop wordmark. Center a huge TWO-LINE headline directly on the dark field with restrained gold underline, no scalloped maroon plaque. Put the smaller department/experience lines in a neat ivory or pale-gold band. A broad architectural ivory salary card through the middle, navy "மாதச் சம்பளம்" and MASSIVE navy salary digits, champagne-gold fine keyline. A tiny folded navy/teal/gold silk sari arrangement may sit beside the lower benefit area only, with no obstruction to text. Two compact benefits with elegant outline icons. Bottom navy footer with very large ivory phone numbers and small gold call-to-action. Sophisticated spacing and strong typography. Distinct from the existing photo-led maroon design.
+
+========================================
+
+DESIGN 02-emerald-ivory
+
+Use case: ads-marketing. Create one new finished Tamil recruitment pamphlet variant, flat artwork, portrait ISO A5 aspect ratio 148:210, high resolution and crisp edges.
+Image 1 is the approved content source and minimum headline/salary type-size benchmark, NOT a layout to merely recolor.
+Image 2 is the actual user's circular floral VM logo. Faithfully incorporate this crest, VM lettering, circles, ornament and proportions. Keep its warm copper tone compatible with the chosen palette, no white rectangle, ignore the tiny stray dot at extreme right of the logo reference.
+The new design must look professional, polished, attractive and clear in a glance for a silk saree retail shop, with a genuinely different composition from image 1.
+NONNEGOTIABLE HIERARCHY: "ஆட்கள் தேவை!" must remain enormous, the same letter height and visual prominence as image 1 or larger, can break across two lines. "மாதச் சம்பளம்" must stay as large as image 1. The amount "₹12,000 - ₹18,000" must stay as huge as image 1, ideally nearly full width, never shrink salary to a small bullet. Both phone numbers remain very large and bold. The department and experienced male/female requirement lines must be secondary, smaller than the headline and salary, roughly the reduced sizes in image 1.
+All information must be exactly this copy, each phrase once only, expertly typeset in Tamil with correct glyphs:
+"V. முத்துசாமி சில்க்ஸ்"
+"சிறுமுகை"
+"ஆட்கள் தேவை!"
+"பட்டுச் சேலை விற்பனைப் பிரிவு"
+"அனுபவமுள்ள ஆண் / பெண்"
+"விற்பனையாளர்கள் தேவை"
+"மாதச் சம்பளம்"
+"₹12,000 - ₹18,000"
+"அனுபவத்திற்கேற்ப சம்பளம் வழங்கப்படும்"
+"ஊக்கத்தொகை மற்றும் இதர சலுகைகள் உண்டு"
+"உடனே தொடர்பு கொள்ளுங்கள்"
+"9080711511"
+"9443718651"
+VM must also appear inside supplied logo.
+Constraints: exact V. முத்துசாமி சில்க்ஸ், exact சிறுமுகை. Salary 12000 to 18000 only. Exact contacts 9080711511 and 9443718651. No additional roles, qualifications, age, freshers, accommodation, hours, address, promises or invented contact information. No watermark, no QR, no English "design" or variant labels printed in artwork. No mockup. Comfortable print-safe margins. No clipping, misspellings or crowded copy.
+
+DESIGN DIRECTION 2: FRESH EMERALD AND IVORY, EDITORIAL SHOWROOM LOOK.
+A bright fresh warm-ivory and deep-emerald design, restrained brushed gold details. Asymmetric editorial composition with one tasteful curved/arched photo window in the upper right showing a real-looking Indian textile-store saleswoman in a green/teal saree in a warmly lit silk showroom, holding a folded silk saree. Natural face, hands and anatomy. Real logo in top-left header next to the wordmark. Huge emerald TWO-LINE headline at upper left on clean ivory, NOT inside a scalloped plaque. Photo remains secondary.
+Use a slim emerald divider strip for department and reduced recruitment copy on ivory. A nearly full-width EMERALD salary rectangle with softly rounded corners at mid-lower page; large ivory salary label and huge ivory salary digits. Two benefits in a light ivory or pale sage area with small emerald/copper icons. Bottom an ivory footer with giant emerald contact digits, elegant gold divider. Use clear asymmetric alignment and generous white space, no heavy frame, no maroon or yellow headline. Must feel like a distinct premium retail recruiting campaign, not just a recolor.
+
+========================================
+
+DESIGN 03-ivory-terracotta
+
+Use case: ads-marketing. Create one new finished Tamil recruitment pamphlet variant, flat artwork, portrait ISO A5 aspect ratio 148:210, high resolution and crisp edges.
+Image 1 is the approved content source and minimum headline/salary type-size benchmark, NOT a layout to merely recolor.
+Image 2 is the actual user's circular floral VM logo. Faithfully incorporate this crest, VM lettering, circles, ornament and proportions. Keep its warm copper tone compatible with the chosen palette, no white rectangle, ignore the tiny stray dot at extreme right of the logo reference.
+The new design must look professional, polished, attractive and clear in a glance for a silk saree retail shop, with a genuinely different composition from image 1.
+NONNEGOTIABLE HIERARCHY: "ஆட்கள் தேவை!" must remain enormous, the same letter height and visual prominence as image 1 or larger, can break across two lines. "மாதச் சம்பளம்" must stay as large as image 1. The amount "₹12,000 - ₹18,000" must stay as huge as image 1, ideally nearly full width, never shrink salary to a small bullet. Both phone numbers remain very large and bold. The department and experienced male/female requirement lines must be secondary, smaller than the headline and salary, roughly the reduced sizes in image 1.
+All information must be exactly this copy, each phrase once only, expertly typeset in Tamil with correct glyphs:
+"V. முத்துசாமி சில்க்ஸ்"
+"சிறுமுகை"
+"ஆட்கள் தேவை!"
+"பட்டுச் சேலை விற்பனைப் பிரிவு"
+"அனுபவமுள்ள ஆண் / பெண்"
+"விற்பனையாளர்கள் தேவை"
+"மாதச் சம்பளம்"
+"₹12,000 - ₹18,000"
+"அனுபவத்திற்கேற்ப சம்பளம் வழங்கப்படும்"
+"ஊக்கத்தொகை மற்றும் இதர சலுகைகள் உண்டு"
+"உடனே தொடர்பு கொள்ளுங்கள்"
+"9080711511"
+"9443718651"
+VM must also appear inside supplied logo.
+Constraints: exact V. முத்துசாமி சில்க்ஸ், exact சிறுமுகை. Salary 12000 to 18000 only. Exact contacts 9080711511 and 9443718651. No additional roles, qualifications, age, freshers, accommodation, hours, address, promises or invented contact information. No watermark, no QR, no English "design" or variant labels printed in artwork. No mockup. Comfortable print-safe margins. No clipping, misspellings or crowded copy.
+
+DESIGN DIRECTION 3: MODERN WARM IVORY AND TERRACOTTA, TYPOGRAPHIC HANDOUT.
+A clean contemporary design dominated by warm white/ivory, deep terracotta/rust-red typography, small muted copper-gold details and very pale peach blocks. NO people, NO showroom photo. No heavy frame or ornate title plaque. Distinct graphic layout with an oversized two-line headline in dark terracotta, arranged with tasteful asymmetry, strong typographic rhythm and high contrast. Put the real VM crest centered at the top with the brand wordmark and town immediately below, using a smaller compact header to leave room for giant headline.
+Department and experience copy in a restrained light-peach horizontal information band with smaller type. The huge salary is the design's central visual anchor: nearly full width, a deep-terracotta band with ivory "மாதச் சம்பளம்" and very large cream salary figures. Below use two neatly separated benefit rows with minimalist round copper icons. A small photographic arrangement of folded rust, ivory and gold silk sarees may tuck into a lower corner away from letters. Bottom contact numbers huge in deep terracotta on bright ivory, with a short copper CTA rule above. Very subtle geometric zari-inspired motif only at bottom edge. Airy, simple, crisp, refined and visually different from both navy and emerald variants.
+

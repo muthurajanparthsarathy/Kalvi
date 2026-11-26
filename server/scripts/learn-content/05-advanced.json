@@ -1,0 +1,1342 @@
+{
+  "Local and global scope": {
+    "intro": "Every variable in Python lives in a scope: the part of the program where that name can be seen and used. A variable created inside a function is local — it exists only inside that function, and only while the function is running.\n\nA variable created at the top level of a file, outside every function, is global. Code anywhere in the file, including inside functions, can read it.\n\nWhen Python meets a name, it looks for it in the local scope first, then in the global scope, and finally among the built-in names such as `print` and `len`. Keeping variables local means functions cannot accidentally mess up each other's data.",
+    "useWhen": [
+      "When you get a `NameError` because you used a function's variable outside that function.",
+      "When you want a function's working variables to stay private to that function.",
+      "When several functions need to read the same fixed setting, such as a tax rate or a school name.",
+      "When two functions use the same variable name and you need to know they will not clash."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "x = 10              # global: created outside any function\n\ndef my_function():\n    y = 5           # local: exists only inside my_function\n    print(x, y)     # inside, both x and y can be used\n\nmy_function()\nprint(x)            # works\nprint(y)            # NameError: y only exists inside the function",
+      "note": "Names created inside a function are local. Names created at the top of the file are global and can be read from anywhere in that file."
+    },
+    "examples": [
+      {
+        "text": "A local variable disappears when the function ends",
+        "code": "def greet():\n    message = \"Hi there\"\n    print(message)\n\ngreet()            # Hi there\n# print(message)   # would give NameError: name 'message' is not defined"
+      },
+      {
+        "text": "A function can read a global variable",
+        "code": "tax_rate = 0.18\n\ndef add_tax(price):\n    return price + price * tax_rate\n\nprint(add_tax(100))   # 118.0"
+      },
+      {
+        "text": "The same name inside and outside a function means two different variables",
+        "code": "count = 100\n\ndef show():\n    count = 1        # a brand-new local count\n    print(count)     # 1\n\nshow()\nprint(count)         # 100 (the global was not changed)"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "school = \"Green Valley School\"      # global variable\n\ndef welcome(student):\n    greeting = \"Welcome to \" + school   # local variable that reads the global\n    print(greeting + \", \" + student + \"!\")\n\ndef count_letters(word):\n    total = len(word)                # local variable\n    return total\n\nwelcome(\"Arun\")\nwelcome(\"Meena\")\nprint(\"Letters in Meena:\", count_letters(\"Meena\"))\nprint(\"School is still:\", school)",
+      "output": "Welcome to Green Valley School, Arun!\nWelcome to Green Valley School, Meena!\nLetters in Meena: 5\nSchool is still: Green Valley School",
+      "note": "`greeting` and `total` exist only inside their functions, while `school` is global and can be read by `welcome()` and by the main code."
+    },
+    "notes": [
+      "Function parameters are local variables too — they exist only inside the function.",
+      "If a function assigns to a name anywhere in its body, that name is local for the whole function. Reading it before the assignment gives an `UnboundLocalError`.",
+      "`if` blocks and loops do not create a new scope. A variable made inside an `if` that is inside a function is still local to that function.",
+      "Prefer passing values in as parameters and sending results back with `return`, rather than relying on global variables."
+    ],
+    "summary": [
+      "Scope is the part of a program where a variable name can be used.",
+      "Variables created inside a function are local; variables created at the top level are global.",
+      "Functions can read global variables, but assigning to a name inside a function creates a new local one.",
+      "Python searches local, then global, then built-in names."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the value of city and see which printed lines change",
+        "lang": "Python",
+        "code": "city = \"Chennai\"\n\ndef show_trip(km):\n    note = \"Trip of \" + str(km) + \" km from \" + city\n    print(note)\n\nshow_trip(12)\nshow_trip(40)\nprint(\"City outside the function:\", city)"
+      },
+      {
+        "task": "Change the numbers in the list and check that the global total stays 0",
+        "lang": "Python",
+        "code": "total = 0\n\ndef add_up(numbers):\n    total = 0\n    for n in numbers:\n        total = total + n\n    return total\n\nprint(\"Result from the function:\", add_up([5, 10, 15]))\nprint(\"Global total:\", total)"
+      }
+    ]
+  },
+  "The global keyword": {
+    "intro": "Normally, assigning to a variable inside a function creates a new local variable, even if a global variable with the same name already exists. So a function cannot change a global variable just by assigning to it.\n\nThe `global` keyword changes this. Writing `global name` at the start of a function tells Python: \"inside this function, `name` means the global variable, not a new local one.\" After that, any assignment updates the global variable.\n\nUse `global` sparingly. Programs where many functions change the same global variable are hard to read and hard to debug.",
+    "useWhen": [
+      "When a function must update a counter or total that lives outside the function.",
+      "When you see `UnboundLocalError` after trying to change a global variable inside a function.",
+      "When a small script keeps one shared value, such as a score or a balance, that several functions update.",
+      "When a setup function needs to create a variable that the rest of the program will use."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "counter = 0\n\ndef increase():\n    global counter          # use the global counter, not a new local one\n    counter = counter + 1\n\nincrease()\nprint(counter)              # 1",
+      "note": "The `global` line goes at the top of the function, before the name is used. You only need it to assign to a global variable, not to read one."
+    },
+    "examples": [
+      {
+        "text": "Without `global`, changing a global variable fails",
+        "code": "score = 0\n\ndef add_point():\n    score = score + 1   # UnboundLocalError: score is treated as local\n\n# add_point()  would crash"
+      },
+      {
+        "text": "With `global`, the function updates the global variable",
+        "code": "score = 0\n\ndef add_point():\n    global score\n    score = score + 1\n\nadd_point()\nadd_point()\nprint(score)   # 2"
+      },
+      {
+        "text": "A function can create a global variable",
+        "code": "def setup():\n    global language\n    language = \"Python\"\n\nsetup()\nprint(language)   # Python"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "balance = 1000      # global balance\n\ndef deposit(amount):\n    global balance\n    balance = balance + amount\n    print(\"Deposited\", amount, \"-> balance\", balance)\n\ndef withdraw(amount):\n    global balance\n    if amount > balance:\n        print(\"Cannot withdraw\", amount, \"- not enough money\")\n    else:\n        balance = balance - amount\n        print(\"Withdrew\", amount, \"-> balance\", balance)\n\ndeposit(500)\nwithdraw(300)\nwithdraw(5000)\nprint(\"Final balance:\", balance)",
+      "output": "Deposited 500 -> balance 1500\nWithdrew 300 -> balance 1200\nCannot withdraw 5000 - not enough money\nFinal balance: 1200",
+      "note": "Both functions say `global balance`, so every change they make is to the one shared `balance` variable."
+    },
+    "notes": [
+      "`global` is only needed to assign to a global variable. Reading a global variable works without it.",
+      "Changing the contents of a global list or dictionary (for example with `.append()`) does not need `global`, because you are not assigning a new value to the name.",
+      "The `global` statement must come before the name is used in the function, otherwise Python gives a `SyntaxError`.",
+      "Too many globals make a program hard to follow. Often a better design is to pass the value in as a parameter and `return` the new value."
+    ],
+    "summary": [
+      "Assigning inside a function normally creates a local variable.",
+      "`global name` makes assignments inside the function change the global variable instead.",
+      "You need `global` to change a global, but not to read one.",
+      "Use it sparingly — parameters and return values are usually clearer."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the scores in the list and see which ones become a new high score",
+        "lang": "Python",
+        "code": "high_score = 0\n\ndef new_score(points):\n    global high_score\n    if points > high_score:\n        high_score = points\n        print(\"New high score:\", points)\n\nfor points in [40, 75, 60, 90]:\n    new_score(points)\nprint(\"Best:\", high_score)"
+      },
+      {
+        "task": "Change range(3) to range(4) and predict the last theme before you run it",
+        "lang": "Python",
+        "code": "theme = \"light\"\n\ndef switch_theme():\n    global theme\n    if theme == \"light\":\n        theme = \"dark\"\n    else:\n        theme = \"light\"\n\nfor i in range(3):\n    switch_theme()\n    print(\"Theme is now:\", theme)"
+      }
+    ]
+  },
+  "Recursion and base cases": {
+    "intro": "Recursion is when a function calls itself. Instead of solving a big problem in one go, the function solves a small part and then asks itself to solve the rest, which is a smaller version of the same problem.\n\nEvery recursive function needs a base case: a simple situation where the function returns an answer straight away without calling itself again. Without a base case, the function would keep calling itself forever.\n\nThe other part is the recursive case, where the function calls itself with a smaller input, so that each call moves one step closer to the base case.",
+    "useWhen": [
+      "When a problem can be described in terms of a smaller copy of itself, such as factorial (5! = 5 × 4!).",
+      "When you work with nested data, such as folders inside folders or lists inside lists.",
+      "When you are learning classic algorithms like binary search, merge sort or tree traversal.",
+      "When a recursive solution is clearly shorter and easier to read than a loop."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "def function_name(n):\n    if base_case_condition:              # base case: stop here\n        return simple_answer\n    return ... function_name(smaller_n)  # recursive case: call itself",
+      "note": "Always write the base case first. Each recursive call must use a smaller input so that the base case is eventually reached."
+    },
+    "examples": [
+      {
+        "text": "Count down from a number using recursion",
+        "code": "def countdown(n):\n    if n == 0:          # base case\n        print(\"Go!\")\n        return\n    print(n)\n    countdown(n - 1)    # recursive case\n\ncountdown(3)   # 3, 2, 1, Go!"
+      },
+      {
+        "text": "Factorial: n! = n × (n - 1)!",
+        "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))   # 120"
+      },
+      {
+        "text": "Add up all numbers in a list",
+        "code": "def total(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + total(numbers[1:])\n\nprint(total([4, 7, 9]))   # 20"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "def countdown(n):\n    if n == 0:\n        print(\"Lift off!\")\n        return\n    print(n)\n    countdown(n - 1)\n\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\ndef sum_digits(n):\n    if n < 10:                      # a single digit is its own sum\n        return n\n    return n % 10 + sum_digits(n // 10)\n\ncountdown(3)\nprint(\"5! =\", factorial(5))\nprint(\"Sum of digits of 4321 =\", sum_digits(4321))",
+      "output": "3\n2\n1\nLift off!\n5! = 120\nSum of digits of 4321 = 10",
+      "note": "Each function has a base case (`n == 0`, `n <= 1`, `n < 10`) and a recursive case that calls itself with a smaller number."
+    },
+    "notes": [
+      "A missing or wrong base case makes the function call itself until Python stops it with `RecursionError: maximum recursion depth exceeded`.",
+      "Each call must move closer to the base case — for example `n - 1` or a shorter list. Calling with the same `n` never ends.",
+      "Python allows about 1000 nested calls by default, so very deep recursion fails. For simple counting, a loop is often better.",
+      "Use `return` to pass the result of the recursive call back up. Forgetting it makes the function return `None`."
+    ],
+    "summary": [
+      "Recursion means a function calls itself to solve a smaller version of the problem.",
+      "The base case stops the recursion and returns a simple answer.",
+      "The recursive case calls the function again with a smaller input.",
+      "Without a correct base case you get a `RecursionError`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change return 1 in the base case to return 2 and see what happens to the answers",
+        "lang": "Python",
+        "code": "def power(base, exp):\n    if exp == 0:          # base case\n        return 1\n    return base * power(base, exp - 1)\n\nprint(power(2, 5))\nprint(power(3, 3))"
+      },
+      {
+        "task": "Try your own words and find one that reads the same when reversed",
+        "lang": "Python",
+        "code": "def reverse(text):\n    if text == \"\":        # base case: nothing left\n        return \"\"\n    return reverse(text[1:]) + text[0]\n\nprint(reverse(\"python\"))\nprint(reverse(\"level\"))"
+      }
+    ]
+  },
+  "Lambda expressions": {
+    "intro": "A lambda expression is a quick way to write a small, nameless function in a single line. It uses the keyword `lambda`, then the parameters, a colon, and one expression whose value is returned.\n\nFor example, `lambda x: x * 2` is a function that takes `x` and gives back `x * 2`. It does the same job as a `def` function with one `return` line, but it is written right where it is needed.\n\nLambdas are most useful when you have to pass a tiny function to another function, such as `sorted()`, `map()` or `filter()`.",
+    "useWhen": [
+      "When you need a tiny function only once, for example as the `key` for `sorted()`.",
+      "When you pass a simple rule to `map()` or `filter()`.",
+      "When writing a full `def` block would be longer than the logic itself.",
+      "When the whole function fits in one short expression."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "lambda parameters: expression\n\n# is the same as:\ndef name(parameters):\n    return expression",
+      "note": "A lambda can take any number of parameters but holds only one expression. There is no `return` keyword — the value of the expression is returned automatically."
+    },
+    "examples": [
+      {
+        "text": "A lambda that squares a number",
+        "code": "square = lambda x: x * x\nprint(square(5))   # 25"
+      },
+      {
+        "text": "A lambda with two parameters",
+        "code": "add = lambda a, b: a + b\nprint(add(3, 4))   # 7"
+      },
+      {
+        "text": "Use a lambda as the sort key",
+        "code": "words = [\"banana\", \"kiwi\", \"apple\"]\nprint(sorted(words, key=lambda w: len(w)))   # ['kiwi', 'apple', 'banana']"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "square = lambda x: x * x\nfull_name = lambda first, last: first + \" \" + last\nis_even = lambda n: n % 2 == 0\n\nprint(square(6))\nprint(full_name(\"Ravi\", \"Kumar\"))\nprint(is_even(7), is_even(10))\n\nstudents = [(\"Asha\", 82), (\"Bala\", 95), (\"Chitra\", 78)]\nstudents.sort(key=lambda s: s[1])     # sort by the mark\nprint(students)",
+      "output": "36\nRavi Kumar\nFalse True\n[('Chitra', 78), ('Asha', 82), ('Bala', 95)]",
+      "note": "The last lambda picks the mark (`s[1]`) from each tuple, so `sort()` arranges the students from the lowest mark to the highest."
+    },
+    "notes": [
+      "A lambda can only contain one expression — no loops, no `if` statements on separate lines and no `return`.",
+      "You can use a conditional expression inside a lambda: `lambda n: \"even\" if n % 2 == 0 else \"odd\"`.",
+      "If you give a lambda a name with `=` and reuse it a lot, a normal `def` function is usually clearer.",
+      "Keep lambdas short. If it is hard to read in one line, write a `def` function instead."
+    ],
+    "summary": [
+      "`lambda` creates a small, nameless function in one line.",
+      "The form is `lambda parameters: expression`, and the expression's value is returned.",
+      "Lambdas are mostly passed to functions like `sorted()`, `map()` and `filter()`.",
+      "For anything longer than one simple expression, use `def`."
+    ],
+    "tryIt": [
+      {
+        "task": "Write a second lambda that changes Celsius back to Fahrenheit",
+        "lang": "Python",
+        "code": "to_celsius = lambda f: round((f - 32) * 5 / 9, 1)\n\nprint(to_celsius(212))\nprint(to_celsius(98.6))\nprint(to_celsius(32))"
+      },
+      {
+        "task": "Write your own lambda and pass it to apply()",
+        "lang": "Python",
+        "code": "def apply(func, value):\n    return func(value)\n\nprint(apply(lambda x: x + 10, 5))\nprint(apply(lambda x: x * x, 5))\nprint(apply(lambda x: str(x) + \"!\", 5))"
+      }
+    ]
+  },
+  "map() and filter()": {
+    "intro": "`map()` and `filter()` are built-in functions that work on every item of a list (or any other iterable) without you writing a loop.\n\n`map(function, items)` calls the function on each item and gives back the results — for example, doubling every number. `filter(function, items)` keeps only the items for which the function returns `True` — for example, only the even numbers.\n\nBoth return a special lazy object, not a list. Wrap the result in `list()` to see all the values at once.",
+    "useWhen": [
+      "When you want to change every item in a list the same way, such as converting strings to numbers.",
+      "When you want to keep only the items that pass a test, such as marks above 40.",
+      "When you already have a function that does the job and want to apply it to many values.",
+      "When you read numbers from text and need to turn them all into `int` or `float`."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "map(function, iterable)       # apply function to every item\nfilter(function, iterable)    # keep items where function returns True\n\nresult = list(map(function, iterable))",
+      "note": "Pass the function itself, without brackets — write `map(str.upper, words)`, not `map(str.upper(), words)`."
+    },
+    "examples": [
+      {
+        "text": "Turn a list of strings into numbers",
+        "code": "text = [\"4\", \"15\", \"8\"]\nnumbers = list(map(int, text))\nprint(numbers)   # [4, 15, 8]"
+      },
+      {
+        "text": "Double every number with `map()` and a lambda",
+        "code": "nums = [1, 2, 3, 4]\nprint(list(map(lambda n: n * 2, nums)))   # [2, 4, 6, 8]"
+      },
+      {
+        "text": "Keep only the even numbers with `filter()`",
+        "code": "nums = [3, 8, 11, 14, 20]\nprint(list(filter(lambda n: n % 2 == 0, nums)))   # [8, 14, 20]"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "prices = [100, 250, 80, 400]\nwith_tax = list(map(lambda p: round(p * 1.1, 2), prices))\nprint(\"With 10% tax:\", with_tax)\n\nnames = [\"anil\", \"divya\", \"karthik\"]\nprint(\"Capitalised:\", list(map(str.capitalize, names)))\n\nmarks = [35, 72, 48, 90, 28, 66]\npassed = list(filter(lambda m: m >= 40, marks))\nprint(\"Passed marks:\", passed)\nprint(\"Number passed:\", len(passed))",
+      "output": "With 10% tax: [110.0, 275.0, 88.0, 440.0]\nCapitalised: ['Anil', 'Divya', 'Karthik']\nPassed marks: [72, 48, 90, 66]\nNumber passed: 4",
+      "note": "`map()` builds a new value for every item, while `filter()` keeps only some of the original items. Neither one changes the original list."
+    },
+    "notes": [
+      "`map()` and `filter()` return iterators, not lists. Use `list()` to see the values.",
+      "An iterator can be used only once. After you loop over it or call `list()` on it, it is empty.",
+      "Floating-point results can look odd, for example `110.00000000000001`. Use `round()` when you print money.",
+      "A list comprehension such as `[n * 2 for n in nums]` does the same job and many people find it easier to read."
+    ],
+    "summary": [
+      "`map(function, items)` applies a function to every item.",
+      "`filter(function, items)` keeps the items for which the function returns `True`.",
+      "Both return lazy iterators — wrap them in `list()` to get a list.",
+      "They are often used with lambdas or built-in functions like `int` and `str.upper`."
+    ],
+    "tryIt": [
+      {
+        "task": "Add more words to the list and see both results change",
+        "lang": "Python",
+        "code": "words = [\"sun\", \"moon\", \"star\"]\n\nshouting = list(map(str.upper, words))\nlengths = list(map(len, words))\n\nprint(shouting)\nprint(lengths)"
+      },
+      {
+        "task": "Change 4 to another number and see which names are kept",
+        "lang": "Python",
+        "code": "names = [\"Anu\", \"Bharath\", \"Chandru\", \"Devi\", \"Ezhil\"]\n\nlong_names = list(filter(lambda n: len(n) > 4, names))\n\nprint(long_names)\nprint(len(long_names), \"long names\")"
+      }
+    ]
+  },
+  "sorted() with a key": {
+    "intro": "`sorted()` takes any collection and returns a new list with the items in order. By default numbers go from smallest to largest and strings go in alphabetical order.\n\nThe `key` argument lets you decide what to sort by. You give it a function, Python calls that function on each item, and the items are arranged by the values it returns. For example, `key=len` sorts words by their length.\n\nAdd `reverse=True` to sort from largest to smallest. The original collection is not changed.",
+    "useWhen": [
+      "When you want to sort words by length instead of alphabetically.",
+      "When you have a list of tuples or dictionaries and want to sort by one field, such as a mark or a price.",
+      "When you want alphabetical order that ignores capital letters.",
+      "When you need a sorted copy but must keep the original list as it is."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "sorted(iterable)\nsorted(iterable, key=function)\nsorted(iterable, key=function, reverse=True)",
+      "note": "The `key` function is called once for every item, and the items are ordered by the values it returns. Pass the function name without brackets."
+    },
+    "examples": [
+      {
+        "text": "Sort words by their length",
+        "code": "words = [\"banana\", \"fig\", \"cherry\", \"kiwi\"]\nprint(sorted(words, key=len))   # ['fig', 'kiwi', 'banana', 'cherry']"
+      },
+      {
+        "text": "Sort names ignoring upper and lower case",
+        "code": "names = [\"bala\", \"Arun\", \"chitra\", \"Divya\"]\nprint(sorted(names))                  # ['Arun', 'Divya', 'bala', 'chitra']\nprint(sorted(names, key=str.lower))   # ['Arun', 'bala', 'chitra', 'Divya']"
+      },
+      {
+        "text": "Sort tuples by the second value, largest first",
+        "code": "scores = [(\"Asha\", 82), (\"Bala\", 95), (\"Chitra\", 78)]\nprint(sorted(scores, key=lambda s: s[1], reverse=True))\n# [('Bala', 95), ('Asha', 82), ('Chitra', 78)]"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "students = [\n    {\"name\": \"Meena\", \"mark\": 88},\n    {\"name\": \"Arun\", \"mark\": 72},\n    {\"name\": \"Kavya\", \"mark\": 95},\n    {\"name\": \"Babu\", \"mark\": 72},\n]\n\nby_mark = sorted(students, key=lambda s: s[\"mark\"], reverse=True)\nprint(\"Rank list:\")\nfor position, s in enumerate(by_mark, start=1):\n    print(position, s[\"name\"], s[\"mark\"])\n\nby_name = sorted(students, key=lambda s: s[\"name\"])\nprint(\"By name:\", [s[\"name\"] for s in by_name])\nprint(\"Original first student:\", students[0][\"name\"])",
+      "output": "Rank list:\n1 Kavya 95\n2 Meena 88\n3 Arun 72\n4 Babu 72\nBy name: ['Arun', 'Babu', 'Kavya', 'Meena']\nOriginal first student: Meena",
+      "note": "Arun and Babu both have 72, so they keep their original order — Python's sort is stable. The original `students` list is unchanged."
+    },
+    "notes": [
+      "`sorted()` returns a new list. `list.sort()` sorts the list in place and returns `None` — so `x = my_list.sort()` gives `x = None`.",
+      "Capital letters come before small letters in normal sorting. Use `key=str.lower` to ignore case.",
+      "To sort by two things, return a tuple from the key: `key=lambda s: (s[\"mark\"], s[\"name\"])`.",
+      "Sorting a list that mixes numbers and strings gives a `TypeError`, because Python cannot compare them."
+    ],
+    "summary": [
+      "`sorted()` returns a new, sorted list and leaves the original alone.",
+      "`key=function` chooses what each item is sorted by.",
+      "`reverse=True` sorts from largest to smallest.",
+      "Lambdas are a common way to write the key, for example `key=lambda s: s[1]`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the numbers and see how key=abs puts them in order",
+        "lang": "Python",
+        "code": "nums = [-7, 3, -1, 10, -4]\n\nprint(sorted(nums))\nprint(sorted(nums, key=abs))"
+      },
+      {
+        "task": "Add reverse=True to list the most expensive item first",
+        "lang": "Python",
+        "code": "prices = {\"pen\": 10, \"bag\": 450, \"book\": 120, \"eraser\": 5}\n\nfor item in sorted(prices, key=lambda name: prices[name]):\n    print(item, prices[item])"
+      }
+    ]
+  },
+  "Useful built-ins": {
+    "intro": "Built-in functions are functions that are always available in Python. You do not need to import anything to use them — you have already met some, such as `print()`, `len()`, `input()` and `type()`.\n\nThere are many more that save you from writing loops by hand: `sum()`, `min()` and `max()` for numbers, `abs()` and `round()` for maths, `enumerate()` and `zip()` for loops, and `any()` and `all()` for checking conditions.\n\nLearning these well makes your code shorter, faster and easier to read.",
+    "useWhen": [
+      "When you need the total, smallest or largest value in a list.",
+      "When you loop over a list and also need the position of each item (`enumerate()`).",
+      "When you want to walk through two lists side by side (`zip()`).",
+      "When you want to check if any or all items meet a condition.",
+      "When you need to round a result or check what type a value is."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "len(items)        sum(numbers)      min(items)      max(items)\nabs(number)       round(number, digits)\nenumerate(items, start=0)          zip(list_a, list_b)\nany(conditions)   all(conditions)\ntype(value)       isinstance(value, type)",
+      "note": "All of these work without any `import`. Most of them accept any iterable — a list, tuple, string, range or set."
+    },
+    "examples": [
+      {
+        "text": "Total, smallest, largest and average",
+        "code": "marks = [72, 85, 64, 90]\nprint(sum(marks), min(marks), max(marks))   # 311 64 90\nprint(round(sum(marks) / len(marks), 1))     # 77.8"
+      },
+      {
+        "text": "Loop with a position number using `enumerate()`",
+        "code": "for i, fruit in enumerate([\"apple\", \"mango\"], start=1):\n    print(i, fruit)\n# 1 apple\n# 2 mango"
+      },
+      {
+        "text": "Pair up two lists with `zip()`",
+        "code": "names = [\"Asha\", \"Bala\"]\nages = [19, 21]\nprint(list(zip(names, ages)))   # [('Asha', 19), ('Bala', 21)]"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "names = [\"Asha\", \"Bala\", \"Chitra\", \"Dev\"]\nmarks = [78, 92, 45, 66]\n\nprint(\"Total:\", sum(marks))\nprint(\"Highest:\", max(marks), \"Lowest:\", min(marks))\nprint(\"Average:\", round(sum(marks) / len(marks), 2))\n\nfor rank, (name, mark) in enumerate(zip(names, marks), start=1):\n    print(rank, name, mark)\n\nprint(\"Anyone above 90?\", any(m > 90 for m in marks))\nprint(\"Everyone passed?\", all(m >= 50 for m in marks))\nprint(\"Difference:\", abs(marks[2] - marks[1]))\nprint(isinstance(marks, list), type(names[0]))",
+      "output": "Total: 281\nHighest: 92 Lowest: 45\nAverage: 70.25\n1 Asha 78\n2 Bala 92\n3 Chitra 45\n4 Dev 66\nAnyone above 90? True\nEveryone passed? False\nDifference: 47\nTrue <class 'str'>",
+      "note": "`zip()` pairs each name with its mark, and `enumerate()` adds a number in front of each pair — no index counting needed."
+    },
+    "notes": [
+      "Do not use built-in names such as `list`, `sum`, `max` or `str` as variable names. It hides the built-in function and causes confusing errors later.",
+      "`min()` and `max()` on an empty list raise a `ValueError`.",
+      "`round()` rounds exact halves to the nearest even number: `round(2.5)` is `2` and `round(3.5)` is `4`.",
+      "`zip()` stops at the end of the shortest list, so extra items in a longer list are ignored.",
+      "Type `help(name)` in the Python shell, for example `help(zip)`, to read about any built-in."
+    ],
+    "summary": [
+      "Built-in functions are always available without importing anything.",
+      "`sum()`, `min()`, `max()`, `abs()` and `round()` handle common number tasks.",
+      "`enumerate()` and `zip()` make loops simpler.",
+      "`any()` and `all()` check conditions across many items at once."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the rain numbers and check the total and the wettest amount",
+        "lang": "Python",
+        "code": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\nrain = [0, 12, 5, 0, 8]\n\nfor day, mm in zip(days, rain):\n    print(day, mm, \"mm\")\n\nprint(\"Total rain:\", sum(rain), \"mm\")\nprint(\"Wettest day had:\", max(rain), \"mm\")"
+      },
+      {
+        "task": "Change the word and the numbers, then predict each line before you run it",
+        "lang": "Python",
+        "code": "word = \"Python\"\n\nprint(len(word))\nprint(list(reversed(word)))\nprint(sorted(word))\nprint(list(range(1, 6)))\nprint(abs(-15), round(3.14159, 2))"
+      }
+    ]
+  },
+  "Importing modules": {
+    "intro": "A module is a Python file full of ready-made code — functions, variables and classes — that you can use in your own program. Python comes with hundreds of modules, for example `math` for maths and `random` for random numbers.\n\nTo use a module you import it with the `import` statement. After `import math`, you reach the things inside it with a dot: `math.sqrt(25)` or `math.pi`.\n\nYou can also give a module a shorter name with `as`, for example `import statistics as st`. Imports usually go at the very top of a file.",
+    "useWhen": [
+      "When you need something Python does not do by default, such as square roots, random numbers or dates.",
+      "When you want to reuse tested code instead of writing it yourself.",
+      "When you install an extra package (for example with `pip`) and want to use it.",
+      "When a module has a long name and you want a short nickname for it."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "import module_name\nmodule_name.function_name()\n\nimport module_name as short_name\nshort_name.function_name()",
+      "note": "After a plain `import`, always write the module name, a dot, and then the name you want from it."
+    },
+    "examples": [
+      {
+        "text": "Use the `math` module",
+        "code": "import math\nprint(math.sqrt(16))   # 4.0\nprint(math.pi)         # 3.141592653589793"
+      },
+      {
+        "text": "Give a module a short name",
+        "code": "import statistics as st\nprint(st.mean([10, 20, 30]))   # 20"
+      },
+      {
+        "text": "Import more than one module",
+        "code": "import math\nimport random\n\nprint(math.ceil(4.2))        # 5\nprint(random.randint(1, 6))  # a different number from 1 to 6 each time"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "import math\nimport statistics as st\n\nradius = 3\narea = math.pi * radius ** 2\nprint(\"Area of circle:\", round(area, 2))\nprint(\"Square root of 81:\", math.sqrt(81))\nprint(\"4.3 rounded up:\", math.ceil(4.3), \"rounded down:\", math.floor(4.3))\nprint(\"5! =\", math.factorial(5))\n\nmarks = [70, 85, 90, 65, 85]\nprint(\"Mean:\", st.mean(marks))\nprint(\"Median:\", st.median(marks))\nprint(\"Mode:\", st.mode(marks))",
+      "output": "Area of circle: 28.27\nSquare root of 81: 9.0\n4.3 rounded up: 5 rounded down: 4\n5! = 120\nMean: 79\nMedian: 85\nMode: 85",
+      "note": "Every name from `math` is written as `math.something`, and every name from `statistics` uses the short name `st`."
+    },
+    "notes": [
+      "Do not name your own file after a module, such as `math.py` or `random.py`. Python will import your file instead of the real module.",
+      "`ModuleNotFoundError` means Python cannot find the module — check the spelling, or install the package with `pip install`.",
+      "A module's code runs only once, even if you import it many times.",
+      "Use `dir(math)` or `help(math)` in the Python shell to see what a module contains."
+    ],
+    "summary": [
+      "A module is a file of ready-made Python code.",
+      "`import module` loads it, and `module.name` uses something from it.",
+      "`import module as short` gives the module a nickname.",
+      "Put imports at the top of the file."
+    ],
+    "tryIt": [
+      {
+        "task": "Change a and b to your own numbers and run it again",
+        "lang": "Python",
+        "code": "import math\n\na = 12\nb = 18\nprint(\"GCD of\", a, \"and\", b, \"is\", math.gcd(a, b))\nprint(a, \"squared is\", math.pow(a, 2))\nprint(\"Square root of\", b, \"is\", round(math.sqrt(b), 3))"
+      },
+      {
+        "task": "Change the year and the month and see the calendar change",
+        "lang": "Python",
+        "code": "import calendar as cal\n\nprint(\"2024 is a leap year:\", cal.isleap(2024))\nprint(\"2026 is a leap year:\", cal.isleap(2026))\nprint(cal.month(2026, 3))"
+      }
+    ]
+  },
+  "from … import": {
+    "intro": "`from … import` is another way to import. Instead of loading the whole module under its own name, it brings chosen names straight into your program.\n\nAfter `from math import sqrt`, you can write `sqrt(25)` directly, without the `math.` in front. You can import several names at once, separated by commas, and you can rename one with `as`.\n\nThis makes code shorter, but you lose the reminder of which module a name came from, so use it for names you use often and whose meaning is clear.",
+    "useWhen": [
+      "When you use one or two functions from a module many times and want shorter code.",
+      "When the function name is clear on its own, such as `sqrt` or `randint`.",
+      "When you want to rename an imported function to avoid a clash with your own name.",
+      "When you only need a class from a module, such as `date` from `datetime`."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "from module_name import name\nfrom module_name import name1, name2, name3\nfrom module_name import name as new_name",
+      "note": "Only the names you list are imported. The module name itself is not available unless you also write `import module_name`."
+    },
+    "examples": [
+      {
+        "text": "Import two names from `math`",
+        "code": "from math import sqrt, pi\nprint(sqrt(49))        # 7.0\nprint(round(pi, 2))    # 3.14"
+      },
+      {
+        "text": "Rename an imported function with `as`",
+        "code": "from math import factorial as fact\nprint(fact(4))   # 24"
+      },
+      {
+        "text": "Import a class from a module",
+        "code": "from datetime import date\nexam = date(2026, 3, 15)\nprint(exam.year, exam.month)   # 2026 3"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "from math import sqrt, floor, pi\nfrom statistics import mean, median\nfrom datetime import date\n\nprint(\"sqrt(144) =\", sqrt(144))\nprint(\"floor(7.9) =\", floor(7.9))\nprint(\"pi to 3 places =\", round(pi, 3))\n\nheights = [150, 162, 158, 171, 149]\nprint(\"Average height:\", mean(heights))\nprint(\"Middle height:\", median(heights))\n\nstart = date(2026, 6, 1)\nend = date(2026, 6, 30)\nprint(\"Days in between:\", (end - start).days)",
+      "output": "sqrt(144) = 12.0\nfloor(7.9) = 7\npi to 3 places = 3.142\nAverage height: 158\nMiddle height: 158\nDays in between: 29",
+      "note": "Because each name was imported directly, we call `sqrt()`, `mean()` and `date()` with no module name in front."
+    },
+    "notes": [
+      "Avoid `from module import *`. It brings in every name, can overwrite your own variables, and hides where names came from.",
+      "If you import a name that matches one of your own variables, the later one replaces the earlier one.",
+      "After `from math import sqrt`, writing `math.sqrt()` gives `NameError: name 'math' is not defined`.",
+      "Both styles are correct. `import math` keeps the module name visible; `from math import sqrt` keeps the code short."
+    ],
+    "summary": [
+      "`from module import name` lets you use `name` without the module prefix.",
+      "List several names with commas, and rename one with `as`.",
+      "Only the listed names are imported — not the module itself.",
+      "Avoid `import *`; import only what you need."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the slices to build a different code",
+        "lang": "Python",
+        "code": "from string import ascii_uppercase, digits\n\nprint(\"Letters:\", ascii_uppercase)\nprint(\"Digits:\", digits)\n\ncode = ascii_uppercase[:3] + digits[-3:]\nprint(\"Code:\", code)"
+      },
+      {
+        "task": "Change the number of people and see how many buses you need",
+        "lang": "Python",
+        "code": "from math import ceil, floor\n\npeople = 23\nseats_per_bus = 10\n\nprint(\"Buses needed:\", ceil(people / seats_per_bus))\nprint(\"Full buses:\", floor(people / seats_per_bus))"
+      }
+    ]
+  },
+  "Standard library modules": {
+    "intro": "The standard library is the large collection of modules that comes with every Python installation. Python is often described as \"batteries included\" because so much useful code is already there — no downloads needed.\n\nA few you will use often: `math` for maths, `random` for random choices, `datetime` for dates and times, `statistics` for averages, `os` for working with files and folders, and `collections` for extra data types such as `Counter`.\n\nBefore writing a tricky piece of code yourself, it is worth checking whether the standard library already does it.",
+    "useWhen": [
+      "When you need maths beyond `+ - * /`, such as square roots or rounding up.",
+      "When you want random numbers, for example for a dice game or a quiz.",
+      "When you work with dates, such as counting the days until an exam.",
+      "When you want to count how often things appear in a list.",
+      "When you need to work with files and folders on your computer."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "import math          # maths functions and constants\nimport random        # random numbers and choices\nimport datetime      # dates and times\nimport statistics    # mean, median, mode\nimport os            # files, folders and paths\nimport collections   # Counter and other data types",
+      "note": "All of these come with Python. Import them the same way as any module. The full list is at docs.python.org."
+    },
+    "examples": [
+      {
+        "text": "Roll a dice and pick a random item",
+        "code": "import random\nprint(random.randint(1, 6))                    # a number from 1 to 6\nprint(random.choice([\"red\", \"green\", \"blue\"])) # one of the colours"
+      },
+      {
+        "text": "Count the days between two dates",
+        "code": "from datetime import date\ngap = date(2026, 12, 25) - date(2026, 11, 12)\nprint(gap.days)   # 43"
+      },
+      {
+        "text": "Count how often each item appears",
+        "code": "from collections import Counter\nvotes = [\"tea\", \"coffee\", \"tea\", \"tea\", \"juice\"]\nprint(Counter(votes).most_common(1))   # [('tea', 3)]"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "import math\nimport statistics\nimport os\nfrom datetime import date\nfrom collections import Counter\n\nprint(\"Hypotenuse of 3 and 4:\", math.hypot(3, 4))\n\ntemps = [31, 29, 33, 35, 30, 32, 34]\nprint(\"Average temperature:\", statistics.mean(temps))\n\nexam = date(2026, 3, 10)\nprint(\"Exam day:\", exam.strftime(\"%d %B %Y\"))\nprint(\"Weekday:\", exam.strftime(\"%A\"))\n\nletters = Counter(\"mississippi\")\nprint(\"Most common letters:\", letters.most_common(2))\n\nprint(\"File name part:\", os.path.basename(\"reports/june/sales.csv\"))",
+      "output": "Hypotenuse of 3 and 4: 5.0\nAverage temperature: 32\nExam day: 10 March 2026\nWeekday: Tuesday\nMost common letters: [('i', 4), ('s', 4)]\nFile name part: sales.csv",
+      "note": "Five different standard library modules, and none of them needed to be installed. The date is fixed so the output is always the same."
+    },
+    "notes": [
+      "Standard library modules need no `pip install` — only an `import`.",
+      "Functions in `random` give different results each run, so do not expect the same output every time.",
+      "Use `help(module)` or the official documentation to discover what a module offers.",
+      "Extra packages from outside the standard library (such as `requests` or `pandas`) must be installed with `pip` first."
+    ],
+    "summary": [
+      "The standard library is a big set of modules that comes with Python.",
+      "`math`, `random`, `datetime`, `statistics`, `os` and `collections` are some of the most useful.",
+      "Import them like any module — no installation needed.",
+      "Check the standard library before writing complex code yourself."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the number of days and find the new due date",
+        "lang": "Python",
+        "code": "from datetime import date, timedelta\n\nstart = date(2026, 6, 1)\ndue = start + timedelta(days=45)\n\nprint(\"Start:\", start)\nprint(\"Due:\", due)\nprint(\"Weekday:\", due.strftime(\"%A\"))"
+      },
+      {
+        "task": "Add another key to the dictionary and print it from the loaded data",
+        "lang": "Python",
+        "code": "import json\n\nstudent = {\"name\": \"Kavin\", \"marks\": [80, 92], \"passed\": True}\n\ntext = json.dumps(student)\nprint(text)\n\nback = json.loads(text)\nprint(back[\"name\"], \"got\", back[\"marks\"][1])"
+      }
+    ]
+  },
+  "Creating your own module": {
+    "intro": "Any Python file you write can be used as a module. If you save some functions in a file called `helpers.py`, another file in the same folder can use them by writing `import helpers`.\n\nThis lets you split a big program into smaller files, each with one job, and reuse your best functions in many programs without copying and pasting.\n\nWhen a file is imported, all of its top-level code runs. To keep test code from running on import, put it inside `if __name__ == \"__main__\":` — that block runs only when you run the file directly.",
+    "useWhen": [
+      "When your program grows too long to manage in one file.",
+      "When you want to reuse the same functions in several programs.",
+      "When you want to keep related functions together, such as all maths helpers in one file.",
+      "When you want to test a file on its own but also import it from elsewhere."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "# file: mymodule.py\ndef some_function():\n    ...\n\n# file: main.py  (in the same folder)\nimport mymodule\nmymodule.some_function()",
+      "note": "The module name is the file name without `.py`. Keep both files in the same folder so Python can find the module."
+    },
+    "examples": [
+      {
+        "text": "A small module file called `greet.py`",
+        "code": "# greet.py\ndef hello(name):\n    return \"Hello, \" + name + \"!\""
+      },
+      {
+        "text": "Use it from another file in the same folder",
+        "code": "# main.py\nimport greet\nprint(greet.hello(\"Sara\"))   # Hello, Sara!"
+      },
+      {
+        "text": "Test code that runs only when the file is run directly",
+        "code": "# greet.py\ndef hello(name):\n    return \"Hello, \" + name + \"!\"\n\nif __name__ == \"__main__\":\n    print(hello(\"test\"))   # runs for 'python greet.py', not on import"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# ---- file: mathtools.py ----\nPI = 3.14159\n\ndef circle_area(radius):\n    return round(PI * radius * radius, 2)\n\ndef is_even(n):\n    return n % 2 == 0\n\nif __name__ == \"__main__\":\n    print(\"Testing mathtools...\")   # does not run when imported\n\n# ---- file: main.py ----\nimport mathtools\nfrom mathtools import is_even\n\nprint(\"Area of radius 2:\", mathtools.circle_area(2))\nprint(\"PI from the module:\", mathtools.PI)\nprint(\"Is 10 even?\", is_even(10))\nprint(\"Is 7 even?\", is_even(7))",
+      "output": "Area of radius 2: 12.57\nPI from the module: 3.14159\nIs 10 even? True\nIs 7 even? False",
+      "note": "Save the two parts as two files in one folder and run `python main.py`. \"Testing mathtools...\" is not printed, because `mathtools.py` was imported, not run directly."
+    },
+    "notes": [
+      "Module file names must be valid Python names: letters, digits and underscores, no spaces or hyphens. `my-tools.py` cannot be imported; `my_tools.py` can.",
+      "Do not use names that match standard modules, such as `math.py` or `random.py`.",
+      "Python creates a `__pycache__` folder next to your module. It holds a faster, compiled copy and is safe to ignore or delete.",
+      "If you edit a module while the Python shell is open, restart the shell to load the new version."
+    ],
+    "summary": [
+      "Any `.py` file can be imported as a module by its file name.",
+      "Keep the module in the same folder as the program that imports it.",
+      "Modules let you split code into files and reuse it.",
+      "Put test code under `if __name__ == \"__main__\":` so it does not run on import."
+    ],
+    "tryIt": [
+      {
+        "task": "Add a triangle_area() function and call it at the bottom",
+        "lang": "Python",
+        "code": "# Imagine this part is saved as shapes.py\ndef square_area(side):\n    return side * side\n\ndef rectangle_area(length, width):\n    return length * width\n\n# Code that would use the module\nprint(square_area(6))\nprint(rectangle_area(4, 7))"
+      },
+      {
+        "task": "Add another test call inside the if block and run it",
+        "lang": "Python",
+        "code": "def greet(name):\n    return \"Welcome, \" + name + \"!\"\n\nprint(\"This file is running as:\", __name__)\n\nif __name__ == \"__main__\":\n    print(greet(\"Nila\"))\n    print(greet(\"Surya\"))"
+      }
+    ]
+  },
+  "Opening and closing files": {
+    "intro": "Programs often need to save data so it is still there after the program ends, or read data that someone else saved. In Python, you work with a file by first opening it with the built-in `open()` function.\n\n`open()` takes the file name and a mode that says what you plan to do: `\"r\"` to read, `\"w\"` to write (replacing what was there), or `\"a\"` to append to the end. It returns a file object that you use to read or write.\n\nWhen you are finished, call `.close()` on the file object. Closing makes sure everything you wrote is really saved to the disk and frees the file for other programs.",
+    "useWhen": [
+      "When you want to save results, such as scores or a report, so they last after the program ends.",
+      "When you need to read data from a text file, such as a list of names.",
+      "When you want to add new lines to a log file.",
+      "When you need to know which mode to use for reading, writing or appending."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "file = open(\"filename.txt\", \"mode\", encoding=\"utf-8\")\n# ... read from or write to the file ...\nfile.close()\n\n# modes: \"r\" read (default)   \"w\" write (erases old content)\n#        \"a\" append to end    \"x\" create, fails if it exists",
+      "note": "The file name can be a full path or a name relative to the folder the program runs from. Adding `encoding=\"utf-8\"` makes text files behave the same on every computer."
+    },
+    "examples": [
+      {
+        "text": "Open a file for writing and close it",
+        "code": "f = open(\"hello.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Hello, file!\")\nf.close()"
+      },
+      {
+        "text": "Open the same file for reading",
+        "code": "f = open(\"hello.txt\", \"r\", encoding=\"utf-8\")\nprint(f.read())   # Hello, file!\nf.close()"
+      },
+      {
+        "text": "Check whether a file object is closed",
+        "code": "f = open(\"hello.txt\", encoding=\"utf-8\")   # \"r\" is the default mode\nprint(f.closed)   # False\nf.close()\nprint(f.closed)   # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Create a file and write two lines\nf = open(\"greeting.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Good morning!\\n\")\nf.write(\"Have a nice day.\\n\")\nf.close()\nprint(\"File written. Closed?\", f.closed)\n\n# Open it again and read it back\nf = open(\"greeting.txt\", \"r\", encoding=\"utf-8\")\nprint(\"Mode:\", f.mode, \"Name:\", f.name)\ntext = f.read()\nf.close()\n\nprint(text, end=\"\")\nprint(\"Closed?\", f.closed)",
+      "output": "File written. Closed? True\nMode: r Name: greeting.txt\nGood morning!\nHave a nice day.\nClosed? True",
+      "note": "The file is opened in `\"w\"` mode to write, closed, then opened again in `\"r\"` mode to read. Each `open()` is matched by a `close()`."
+    },
+    "notes": [
+      "Mode `\"w\"` erases everything already in the file the moment it is opened. Use `\"a\"` to keep old content.",
+      "Opening a file that does not exist in `\"r\"` mode gives `FileNotFoundError`. Modes `\"w\"` and `\"a\"` create the file if it is missing.",
+      "If you forget `close()`, some of the data you wrote may not be saved.",
+      "Relative file names are looked up in the folder the program is run from, which may not be the folder the script is in.",
+      "The `with` statement (a later lesson) closes the file for you automatically and is the preferred way."
+    ],
+    "summary": [
+      "`open(name, mode)` opens a file and returns a file object.",
+      "Common modes are `\"r\"` read, `\"w\"` write and `\"a\"` append.",
+      "Always call `.close()` when you are done so data is saved.",
+      "`\"w\"` erases the old content; `\"r\"` fails if the file does not exist."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the visitor count, then run it and read the file back",
+        "lang": "Python",
+        "code": "f = open(\"visitors.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Visitors today: 42\")\nprint(\"Closed before close()?\", f.closed)\nf.close()\nprint(\"Closed after close()?\", f.closed)\n\nf = open(\"visitors.txt\", encoding=\"utf-8\")\nprint(f.read())\nf.close()"
+      },
+      {
+        "task": "Change the file name and the colours, then run it again",
+        "lang": "Python",
+        "code": "filename = \"colours.txt\"\n\nf = open(filename, \"w\", encoding=\"utf-8\")\nf.write(\"red green blue\")\nf.close()\n\nf = open(filename, encoding=\"utf-8\")\nwords = f.read().split()\nf.close()\nprint(\"Opened\", filename, \"and found\", len(words), \"colours\")"
+      }
+    ]
+  },
+  "Reading files": {
+    "intro": "Once a file is open in read mode, Python gives you several ways to get its text. `read()` returns the whole file as one string. `readline()` returns just the next line. `readlines()` returns a list with one string per line.\n\nThe most common way is to loop over the file with `for line in file:`. This reads one line at a time, so it works well even for very large files.\n\nEach line you read still ends with a newline character `\\n`. Use `.strip()` to remove it before printing or comparing.",
+    "useWhen": [
+      "When you want to load a list of names, words or settings from a text file.",
+      "When you need to process a file line by line, such as counting lines or finding a word.",
+      "When you read numbers saved in a file and want to add them up.",
+      "When the file is large and you do not want to load all of it at once."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "f = open(\"data.txt\", \"r\", encoding=\"utf-8\")\n\ntext = f.read()          # whole file as one string\n# or\nline = f.readline()      # the next single line\n# or\nlines = f.readlines()    # list of all lines\n# or\nfor line in f:           # one line at a time\n    print(line.strip())\n\nf.close()",
+      "note": "Pick one way per opened file. Each read moves forward through the file, so after reading everything, further reads return an empty string."
+    },
+    "examples": [
+      {
+        "text": "Read the whole file at once",
+        "code": "f = open(\"poem.txt\", encoding=\"utf-8\")\ncontent = f.read()\nf.close()\nprint(content)"
+      },
+      {
+        "text": "Loop over the file line by line",
+        "code": "f = open(\"poem.txt\", encoding=\"utf-8\")\nfor line in f:\n    print(line.strip())   # strip() removes the trailing newline\nf.close()"
+      },
+      {
+        "text": "Get all lines as a list",
+        "code": "f = open(\"poem.txt\", encoding=\"utf-8\")\nlines = f.readlines()\nf.close()\nprint(len(lines), \"lines\")"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# First, create a small file to read\nf = open(\"marks.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Asha,82\\nBala,67\\nChitra,91\\n\")\nf.close()\n\n# 1. read() - the whole file as one string\nf = open(\"marks.txt\", encoding=\"utf-8\")\nprint(repr(f.read()))\nf.close()\n\n# 2. readline() - one line at a time\nf = open(\"marks.txt\", encoding=\"utf-8\")\nprint(\"First line:\", f.readline().strip())\nprint(\"Second line:\", f.readline().strip())\nf.close()\n\n# 3. for loop - process every line\ntotal = 0\nf = open(\"marks.txt\", encoding=\"utf-8\")\nfor line in f:\n    name, mark = line.strip().split(\",\")\n    total = total + int(mark)\n    print(name, \"scored\", mark)\nf.close()\nprint(\"Total:\", total)",
+      "output": "'Asha,82\\nBala,67\\nChitra,91\\n'\nFirst line: Asha,82\nSecond line: Bala,67\nAsha scored 82\nBala scored 67\nChitra scored 91\nTotal: 240",
+      "note": "`repr()` shows the hidden `\\n` characters. In the loop, each line is stripped, split at the comma, and the mark is turned into a number with `int()`."
+    },
+    "notes": [
+      "Everything read from a text file is a string. Convert numbers with `int()` or `float()` before doing maths.",
+      "Lines keep their `\\n` at the end, which causes double spacing when printed. Use `.strip()` to remove it.",
+      "After `read()` reaches the end, calling it again returns `\"\"` (an empty string). Reopen the file to read it again.",
+      "For big files, loop line by line instead of using `read()` or `readlines()`, which load everything into memory."
+    ],
+    "summary": [
+      "`read()` gives the whole file, `readline()` the next line, `readlines()` a list of lines.",
+      "`for line in file:` is the simplest way to go through a file line by line.",
+      "Use `.strip()` to remove the newline at the end of each line.",
+      "Text read from a file is always a string."
+    ],
+    "tryIt": [
+      {
+        "task": "Add two more fruits to the text and see the count change",
+        "lang": "Python",
+        "code": "f = open(\"fruits.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"mango\\napple\\nbanana\\n\")\nf.close()\n\nf = open(\"fruits.txt\", encoding=\"utf-8\")\nlines = f.readlines()\nf.close()\n\nprint(\"Number of fruits:\", len(lines))\nprint(\"Last fruit:\", lines[-1].strip())"
+      },
+      {
+        "task": "Change the story and see how the word count changes",
+        "lang": "Python",
+        "code": "f = open(\"story.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Once upon a time\\nthere was a small cat\\n\")\nf.close()\n\nf = open(\"story.txt\", encoding=\"utf-8\")\ntext = f.read()\nf.close()\n\nprint(\"Characters:\", len(text))\nprint(\"Words:\", len(text.split()))"
+      }
+    ]
+  },
+  "Writing and appending": {
+    "intro": "To put text into a file, open it in write mode `\"w\"` or append mode `\"a\"` and call `.write()` with a string.\n\nWrite mode starts the file fresh: if it already exists, its old content is erased first. Append mode keeps the old content and adds the new text to the end. Both modes create the file if it does not exist yet.\n\n`write()` writes exactly what you give it and does not add a new line by itself. End each line with `\\n` when you want the next text to start on a new line.",
+    "useWhen": [
+      "When you want to save a report or results into a new file.",
+      "When you want to add a new entry to the end of a log or diary file without losing old entries.",
+      "When you want to replace the contents of a file with fresh data.",
+      "When you need to save a list of items, one per line."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "f = open(\"file.txt\", \"w\", encoding=\"utf-8\")   # erase and write\nf.write(\"some text\\n\")\nf.close()\n\nf = open(\"file.txt\", \"a\", encoding=\"utf-8\")   # add to the end\nf.write(\"more text\\n\")\nf.close()",
+      "note": "`write()` only accepts strings. Convert numbers with `str()` first, and add `\\n` yourself at the end of each line."
+    },
+    "examples": [
+      {
+        "text": "Write several lines to a new file",
+        "code": "f = open(\"todo.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Buy milk\\n\")\nf.write(\"Call Ravi\\n\")\nf.close()"
+      },
+      {
+        "text": "Add a line to the end of the file",
+        "code": "f = open(\"todo.txt\", \"a\", encoding=\"utf-8\")\nf.write(\"Finish homework\\n\")\nf.close()"
+      },
+      {
+        "text": "Write numbers by converting them to strings",
+        "code": "f = open(\"squares.txt\", \"w\", encoding=\"utf-8\")\nfor n in range(1, 4):\n    f.write(str(n * n) + \"\\n\")   # writes 1, 4 and 9 on separate lines\nf.close()"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "# Write mode: start a fresh shopping list\nf = open(\"shopping.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Rice\\n\")\nf.write(\"Milk\\n\")\nf.close()\n\n# Append mode: add more items to the end\nf = open(\"shopping.txt\", \"a\", encoding=\"utf-8\")\nitems = [\"Eggs\", \"Bread\"]\nfor item in items:\n    f.write(item + \"\\n\")\nf.close()\n\nf = open(\"shopping.txt\", encoding=\"utf-8\")\nprint(\"After appending:\")\nprint(f.read(), end=\"\")\nf.close()\n\n# Write mode again: the old list is erased\nf = open(\"shopping.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Only sugar\\n\")\nf.close()\n\nf = open(\"shopping.txt\", encoding=\"utf-8\")\nprint(\"After writing again:\")\nprint(f.read(), end=\"\")\nf.close()",
+      "output": "After appending:\nRice\nMilk\nEggs\nBread\nAfter writing again:\nOnly sugar",
+      "note": "Appending kept Rice and Milk and added Eggs and Bread. Opening in `\"w\"` mode again wiped everything before writing."
+    },
+    "notes": [
+      "Opening an existing file with `\"w\"` erases it immediately, even before you write anything. Double-check the mode.",
+      "`f.write(5)` gives a `TypeError`. Write `f.write(str(5))` instead.",
+      "Without `\\n`, all your writes end up joined on one line.",
+      "You can also use `print(\"text\", file=f)`, which adds the newline for you.",
+      "Close the file (or use `with`) so the data is actually saved."
+    ],
+    "summary": [
+      "`\"w\"` mode creates a new file or erases an existing one before writing.",
+      "`\"a\"` mode adds new text to the end and keeps the old content.",
+      "`write()` takes a string and does not add a newline.",
+      "Convert numbers with `str()` and end lines with `\\n`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change number to write a different times table",
+        "lang": "Python",
+        "code": "number = 3\n\nf = open(\"table.txt\", \"w\", encoding=\"utf-8\")\nfor n in range(1, 6):\n    f.write(str(number) + \" x \" + str(n) + \" = \" + str(number * n) + \"\\n\")\nf.close()\n\nf = open(\"table.txt\", encoding=\"utf-8\")\nprint(f.read(), end=\"\")\nf.close()"
+      },
+      {
+        "task": "Change the mode \"a\" to \"w\" and see what happens to the Day 1 line",
+        "lang": "Python",
+        "code": "f = open(\"log.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Day 1: started Python\\n\")\nf.close()\n\nf = open(\"log.txt\", \"a\", encoding=\"utf-8\")\nf.write(\"Day 2: learned loops\\n\")\nf.close()\n\nf = open(\"log.txt\", encoding=\"utf-8\")\nprint(f.read(), end=\"\")\nf.close()"
+      }
+    ]
+  },
+  "The with statement": {
+    "intro": "Remembering to call `close()` on every file is easy to forget, and if an error happens in the middle, the `close()` line may never run. The `with` statement solves both problems.\n\nYou write `with open(...) as f:` and put the code that uses the file in the indented block underneath. When the block ends — normally or because of an error — Python closes the file for you.\n\nThis is the recommended way to work with files in Python. Most code you see in real projects uses `with`.",
+    "useWhen": [
+      "When you open any file — this is the standard, safe way to do it.",
+      "When an error might happen while the file is open and you still want it closed.",
+      "When you want shorter code without separate `close()` calls.",
+      "When you need to read from one file and write to another at the same time."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "with open(\"file.txt\", \"mode\", encoding=\"utf-8\") as f:\n    # use f here (indented)\n    ...\n# the file is closed automatically here",
+      "note": "`f` is just a variable name for the file object — you can call it anything. The file stays open only for the indented block."
+    },
+    "examples": [
+      {
+        "text": "Write to a file with `with`",
+        "code": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Lesson 1: variables\\n\")"
+      },
+      {
+        "text": "Read a file line by line with `with`",
+        "code": "with open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(line.strip())   # Lesson 1: variables"
+      },
+      {
+        "text": "Open two files in one `with`",
+        "code": "with open(\"notes.txt\", encoding=\"utf-8\") as src, open(\"copy.txt\", \"w\", encoding=\"utf-8\") as dst:\n    dst.write(src.read())"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "with open(\"diary.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Monday: learned loops\\n\")\n    f.write(\"Tuesday: learned functions\\n\")\n    print(\"Inside the block, closed?\", f.closed)\n\nprint(\"After the block, closed?\", f.closed)\n\nwith open(\"diary.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"Wednesday: learned files\\n\")\n\nwith open(\"diary.txt\", encoding=\"utf-8\") as f:\n    for number, line in enumerate(f, start=1):\n        print(number, line.strip())",
+      "output": "Inside the block, closed? False\nAfter the block, closed? True\n1 Monday: learned loops\n2 Tuesday: learned functions\n3 Wednesday: learned files",
+      "note": "No `close()` anywhere — each `with` block closes its file as soon as the indented code finishes."
+    },
+    "notes": [
+      "The file is closed even if an error happens inside the `with` block.",
+      "The variable `f` still exists after the block, but the file is closed. Reading from it gives `ValueError: I/O operation on closed file`.",
+      "Keep all the code that uses the file inside the indented block.",
+      "`with` also works with other things that need cleaning up, not only files — they are called context managers."
+    ],
+    "summary": [
+      "`with open(...) as f:` opens a file for the indented block only.",
+      "The file is closed automatically when the block ends, even after an error.",
+      "It replaces manual `close()` calls and is the preferred way to handle files.",
+      "One `with` can open several files, separated by commas."
+    ],
+    "tryIt": [
+      {
+        "task": "Add another pet to the file and run it again",
+        "lang": "Python",
+        "code": "with open(\"pets.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"cat\\n\")\n    f.write(\"dog\\n\")\n    f.write(\"parrot\\n\")\n\nwith open(\"pets.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(\"I have a\", line.strip())"
+      },
+      {
+        "task": "Add Thu and Fri to the list and see the count go up",
+        "lang": "Python",
+        "code": "days = [\"Mon\", \"Tue\", \"Wed\"]\n\nwith open(\"attendance.txt\", \"w\", encoding=\"utf-8\") as f:\n    for day in days:\n        f.write(day + \": present\\n\")\n\nwith open(\"attendance.txt\", encoding=\"utf-8\") as f:\n    lines = f.readlines()\n\nprint(len(lines), \"days recorded\")\nprint(\"File closed?\", f.closed)"
+      }
+    ]
+  },
+  "try and except": {
+    "intro": "Sometimes a line of code fails while the program is running — a user types letters where a number was expected, or a file is missing. Python calls this an exception. If nothing handles it, the program stops and prints an error message called a traceback.\n\nA `try` and `except` block lets you handle the problem instead of crashing. You put the risky code inside `try:`. If an error happens, Python jumps straight to the `except:` block and runs that code instead.\n\nIf no error happens, the `except` block is skipped completely and the program carries on as normal.",
+    "useWhen": [
+      "When converting user input or text to a number that might not be valid.",
+      "When opening a file that might not exist.",
+      "When dividing by a value that could be zero.",
+      "When you want the program to show a friendly message instead of crashing."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "try:\n    # code that might cause an error\n    risky_statement\nexcept ErrorType:\n    # runs only if that error happened in the try block\n    what_to_do_instead",
+      "note": "As soon as an error happens in the `try` block, the rest of that block is skipped and Python jumps to `except`. After the `except` block, the program continues normally."
+    },
+    "examples": [
+      {
+        "text": "Handle text that is not a number",
+        "code": "try:\n    age = int(\"twenty\")\nexcept ValueError:\n    print(\"That is not a number\")   # this line runs"
+      },
+      {
+        "text": "Handle division by zero",
+        "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"You cannot divide by zero\")"
+      },
+      {
+        "text": "When there is no error, `except` is skipped",
+        "code": "try:\n    print(int(\"42\") + 1)   # 43\nexcept ValueError:\n    print(\"Bad number\")     # not printed"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "entries = [\"10\", \"25\", \"abc\", \"7\", \"4.5\"]\ntotal = 0\n\nfor entry in entries:\n    try:\n        number = int(entry)\n        total = total + number\n        print(\"Added\", number)\n    except ValueError:\n        print(\"Skipped\", repr(entry), \"- not a whole number\")\n\nprint(\"Total:\", total)\nprint(\"The program finished without crashing.\")",
+      "output": "Added 10\nAdded 25\nSkipped 'abc' - not a whole number\nAdded 7\nSkipped '4.5' - not a whole number\nTotal: 42\nThe program finished without crashing.",
+      "note": "`int(\"abc\")` and `int(\"4.5\")` raise `ValueError`. The `except` block prints a message, and the loop moves on to the next entry."
+    },
+    "notes": [
+      "Keep the `try` block small — only the lines that might actually fail.",
+      "A bare `except:` with no error name catches every error, including your own typos. It hides bugs, so name the error you expect.",
+      "If the error type does not match the `except`, the program still crashes with that error.",
+      "Read the last line of a traceback: it tells you the error type (such as `ValueError`) to put after `except`."
+    ],
+    "summary": [
+      "An exception is an error that happens while the program runs.",
+      "Put risky code in `try:` and the recovery code in `except ErrorType:`.",
+      "If an error happens, Python jumps to `except`; if not, `except` is skipped.",
+      "Handling exceptions keeps the program running instead of crashing."
+    ],
+    "tryIt": [
+      {
+        "task": "Add more numbers to the list, including another 0",
+        "lang": "Python",
+        "code": "numbers = [10, 5, 0, 2]\n\nfor n in numbers:\n    try:\n        print(\"100 /\", n, \"=\", 100 / n)\n    except ZeroDivisionError:\n        print(\"Cannot divide 100 by\", n)"
+      },
+      {
+        "task": "Change 5 to 1 and see which line prints now",
+        "lang": "Python",
+        "code": "colours = [\"red\", \"green\", \"blue\"]\n\ntry:\n    print(colours[5])\nexcept IndexError:\n    print(\"There is no item at position 5\")\n\nprint(\"The program keeps running\")"
+      }
+    ]
+  },
+  "Handling specific exceptions": {
+    "intro": "Different problems raise different kinds of exceptions. Bad text for `int()` raises `ValueError`, dividing by zero raises `ZeroDivisionError`, a missing dictionary key raises `KeyError`, and a missing file raises `FileNotFoundError`.\n\nYou can write several `except` blocks after one `try`, one for each kind of error, so each problem gets its own message or fix. You can also group several error types in one `except` using brackets.\n\nAdding `as e` gives you the error object itself, so you can print Python's own message describing what went wrong.",
+    "useWhen": [
+      "When the same block of code can fail in more than one way.",
+      "When each kind of error needs a different message or fix.",
+      "When you want to show the exact error message that Python produced.",
+      "When you want to catch expected errors but still see unexpected ones."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "try:\n    risky_code\nexcept ValueError:\n    handle_bad_value\nexcept ZeroDivisionError:\n    handle_zero\nexcept (KeyError, IndexError):\n    handle_missing_item\nexcept Exception as e:\n    print(\"Something else went wrong:\", e)",
+      "note": "Python checks the `except` blocks from top to bottom and runs only the first one that matches. Put specific errors first and the general `Exception` last."
+    },
+    "examples": [
+      {
+        "text": "Two `except` blocks for two different errors",
+        "code": "try:\n    x = int(\"5\")\n    print(100 / (x - 5))\nexcept ValueError:\n    print(\"Not a number\")\nexcept ZeroDivisionError:\n    print(\"Division by zero\")   # this one runs"
+      },
+      {
+        "text": "Catch two error types in one `except`",
+        "code": "data = {\"a\": 1}\ntry:\n    print(data[\"b\"])\nexcept (KeyError, IndexError):\n    print(\"Item not found\")"
+      },
+      {
+        "text": "Print Python's own error message with `as e`",
+        "code": "try:\n    int(\"hello\")\nexcept ValueError as e:\n    print(\"Error:\", e)\n# Error: invalid literal for int() with base 10: 'hello'"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "def safe_divide(a, b):\n    try:\n        result = int(a) / int(b)\n        print(a, \"/\", b, \"=\", result)\n    except ValueError as e:\n        print(\"Value error:\", e)\n    except ZeroDivisionError:\n        print(\"Error: cannot divide\", a, \"by zero\")\n    except TypeError:\n        print(\"Error: values must be text or numbers, not\", type(b).__name__)\n\nsafe_divide(\"20\", \"4\")\nsafe_divide(\"20\", \"0\")\nsafe_divide(\"20\", \"four\")\nsafe_divide(\"20\", None)",
+      "output": "20 / 4 = 5.0\nError: cannot divide 20 by zero\nValue error: invalid literal for int() with base 10: 'four'\nError: values must be text or numbers, not NoneType",
+      "note": "Each bad call fails in a different way, and a different `except` block handles it. `as e` lets us print Python's own message for the `ValueError`, and `int(None)` raises `TypeError`."
+    },
+    "notes": [
+      "Common exceptions: `ValueError`, `TypeError`, `ZeroDivisionError`, `KeyError`, `IndexError`, `FileNotFoundError` and `NameError`.",
+      "Only the first matching `except` runs. If `except Exception` is placed first, the specific blocks below it will never be reached.",
+      "`except Exception` catches almost every error. Use it as a last safety net, not as your only handler.",
+      "Do not catch errors you cannot do anything useful about — let them show so you can fix the bug."
+    ],
+    "summary": [
+      "Different problems raise different exception types.",
+      "Use several `except` blocks to handle each type differently.",
+      "Group types with `except (TypeA, TypeB):`.",
+      "`except SomeError as e:` gives you the error message to print."
+    ],
+    "tryIt": [
+      {
+        "task": "Call get_mark() with other positions and see which except block runs",
+        "lang": "Python",
+        "code": "def get_mark(marks, position):\n    try:\n        return int(marks[position])\n    except IndexError:\n        return \"no mark at that position\"\n    except ValueError:\n        return \"that mark is not a number\"\n\nmarks = [\"78\", \"abc\", \"91\"]\nprint(get_mark(marks, 0))\nprint(get_mark(marks, 1))\nprint(get_mark(marks, 7))"
+      },
+      {
+        "task": "Add your own text to the list and see which message you get",
+        "lang": "Python",
+        "code": "items = [\"12\", \"zero\", \"0\"]\n\nfor text in items:\n    try:\n        print(60 / int(text))\n    except ValueError as e:\n        print(\"ValueError:\", e)\n    except ZeroDivisionError as e:\n        print(\"ZeroDivisionError:\", e)"
+      }
+    ]
+  },
+  "else and finally": {
+    "intro": "A `try` statement can have two more optional parts after its `except` blocks: `else` and `finally`.\n\nThe `else` block runs only if the `try` block finished with no error. It is the place for code that should happen only when everything worked, keeping the `try` block short.\n\nThe `finally` block runs every time — whether there was an error or not, and even if the code uses `return`. It is used for clean-up work, such as closing a file or printing a \"done\" message.",
+    "useWhen": [
+      "When some code should run only if the risky part succeeded.",
+      "When clean-up must happen no matter what, such as closing a file or a connection.",
+      "When you want to keep the `try` block limited to the one line that might fail.",
+      "When you want a message or log entry at the end of every attempt."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "try:\n    risky_code\nexcept SomeError:\n    runs_if_that_error_happened\nelse:\n    runs_only_if_there_was_no_error\nfinally:\n    always_runs",
+      "note": "The order is always `try`, `except`, `else`, `finally`. `else` and `finally` are both optional."
+    },
+    "examples": [
+      {
+        "text": "`else` runs when there is no error",
+        "code": "try:\n    n = int(\"8\")\nexcept ValueError:\n    print(\"Bad number\")\nelse:\n    print(\"Square is\", n * n)   # Square is 64"
+      },
+      {
+        "text": "`finally` runs even after an error",
+        "code": "try:\n    print(5 / 0)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")\nfinally:\n    print(\"Calculation finished\")"
+      },
+      {
+        "text": "`finally` runs even when the function returns",
+        "code": "def test():\n    try:\n        return \"from try\"\n    finally:\n        print(\"finally still runs\")\n\nprint(test())   # finally still runs, then: from try"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "def check_age(text):\n    print(\"Checking\", repr(text))\n    try:\n        age = int(text)\n    except ValueError:\n        print(\"  Error: not a number\")\n    else:\n        if age >= 18:\n            print(\"  Adult, age\", age)\n        else:\n            print(\"  Minor, age\", age)\n    finally:\n        print(\"  Done checking\")\n\ncheck_age(\"25\")\ncheck_age(\"abc\")\ncheck_age(\"15\")",
+      "output": "Checking '25'\n  Adult, age 25\n  Done checking\nChecking 'abc'\n  Error: not a number\n  Done checking\nChecking '15'\n  Minor, age 15\n  Done checking",
+      "note": "`else` runs for \"25\" and \"15\" because `int()` succeeded. For \"abc\" the `except` block runs instead. `finally` runs all three times."
+    },
+    "notes": [
+      "`else` runs only when the `try` block raised no error. If an error happened, `else` is skipped.",
+      "`finally` always runs — after success, after a handled error, and even after a `return` or an error that was not handled.",
+      "Code in `else` is not protected by the `except` blocks above it, so errors there are not caught.",
+      "You can use `try` with only `finally` and no `except`, when you need clean-up but do not want to handle the error."
+    ],
+    "summary": [
+      "`else` runs only if the `try` block succeeded.",
+      "`finally` always runs, error or not.",
+      "Use `else` for success-only code and `finally` for clean-up.",
+      "The order is `try`, `except`, `else`, `finally`."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the numbers in the list and see when else runs",
+        "lang": "Python",
+        "code": "results = []\n\nfor b in [4, 0, 5]:\n    try:\n        answer = 20 / b\n    except ZeroDivisionError:\n        print(\"Skipped\", b)\n    else:\n        results.append(answer)\n    finally:\n        print(\"Checked\", b)\nprint(\"Results:\", results)"
+      },
+      {
+        "task": "Change \"42\" to \"forty-two\" and see which blocks run",
+        "lang": "Python",
+        "code": "f = open(\"data.txt\", \"w\", encoding=\"utf-8\")\ntry:\n    f.write(\"Saved safely\")\n    number = int(\"42\")\nexcept ValueError:\n    print(\"Bad number\")\nelse:\n    print(\"Number is\", number)\nfinally:\n    f.close()\n    print(\"File closed?\", f.closed)"
+      }
+    ]
+  },
+  "Raising exceptions": {
+    "intro": "So far, exceptions have been raised by Python itself. You can also raise your own with the `raise` keyword, to signal that something is wrong in your program.\n\nFor example, a function that sets a person's age can refuse a negative number by writing `raise ValueError(\"Age cannot be negative\")`. The function stops at once and the error travels back to the code that called it.\n\nThe caller can then handle it with `try` and `except`, just like a built-in error. This is much clearer than quietly returning a strange value.",
+    "useWhen": [
+      "When a function receives a value it cannot work with, such as a negative age or an empty name.",
+      "When you want to stop a function immediately because something is wrong.",
+      "When you want the caller to decide how to handle the problem.",
+      "When you want a clear error message that explains exactly what went wrong."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "raise ErrorType(\"message describing the problem\")\n\n# example\nif amount < 0:\n    raise ValueError(\"amount must not be negative\")",
+      "note": "Choose the error type that fits the problem — `ValueError` for a bad value, `TypeError` for the wrong type — and write a message that explains it."
+    },
+    "examples": [
+      {
+        "text": "Raise an error for an invalid value",
+        "code": "def set_age(age):\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    return age\n\nset_age(-5)   # ValueError: Age cannot be negative"
+      },
+      {
+        "text": "Catch an error that your own function raised",
+        "code": "try:\n    set_age(-5)\nexcept ValueError as e:\n    print(\"Problem:\", e)   # Problem: Age cannot be negative"
+      },
+      {
+        "text": "Raise a `TypeError` for the wrong kind of value",
+        "code": "def greet(name):\n    if not isinstance(name, str):\n        raise TypeError(\"name must be a string\")\n    print(\"Hello,\", name)"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "def withdraw(balance, amount):\n    if amount <= 0:\n        raise ValueError(\"Amount must be more than zero\")\n    if amount > balance:\n        raise ValueError(\"Not enough money: balance is \" + str(balance))\n    return balance - amount\n\nbalance = 500\nfor amount in [200, -50, 1000, 100]:\n    try:\n        balance = withdraw(balance, amount)\n        print(\"Withdrew\", amount, \"- new balance\", balance)\n    except ValueError as e:\n        print(\"Could not withdraw\", amount, \"-\", e)\n\nprint(\"Final balance:\", balance)",
+      "output": "Withdrew 200 - new balance 300\nCould not withdraw -50 - Amount must be more than zero\nCould not withdraw 1000 - Not enough money: balance is 300\nWithdrew 100 - new balance 200\nFinal balance: 200",
+      "note": "`withdraw()` raises a `ValueError` with a clear message for bad amounts. The loop catches it, prints the message and carries on."
+    },
+    "notes": [
+      "`raise` stops the function straight away — no lines after it in that function run.",
+      "If nobody catches the raised error, the program stops and shows your message in the traceback.",
+      "Inside an `except` block, a bare `raise` re-raises the same error after you have, for example, printed a note.",
+      "You can create your own error type: `class InsufficientFundsError(Exception): pass`, then `raise InsufficientFundsError(\"...\")`."
+    ],
+    "summary": [
+      "`raise ErrorType(\"message\")` creates and throws your own exception.",
+      "Use it when a function gets input it cannot handle.",
+      "The caller handles it with `try` and `except` like any other error.",
+      "Pick a fitting error type and write a clear message."
+    ],
+    "tryIt": [
+      {
+        "task": "Add more names to the list, some short and some long",
+        "lang": "Python",
+        "code": "def make_username(name):\n    if len(name) < 3:\n        raise ValueError(\"Username must have at least 3 letters\")\n    return name.lower()\n\nfor name in [\"Kavin\", \"Al\"]:\n    try:\n        print(\"Created:\", make_username(name))\n    except ValueError as e:\n        print(\"Error:\", e)"
+      },
+      {
+        "task": "Swap the order of the two average() calls and see what prints",
+        "lang": "Python",
+        "code": "def average(marks):\n    if len(marks) == 0:\n        raise ValueError(\"Cannot average an empty list\")\n    return sum(marks) / len(marks)\n\ntry:\n    print(average([70, 80, 90]))\n    print(average([]))\nexcept ValueError as e:\n    print(\"Problem:\", e)"
+      }
+    ]
+  },
+  "Classes and objects": {
+    "intro": "A class is a blueprint for creating things. It describes what data the thing holds (attributes) and what it can do (methods). An object is one real thing built from that blueprint.\n\nFor example, a `Car` class can say that every car has a colour and can honk. `my_car` and `your_car` are two separate objects made from the same `Car` class — each with its own colour.\n\nYou have already used objects without knowing it: every string, list and dictionary in Python is an object made from a built-in class. Writing your own classes is called object-oriented programming.",
+    "useWhen": [
+      "When you have many things of the same kind, such as students, products or bank accounts.",
+      "When data and the actions on that data belong together.",
+      "When you want to model real-world things in your program.",
+      "When your program grows and you need a clearer way to organise it."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "class ClassName:\n    attribute = value           # shared by all objects\n\n    def method_name(self):      # a function that belongs to the class\n        ...\n\nobj = ClassName()               # create an object\nobj.method_name()               # call a method on it",
+      "note": "Class names use CapitalisedWords, such as `BankAccount`. Calling the class name with brackets creates a new object."
+    },
+    "examples": [
+      {
+        "text": "Define a simple class and create an object",
+        "code": "class Dog:\n    sound = \"Woof\"\n\npet = Dog()\nprint(pet.sound)   # Woof"
+      },
+      {
+        "text": "A class with a method",
+        "code": "class Bell:\n    def ring(self):\n        print(\"Ring ring!\")\n\nb = Bell()\nb.ring()   # Ring ring!"
+      },
+      {
+        "text": "Check what class an object belongs to",
+        "code": "print(type(\"hello\"))            # <class 'str'>\nprint(isinstance([1, 2], list)) # True"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "class Car:\n    wheels = 4\n\n    def honk(self):\n        print(\"Beep beep!\")\n\n    def describe(self):\n        print(\"A\", self.colour, \"car with\", self.wheels, \"wheels\")\n\nmy_car = Car()\nyour_car = Car()\n\nmy_car.colour = \"red\"\nyour_car.colour = \"blue\"\n\nmy_car.honk()\nmy_car.describe()\nyour_car.describe()\n\nprint(type(my_car))\nprint(isinstance(your_car, Car))\nprint(my_car is your_car)",
+      "output": "Beep beep!\nA red car with 4 wheels\nA blue car with 4 wheels\n<class '__main__.Car'>\nTrue\nFalse",
+      "note": "`my_car` and `your_car` are two separate objects from one class. They share `wheels`, but each has its own `colour`. (The next lesson shows a better way to set `colour` using `__init__`.)"
+    },
+    "notes": [
+      "A class is the design; an object (also called an instance) is a real thing made from it. One class can make many objects.",
+      "Every method needs `self` as its first parameter. Python fills it in automatically with the object the method is called on.",
+      "Forgetting the brackets — `my_car = Car` — gives you the class itself, not a new object.",
+      "Changing an attribute on one object does not change the other objects."
+    ],
+    "summary": [
+      "A class is a blueprint; an object is one thing built from it.",
+      "Attributes store an object's data, and methods are functions that belong to it.",
+      "Create an object by calling the class: `obj = ClassName()`.",
+      "Every value in Python, even a number or a string, is an object."
+    ],
+    "tryIt": [
+      {
+        "task": "Add a blink() method and call it on desk_lamp",
+        "lang": "Python",
+        "code": "class Lamp:\n    def switch_on(self):\n        print(\"The lamp is on\")\n\n    def switch_off(self):\n        print(\"The lamp is off\")\n\ndesk_lamp = Lamp()\ndesk_lamp.switch_on()\ndesk_lamp.switch_off()"
+      },
+      {
+        "task": "Give tom his own sound too and print both cats again",
+        "lang": "Python",
+        "code": "class Cat:\n    legs = 4\n    sound = \"Meow\"\n\ntom = Cat()\nkitty = Cat()\nprint(tom.sound, kitty.sound, tom.legs)\n\nkitty.sound = \"Purr\"\nprint(tom.sound, kitty.sound)\nprint(tom is kitty)"
+      }
+    ]
+  },
+  "The __init__ method": {
+    "intro": "`__init__` is a special method that Python runs automatically every time you create a new object. Its job is to set up the object, usually by giving it its starting attributes.\n\nWhen you write `Student(\"Asha\", 17)`, Python creates an empty object and then calls `__init__` with `self` set to that new object, `name` set to `\"Asha\"` and `age` set to `17`. Inside, lines like `self.name = name` store the values on the object.\n\nThe name has two underscores before and after `init`. Methods like this are called \"dunder\" (double underscore) methods.",
+    "useWhen": [
+      "When every object of a class must start with certain values, such as a name and an age.",
+      "When you want to pass information in at the moment you create an object.",
+      "When some attributes need a starting value, such as a balance of 0.",
+      "When you want to avoid setting attributes one by one after creating an object."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "class ClassName:\n    def __init__(self, param1, param2):\n        self.attribute1 = param1\n        self.attribute2 = param2\n\nobj = ClassName(value1, value2)   # __init__ runs automatically",
+      "note": "You never call `__init__` yourself. The values you put in the brackets when creating the object are passed to it, after `self`."
+    },
+    "examples": [
+      {
+        "text": "Set attributes when the object is created",
+        "code": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\ns = Student(\"Asha\", 17)\nprint(s.name, s.age)   # Asha 17"
+      },
+      {
+        "text": "Give a parameter a default value",
+        "code": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\na = Account(\"Ravi\")\nprint(a.balance)   # 0"
+      },
+      {
+        "text": "`__init__` runs on every new object",
+        "code": "class Ticket:\n    def __init__(self):\n        print(\"New ticket created\")\n\nt1 = Ticket()   # New ticket created\nt2 = Ticket()   # New ticket created"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "class Book:\n    def __init__(self, title, author, pages=100):\n        self.title = title\n        self.author = author\n        self.pages = pages\n        self.is_borrowed = False      # every book starts on the shelf\n        print(\"Added:\", title)\n\nb1 = Book(\"Wings of Fire\", \"A. P. J. Abdul Kalam\", 180)\nb2 = Book(\"My First Python Book\", \"Kavya\")\n\nprint(b1.title, \"by\", b1.author, \"-\", b1.pages, \"pages\")\nprint(b2.title, \"by\", b2.author, \"-\", b2.pages, \"pages\")\n\nb1.is_borrowed = True\nprint(\"Borrowed?\", b1.is_borrowed, b2.is_borrowed)",
+      "output": "Added: Wings of Fire\nAdded: My First Python Book\nWings of Fire by A. P. J. Abdul Kalam - 180 pages\nMy First Python Book by Kavya - 100 pages\nBorrowed? True False",
+      "note": "`__init__` runs once for each `Book(...)` call. `b2` uses the default `pages=100`, and both books start with `is_borrowed = False`."
+    },
+    "notes": [
+      "Spell it exactly `__init__` — two underscores on each side. `_init_` or `__int__` will not run automatically.",
+      "`self` must be the first parameter. Forgetting it gives a `TypeError` when you create the object.",
+      "If you leave out a required argument, such as `Student(\"Asha\")`, Python raises `TypeError: missing 1 required positional argument`.",
+      "`__init__` must not return a value. Its only job is to set up `self`."
+    ],
+    "summary": [
+      "`__init__` runs automatically whenever a new object is created.",
+      "It is used to give each object its starting attributes.",
+      "Values passed to the class, like `Book(\"Title\", \"Author\")`, go to `__init__` after `self`.",
+      "Parameters can have default values, just like normal functions."
+    ],
+    "tryIt": [
+      {
+        "task": "Create a third pizza with your own size and topping",
+        "lang": "Python",
+        "code": "class Pizza:\n    def __init__(self, size, topping):\n        self.size = size\n        self.topping = topping\n\norder1 = Pizza(\"large\", \"paneer\")\norder2 = Pizza(\"small\", \"corn\")\nprint(order1.size, order1.topping)\nprint(order2.size, order2.topping)"
+      },
+      {
+        "task": "Change the battery values and see when needs_charge becomes True",
+        "lang": "Python",
+        "code": "class Robot:\n    def __init__(self, name, battery=100):\n        self.name = name\n        self.battery = battery\n        self.needs_charge = battery < 20\n        print(name, \"is ready, battery level:\", battery)\n\nr1 = Robot(\"Bolt\", 15)\nr2 = Robot(\"Zip\")\nprint(r1.name, \"needs charge?\", r1.needs_charge)\nprint(r2.name, \"needs charge?\", r2.needs_charge)"
+      }
+    ]
+  },
+  "Instance attributes and methods": {
+    "intro": "Instance attributes are the variables that belong to one particular object, such as `self.name` or `self.balance`. Each object has its own copy, so changing one object's balance does not touch another's.\n\nInstance methods are functions defined inside the class that work on one object. Their first parameter is `self`, which is the object the method was called on. Through `self`, a method can read and change that object's attributes.\n\nWhen you call `acc.deposit(100)`, Python turns it into `Account.deposit(acc, 100)` — so `self` becomes `acc` automatically.",
+    "useWhen": [
+      "When each object needs to remember its own data, such as its own name and balance.",
+      "When an action should change an object's data, such as depositing money.",
+      "When you want an object to describe itself or calculate something from its own data.",
+      "When you want to keep the rules for changing data in one place, inside the class."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "class ClassName:\n    def __init__(self, value):\n        self.attribute = value          # instance attribute\n\n    def method_name(self, extra):       # instance method\n        self.attribute = self.attribute + extra\n        return self.attribute\n\nobj = ClassName(10)\nobj.method_name(5)                      # self is obj\nprint(obj.attribute)                    # 15",
+      "note": "Inside the class, always reach attributes through `self.` — writing just `attribute` would make a separate local variable."
+    },
+    "examples": [
+      {
+        "text": "Each object has its own attributes",
+        "code": "class Player:\n    def __init__(self, name):\n        self.name = name\n        self.score = 0\n\np1 = Player(\"Asha\")\np2 = Player(\"Bala\")\np1.score = 10\nprint(p1.score, p2.score)   # 10 0"
+      },
+      {
+        "text": "A method that changes an attribute",
+        "code": "class Counter:\n    def __init__(self):\n        self.count = 0\n    def add(self):\n        self.count = self.count + 1\n\nc = Counter()\nc.add()\nc.add()\nprint(c.count)   # 2"
+      },
+      {
+        "text": "A method that returns a value from attributes",
+        "code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    def area(self):\n        return self.width * self.height\n\nprint(Rectangle(4, 5).area())   # 20"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance = self.balance + amount\n        print(self.owner, \"deposited\", amount)\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            print(self.owner, \"cannot withdraw\", amount)\n        else:\n            self.balance = self.balance - amount\n            print(self.owner, \"withdrew\", amount)\n\n    def show(self):\n        print(self.owner + \"'s balance:\", self.balance)\n\npriya = BankAccount(\"Priya\", 1000)\narjun = BankAccount(\"Arjun\")\n\npriya.deposit(500)\narjun.deposit(200)\npriya.withdraw(300)\narjun.withdraw(1000)\n\npriya.show()\narjun.show()",
+      "output": "Priya deposited 500\nArjun deposited 200\nPriya withdrew 300\nArjun cannot withdraw 1000\nPriya's balance: 1200\nArjun's balance: 200",
+      "note": "Both accounts use the same methods, but `self` points to a different object each time, so their balances stay separate."
+    },
+    "notes": [
+      "Forgetting `self` in a method definition, like `def show():`, gives `TypeError: show() takes 0 positional arguments but 1 was given`.",
+      "Inside a method, writing `balance = 0` instead of `self.balance = 0` creates a local variable and does not change the object.",
+      "Call a method with brackets: `acc.show()`. Writing `acc.show` without brackets does not run it.",
+      "Adding a `__str__(self)` method that returns a string lets `print(obj)` show something readable."
+    ],
+    "summary": [
+      "Instance attributes (`self.name`) hold data for one object.",
+      "Instance methods are functions in the class that take `self` first.",
+      "`obj.method()` passes `obj` as `self` automatically.",
+      "Each object keeps its own attribute values."
+    ],
+    "tryIt": [
+      {
+        "task": "Change the amounts you fill and see when the bottle is full",
+        "lang": "Python",
+        "code": "class Bottle:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.water = 0\n\n    def fill(self, amount):\n        self.water = min(self.water + amount, self.capacity)\n\nb = Bottle(500)\nb.fill(300)\nb.fill(400)\nprint(b.water, \"of\", b.capacity, \"ml\")"
+      },
+      {
+        "task": "Add a method that returns the highest mark and call it",
+        "lang": "Python",
+        "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n        self.marks = []\n\n    def add_mark(self, mark):\n        self.marks.append(mark)\n\ns = Student(\"Nila\")\ns.add_mark(80)\ns.add_mark(95)\nprint(s.name, s.marks)"
+      }
+    ]
+  },
+  "Inheritance": {
+    "intro": "Inheritance lets you create a new class based on an existing one. The new class (the child, or subclass) gets all the attributes and methods of the existing class (the parent, or superclass) for free.\n\nThe child class can add new methods of its own, and it can override a parent method — write a method with the same name to make it behave differently. To still use the parent's version inside the child, call `super()`.\n\nFor example, `Dog` and `Cat` can both inherit from `Animal`. They share the common code in `Animal`, but each makes its own sound.",
+    "useWhen": [
+      "When several classes share a lot of the same code, such as different kinds of animals or employees.",
+      "When you want a special version of an existing class without changing the original.",
+      "When an \"is a\" relationship exists — a dog is an animal, a savings account is a bank account.",
+      "When you want to avoid copying the same methods into many classes."
+    ],
+    "syntax": {
+      "lang": "Python",
+      "code": "class Parent:\n    def __init__(self, name):\n        self.name = name\n\n    def method(self):\n        ...\n\nclass Child(Parent):                 # Child inherits from Parent\n    def __init__(self, name, extra):\n        super().__init__(name)       # run the parent's __init__\n        self.extra = extra\n\n    def method(self):                # override the parent's method\n        ...",
+      "note": "Put the parent class name in brackets after the child's name. `super()` gives you access to the parent's methods."
+    },
+    "examples": [
+      {
+        "text": "A child class gets the parent's methods",
+        "code": "class Animal:\n    def breathe(self):\n        print(\"Breathing\")\n\nclass Fish(Animal):\n    pass\n\nFish().breathe()   # Breathing"
+      },
+      {
+        "text": "Override a method in the child class",
+        "code": "class Animal:\n    def speak(self):\n        print(\"...\")\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Woof!\")\n\nDog().speak()   # Woof!"
+      },
+      {
+        "text": "Use `super()` to extend the parent's `__init__`",
+        "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, grade):\n        super().__init__(name)\n        self.grade = grade\n\ns = Student(\"Asha\", 11)\nprint(s.name, s.grade)   # Asha 11"
+      }
+    ],
+    "sample": {
+      "lang": "Python",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"makes a sound\"\n\n    def introduce(self):\n        print(self.name, self.speak())\n\nclass Dog(Animal):\n    def speak(self):\n        return \"says Woof!\"\n\nclass Cat(Animal):\n    def __init__(self, name, indoor):\n        super().__init__(name)\n        self.indoor = indoor\n\n    def speak(self):\n        return \"says Meow!\"\n\nanimals = [Animal(\"Generic\"), Dog(\"Tommy\"), Cat(\"Kitty\", True)]\nfor a in animals:\n    a.introduce()\n\nkitty = animals[2]\nprint(\"Kitty stays indoors?\", kitty.indoor)\nprint(isinstance(kitty, Cat), isinstance(kitty, Animal), isinstance(kitty, Dog))",
+      "output": "Generic makes a sound\nTommy says Woof!\nKitty says Meow!\nKitty stays indoors? True\nTrue True False",
+      "note": "`introduce()` is written only once, in `Animal`, but each object uses its own version of `speak()`. `Cat` uses `super().__init__()` to set `name` before adding `indoor`."
+    },
+    "notes": [
+      "If a child defines its own `__init__`, the parent's `__init__` does not run unless you call `super().__init__(...)`.",
+      "Python looks for a method in the child class first, then in the parent. That is why overriding works.",
+      "A child object is also an instance of its parent: `isinstance(dog, Animal)` is `True`.",
+      "Every class you write automatically inherits from Python's built-in `object` class.",
+      "Use inheritance only for real \"is a\" relationships. Do not inherit just to borrow one method."
+    ],
+    "summary": [
+      "Inheritance lets a child class reuse the code of a parent class.",
+      "Write `class Child(Parent):` to inherit.",
+      "A child can add new methods and override existing ones.",
+      "`super()` calls the parent's version of a method, often `__init__`."
+    ],
+    "tryIt": [
+      {
+        "task": "Add a Bike class that also inherits from Vehicle and call move() on it",
+        "lang": "Python",
+        "code": "class Vehicle:\n    def move(self):\n        print(\"Moving on the road\")\n\nclass Bus(Vehicle):\n    def ring_bell(self):\n        print(\"Ding ding!\")\n\nb = Bus()\nb.move()\nb.ring_bell()"
+      },
+      {
+        "task": "Delete the greet method from LoudGreeter and see what prints",
+        "lang": "Python",
+        "code": "class Greeter:\n    def greet(self, name):\n        return \"Hello, \" + name\n\nclass LoudGreeter(Greeter):\n    def greet(self, name):\n        return super().greet(name).upper() + \"!\"\n\nprint(Greeter().greet(\"Asha\"))\nprint(LoudGreeter().greet(\"Asha\"))"
+      }
+    ]
+  }
+}

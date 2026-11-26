@@ -1,0 +1,71 @@
+/* Settings → Roles & access: one row of search + filters, then every role in a table straight on the page. */
+.page { --ease-out: cubic-bezier(.2, .7, .2, 1); display: flex; min-height: 100%; flex-direction: column; background: white; }
+.content { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 18px 24px 24px; }
+
+/* ── Search, filters, New role — one row; the filters stretch to share it ── */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; animation: rise .4s var(--ease-out) both; }
+.toolbar > .search { width: auto; min-width: 240px; flex: 1.6 1 0; }
+.toolbar > .filter { width: auto; min-width: max-content; flex: 1 1 0; }
+.newRole { flex-shrink: 0; height: 30px; margin-left: 4px; padding-inline: 12px; border-radius: 8px; }
+
+/* ── Table ── */
+.tableScroll { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--color-card) transparent; animation: rise .45s var(--ease-out) .08s both; }
+.table { width: 100%; min-width: 900px; border: 1px solid var(--color-card); border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 12.5px; }
+.colIndex { width: 50px; }
+/* The role takes what the fixed columns leave. */
+.colScope { width: 138px; }
+.colModules { width: 128px; }
+.colPerms { width: 116px; }
+.colPeople { width: 84px; }
+.colChanged { width: 124px; }
+.colActions { width: 48px; }
+.table th {
+  height: 40px; padding: 4px 12px; border-bottom: 1px solid var(--color-card); background: var(--color-subtle);
+  color: var(--color-group); font-size: 11.5px; font-weight: 500; white-space: nowrap; vertical-align: middle;
+}
+.table td { height: 56px; padding: 8px 12px; border-bottom: 1px solid var(--color-line); color: var(--color-ink-2); vertical-align: middle; }
+.table .index { padding-right: 4px; color: var(--color-ink-4); font-size: 12px; font-variant-numeric: tabular-nums; }
+.table th.index { color: var(--color-group); font-size: 11.5px; }
+.table .num { padding-right: 14px; padding-left: 8px; text-align: right; }
+.headPair { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.25; }
+.headPair small { padding-left: 1px; color: var(--color-ink-4); font-size: 10.5px; font-weight: 400; }
+.table .actionsHead, .table .actionsCell { padding: 0 6px; text-align: center; }
+
+.row { cursor: pointer; animation: rowIn .4s var(--ease-out) both; }
+.row td { transition: background .15s; }
+.row td:first-child { box-shadow: inset 0 0 0 transparent; transition: background .15s, box-shadow .2s var(--ease-out); }
+.row:hover td, .row:focus-within td { background: var(--color-hover); }
+.row:hover td:first-child, .row:focus-within td:first-child { box-shadow: inset 2px 0 0 var(--color-accent); }
+.rowWaiting .roleName { color: var(--color-ink-3); }
+
+.roleCell, .stack { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.roleName { width: fit-content; max-width: 100%; overflow: hidden; color: var(--color-ink); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.roleName:hover { text-decoration: underline; text-decoration-color: var(--color-ink-5); text-underline-offset: 3px; }
+.main { overflow: hidden; color: var(--color-ink); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.sub { overflow: hidden; color: var(--color-ink-3); font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
+.none { color: var(--color-ink-5); font-size: 12px; }
+.of { color: var(--color-ink-4); font-weight: 400; }
+
+
+.glyphs { display: inline-flex; align-items: center; gap: 3px; }
+.more { margin-left: 2px; color: var(--color-ink-4); font-size: 11px; font-weight: 500; }
+.meter { display: block; width: 84px; height: 4px; overflow: hidden; border-radius: 999px; background: var(--color-line-soft); }
+.meter span { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); transition: width .5s var(--ease-out); }
+
+.people { display: inline-flex; min-width: 26px; height: 22px; align-items: center; justify-content: center; padding: 0 6px; border-radius: 6px; color: var(--color-link); font-weight: 600; font-variant-numeric: tabular-nums; }
+.people:hover { background: var(--color-wash); text-decoration: underline; text-underline-offset: 3px; }
+.zero { color: var(--color-ink-5); font-weight: 400; }
+
+.empty { padding: 48px 0; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px; color: var(--color-ink-3); font-size: 11.5px; }
+.footer strong { color: var(--color-ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.footerHint { display: inline-flex; align-items: center; gap: 6px; color: var(--color-ink-4); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes rowIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .content { padding: 14px 12px 20px; }
+  .toolbar > .search { flex-basis: 100%; }
+  .footerHint { display: none; }
+}

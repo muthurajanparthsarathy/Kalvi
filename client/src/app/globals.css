@@ -1,0 +1,397 @@
+@import 'tailwindcss';
+
+/* ─────────────── Inset design system v2 → Tailwind tokens ─────────────── */
+@theme {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+
+  /* Surfaces */
+  --color-shell: #f2f1ee;
+  --color-sheet: #ffffff;
+  --color-subtle: #fafaf8;
+  --color-hover: #f7f6f4;
+  --color-wash: #f6f5f3;
+  --color-navhover: #e9e8e4;
+  --color-field: #fbfaf8;
+
+  /* Lines */
+  --color-hairline: #eae9e5;
+  --color-line: #efeeea;
+  --color-line-soft: #f4f3f0;
+  --color-card: #e4e2dd;
+  --color-control: #e2e0db;
+  --color-control-hover: #d3d1cb;
+  --color-check: #c4c2bd;
+
+  /* Ink */
+  --color-ink: #17181b;
+  --color-ink-2: #45484f;
+  --color-ink-3: #6b6f76;
+  --color-ink-4: #8a8e95;
+  --color-ink-5: #a3a6ac;
+  --color-ink-6: #b5b3ae;
+  --color-group: #7a7e85;
+  --color-ink-hover: #2a2b30;
+
+  /* Accent — teal only for selection, focus and data */
+  --color-accent: #1d5d52;
+  --color-link: #2563eb;
+  --color-accent-ink: #154a41;
+  --color-accent-wash: #e8f1ee;
+  --color-accent-soft: #dce7e3;
+  --color-accent-row: #f1f6f4;
+  --color-accent-sel: #f7f9f8;
+
+  /* Platform (dark shell) */
+  --color-platform: #141518;
+  --color-platform-2: #1b1c20;
+  --color-platform-hover: #1f2024;
+  --color-platform-on: #26272c;
+  --color-platform-line: #2a2b30;
+  --color-platform-line-2: #34353b;
+  --color-platform-text: #a9adb6;
+  --color-platform-muted: #7c808a;
+  --color-platform-group: #6f737b;
+  --color-platform-env: #8fd3be;
+
+  /* Status */
+  --color-ok: #2f7a4d;
+  --color-warn: #b26b00;
+  --color-warn-ink: #8a5200;
+  --color-warn-wash: #fbf1e1;
+  --color-warn-text: #6e4100;
+  /* Hall booking: an ask to move someone's booking (the module's violet). */
+  --color-ask: #5b3f8c;
+  --color-ask-wash: #f3eefa;
+  --color-ask-line: #cdbde6;
+  --color-danger: #b42318;
+  --color-danger-wash: #fdf0ee;
+  --color-neutral: #a3a6ac;
+
+  /* Module identity hues */
+  --color-m-placement: #b5602a;
+  --color-m-lms: #4a58b8;
+  --color-m-leave: #2c7a8a;
+  --color-m-events: #a0436f;
+  --color-m-hall: #7a5bb0;
+  --color-m-hostel: #5d7a2e;
+
+  /* Type scale (px) — names are the pixel size ×10 where fractional */
+  --text-10: 10px;
+  --text-105: 10.5px;
+  --text-11: 11px;
+  --text-115: 11.5px;
+  --text-12: 12px;
+  --text-125: 12.5px;
+  --text-13: 13px;
+  --text-135: 13.5px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-22: 22px;
+  --text-24: 24px;
+  --text-28: 28px;
+
+  --radius-4: 4px;
+  --radius-5: 5px;
+  --radius-6: 6px;
+  --radius-7: 7px;
+  --radius-8: 8px;
+  --radius-9: 9px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+
+  --shadow-focus: 0 0 0 3px rgba(29, 93, 82, 0.22);
+  --shadow-focus-soft: 0 0 0 3px rgba(29, 93, 82, 0.16);
+  --shadow-pop: 0 24px 80px rgba(23, 24, 27, 0.32), 0 0 0 1px rgba(23, 24, 27, 0.06);
+  --shadow-drawer: -16px 0 48px rgba(23, 24, 27, 0.18);
+  --shadow-toast: 0 8px 24px rgba(23, 24, 27, 0.18);
+  --shadow-bulk: 0 12px 32px rgba(23, 24, 27, 0.24);
+  --shadow-sheet: 0 1px 2px rgba(23, 24, 27, 0.03);
+  --shadow-seg: 0 1px 2px rgba(23, 24, 27, 0.1);
+
+  --animate-pop: pop 0.16s ease-out;
+  --animate-slide: slide 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-slide-left: slide-left 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-up: up 0.2s ease-out;
+  --animate-fade: fade 0.3s ease-out;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  --animate-backdrop: backdrop 0.2s ease-out;
+  --animate-modal: modal 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @keyframes backdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modal {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes slide-left {
+    from { transform: translateX(-24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: 0 0; }
+  }
+
+  /* Auth / marketing surfaces */
+  --animate-drift-a: drift-a 22s ease-in-out infinite alternate;
+  --animate-drift-b: drift-b 26s ease-in-out infinite alternate;
+  --animate-drift-c: drift-c 30s ease-in-out infinite alternate;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-grow: grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shake: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-toast-in: toast-in 7s ease-in-out infinite;
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes drift-a {
+    from { transform: translate(-10%, -8%) scale(1); }
+    to { transform: translate(12%, 10%) scale(1.15); }
+  }
+  @keyframes drift-b {
+    from { transform: translate(10%, 6%) scale(1.1); }
+    to { transform: translate(-12%, -10%) scale(0.95); }
+  }
+  @keyframes drift-c {
+    from { transform: translate(0, 12%) scale(0.9); }
+    to { transform: translate(-6%, -14%) scale(1.12); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast-in {
+    0%, 8% { opacity: 0; transform: translateY(14px) scale(0.98); }
+    14%, 78% { opacity: 1; transform: none; }
+    86%, 100% { opacity: 0; transform: translateY(-8px); }
+  }
+  @keyframes ping-soft {
+    0% { transform: scale(1); opacity: 0.7; }
+    80%, 100% { transform: scale(2.4); opacity: 0; }
+  }
+}
+
+/* ─────────────── Screen scale ─────────────── */
+/* The whole UI scales with the screen, so every page looks the same — compact — on any laptop: full size from 1680 px
+   wide, a step smaller on each smaller width (1536 · 1440 · 1366 · 1280 · below), full size again on tablets and
+   phones (they have their own layouts). Printing is always full size. A box as tall or wide as the window uses
+   var(--app-h) / var(--app-w) (or var(--vh) for a share of it) — never 100vh / 100vw, which come out short when the
+   page is scaled. In script, screen pixels → CSS pixels with pageZoom() (lib/zoom.ts). */
+:root {
+  --ui-zoom: 1;
+  --app-h: calc(100dvh / var(--ui-zoom));
+  --app-w: calc(100vw / var(--ui-zoom));
+  --vh: calc(1dvh / var(--ui-zoom));
+  /* Edit drive's side panel; the drive page sits beside it. */
+  --drive-panel: clamp(480px, calc(var(--app-w) * 0.42), 600px);
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) { :root { --ui-zoom: 0.85; } }
+@media (min-width: 1280px) and (max-width: 1365.98px) { :root { --ui-zoom: 0.88; } }
+@media (min-width: 1366px) and (max-width: 1439.98px) { :root { --ui-zoom: 0.92; } }
+@media (min-width: 1440px) and (max-width: 1535.98px) { :root { --ui-zoom: 0.95; } }
+@media (min-width: 1536px) and (max-width: 1679.98px) { :root { --ui-zoom: 0.98; } }
+@media print { :root { --ui-zoom: 1; } }
+html { zoom: var(--ui-zoom); }
+
+/* ─────────────── Base ─────────────── */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--color-shell);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p { margin: 0; }
+  /* Everything clickable shows the hand cursor (Tailwind v4 defaults buttons to the arrow). */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab'],
+  [role='radio'],
+  [role='checkbox'],
+  [role='menuitem']:not([aria-disabled='true']),
+  [role='option'],
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: 6px; }
+  ::selection { background: var(--color-accent-soft); }
+}
+
+/* ─────────────── Small semantic utilities used everywhere ─────────────── */
+@layer components {
+  .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .lbl { font-size: 12px; font-weight: 500; color: var(--color-ink-3); }
+  .muted { color: var(--color-ink-3); }
+  .h2 { font-size: 14px; font-weight: 600; }
+  .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .kbd {
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--color-ink-3);
+    border: 1px solid var(--color-control); border-bottom-width: 2px; border-radius: 4px;
+    padding: 0 4px; background: #fff; line-height: 16px;
+  }
+  /* dot + word status */
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--color-ink-2); white-space: nowrap; }
+  .st::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c, #a3a6ac); flex-shrink: 0; }
+  /* Live: the dot breathes, with a soft ring going out — reads as "on air". */
+  .st-live::before { background: #2f7a4d; animation: live-pulse 1.6s ease-out infinite; }
+  .skel {
+    border-radius: 5px;
+    background: linear-gradient(90deg, #f0efec 0%, #e6e4e0 40%, #f0efec 80%);
+    background-size: 300% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* A Save button with unsaved changes behind it — made hard to miss: a solid amber ring (white gap, like a focus ring)
+   with an amber glow pulsing out of it, a light sweeping across the button, and its change count in amber.
+   `save-bump` (re-keyed on each change) gives the count a pop. With reduced motion the ring and amber count stay. */
+.save-due { position: relative; isolation: isolate; }
+.save-due::after {
+  content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #e0951f, 0 0 0 4px rgb(224 149 31 / .6);
+  animation: save-ring 1.6s cubic-bezier(.3, 0, .5, 1) infinite;
+}
+.save-due::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .34) 50%, transparent 65%) no-repeat;
+  background-size: 220% 100%; animation: save-shine 2.4s ease-in-out infinite;
+}
+.save-due .save-count, .save-due .save-bump { background: #f5b13d !important; color: #17181b !important; font-weight: 700; }
+.save-bump { display: inline-block; animation: save-bump .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes save-ring {
+  0% { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #e0951f, 0 0 0 4px rgb(224 149 31 / .65); }
+  100% { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #e0951f, 0 0 0 15px rgb(224 149 31 / 0); }
+}
+@keyframes save-shine { 0% { background-position: 160% 0; } 55%, 100% { background-position: -60% 0; } }
+@keyframes save-bump { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .save-due::after { animation: none !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #e0951f; }
+  .save-due::before { display: none; }
+}
+
+/* A passed test case's tick celebrates (Code.tsx → Results): it pops in, a burst of coloured confetti triangles flies out
+   of it and fades, and a few sparkles twinkle round it — once, when the results come in. `--d` starts each row a little
+   after the one above; each bit carries its own angle (`--a`), distance (`--r`) and spin. Reduced motion: the tick only. */
+.pass-fx { position: relative; display: inline-flex; }
+.pass-fx > .pass-tick { animation: pass-pop .55s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: var(--d, 0ms); }
+.pass-fx .pass-bit {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; pointer-events: none; opacity: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  animation: pass-burst .95s cubic-bezier(.15, .7, .3, 1) forwards; animation-delay: calc(var(--d, 0ms) + 140ms);
+}
+.pass-fx .pass-star {
+  position: absolute; pointer-events: none; opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: pass-twinkle .9s ease-in-out 3; animation-delay: calc(var(--d, 0ms) + var(--s, 0ms) + 260ms);
+}
+@keyframes pass-pop { 0% { transform: scale(.3); opacity: 0; } 60% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes pass-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(-5px) rotate(0deg) scale(.4); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(var(--spin)) scale(1); }
+}
+@keyframes pass-twinkle { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pass-fx .pass-bit, .pass-fx .pass-star { display: none; }
+  .pass-fx > .pass-tick { animation: none; }
+}
+
+/* Scrolls, but without a visible scrollbar (sidebar nav). */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* The "do this next" cue — Reports → Preview & print once a report is generated (LMS 10-5-2026's NextStepGlow, in Kalvi
+   green): a light travels round the button and a faint ring pulses out of it. All drawn outside the button's box, so
+   turning it on or off never moves anything. Reduced motion: a still green ring. */
+.next-step { position: relative; display: inline-flex; border-radius: 9px; box-shadow: 0 0 0 3px rgba(29, 93, 82, 0.1), 0 6px 16px -6px rgba(29, 93, 82, 0.45); }
+.next-step-light {
+  position: absolute; inset: -2px; padding: 2px; border-radius: 10px; overflow: hidden; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+.next-step-light::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; margin: -210px 0 0 -210px;
+  background: conic-gradient(from 0deg, transparent 0deg 200deg, rgba(46, 140, 120, 0.35) 260deg, var(--color-accent) 330deg, transparent 360deg);
+  animation: next-step-spin 2.6s linear infinite;
+}
+.next-step::after { content: ''; position: absolute; inset: -2px; border-radius: 10px; border: 1px solid var(--color-accent); pointer-events: none; animation: next-step-ring 1.8s ease-out infinite; }
+@keyframes next-step-spin { to { transform: rotate(360deg); } }
+@keyframes next-step-ring { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(1.12); } }
+/* Before a report is generated: the list's outline, its rows shimmering in turn. */
+.report-ghost-row { animation: report-ghost 1.6s ease-in-out infinite; }
+@keyframes report-ghost { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .next-step-light::before { animation: none; background: var(--color-accent); }
+  .next-step::after, .report-ghost-row { animation: none; }
+}
+
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(47, 122, 77, 0.55); opacity: 1; }
+  60% { box-shadow: 0 0 0 5px rgba(47, 122, 77, 0); opacity: 0.55; }
+  100% { box-shadow: 0 0 0 0 rgba(47, 122, 77, 0); opacity: 1; }
+}

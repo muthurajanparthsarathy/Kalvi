@@ -1,0 +1,10 @@
+Generation mode: built-in image_gen edit tool.
+
+
+VARIANT 03 FINAL SPACING CORRECTION
+
+Use case: precise layout correction.
+Edit this Tamil recruitment pamphlet with ONE targeted correction: the lowest descending curved stroke of the huge word "தேவை!" currently meets and appears clipped by the top edge of the pale peach department information band. Restore that Tamil letter's complete shape and add a clearly visible narrow ivory gap of about 20 pixels between the bottom of the complete headline and the peach band.
+Preserve the huge headline's exact font size and prominence. Do not shrink it. Make room by lowering the top edge / first line of the peach information band slightly and tightening the band's interior vertical padding. Keep salary panel position and salary type sizes unchanged. Preserve all other artwork, logo, colors, content, Tamil spelling, salary and phone digits exactly as in the target.
+Exact contacts must remain 9080711511 and 9443718651; salary ₹12,000 - ₹18,000. Shop V. முத்துசாமி சில்க்ஸ், town சிறுமுகை. No new text. No other redesign. Final A5 portrait aspect unchanged, crisp artwork.
+

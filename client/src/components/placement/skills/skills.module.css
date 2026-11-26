@@ -1,0 +1,103 @@
+/* Placement → Skill gap. Same shell as the Drives page: tabs, tiles, then cards that sit open on the page. */
+.wrap { --ease-out: cubic-bezier(.2, .7, .2, 1); display: flex; min-height: 0; flex: 1; flex-direction: column; overflow-y: auto; }
+.content { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 28px; }
+@media (max-width: 900px) { .content { padding: 16px 14px 24px; } }
+
+/* Filters: one row, always shown */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.filters { display: flex; min-width: 0; flex: 1; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filter { width: 138px; }
+.filterWide { width: 196px; }
+.search { width: 220px; }
+.reset { display: inline-flex; height: 30px; align-items: center; gap: 5px; padding: 0 8px; border-radius: 8px; color: var(--color-ink-3); font-size: 12px; }
+.reset:hover { background: var(--color-hover); color: var(--color-ink); }
+
+/* A card: title row, then its content */
+.card { display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--color-hairline); border-radius: 14px; background: #fff; animation: rise .45s var(--ease-out) both; }
+.cardHead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 16px; padding: 14px 18px 12px; border-bottom: 1px solid var(--color-line); }
+.cardTitle { display: flex; flex-direction: column; gap: 2px; }
+.cardTitle b { color: var(--color-ink); font-size: 14px; font-weight: 600; }
+.cardTitle span { color: var(--color-ink-3); font-size: 12px; }
+.cardActions { display: flex; align-items: center; gap: 6px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 1180px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Tables */
+.scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--color-card) transparent; }
+.table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+.table th { height: 34px; padding: 0 12px; border-bottom: 1px solid var(--color-line); background: var(--color-subtle); color: var(--color-group); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.table td { padding: 9px 12px; border-bottom: 1px solid var(--color-line-soft); color: var(--color-ink-2); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table .sno { width: 46px; color: var(--color-ink-4); font-variant-numeric: tabular-nums; }
+.clickRow { cursor: pointer; transition: background .15s; }
+.clickRow:hover td { background: var(--color-hover); }
+.name { color: var(--color-ink); font-weight: 500; }
+.sub { display: block; color: var(--color-ink-4); font-size: 11.5px; }
+.mono { font-variant-numeric: tabular-nums; }
+.none { color: var(--color-ink-4); }
+
+/* Skill chips: have (teal), missing (rose, dashed), needed (neutral) */
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { display: inline-flex; height: 22px; align-items: center; gap: 4px; padding: 0 8px; border: 1px solid var(--color-line); border-radius: 999px; background: #fff; color: var(--color-ink-2); font-size: 11.5px; white-space: nowrap; }
+.have { border-color: #CDE7E1; background: #EEF7F4; color: #1D5D52; }
+.miss { border-style: dashed; border-color: #F0B4AD; background: #FFF6F5; color: #B42318; }
+.more { color: var(--color-ink-4); font-size: 11.5px; }
+
+/* A share as a bar with its number */
+.bar { display: flex; min-width: 120px; align-items: center; gap: 8px; }
+.track { position: relative; height: 6px; flex: 1; overflow: hidden; border-radius: 999px; background: var(--color-shell); }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--color-accent); transition: width .6s var(--ease-out); }
+.fillLow { background: #D9534F; }
+.fillMid { background: #E0A43B; }
+.barText { min-width: 72px; color: var(--color-ink-2); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* Department × skill heat map */
+.heat td.cell { width: 74px; padding: 6px; text-align: center; }
+.heatCell { display: flex; height: 30px; align-items: center; justify-content: center; border-radius: 7px; font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.h0 { background: #FDECEA; color: #B42318; }
+.h1 { background: #FBF0DC; color: #9A6200; }
+.h2 { background: #E6F2EF; color: #1D5D52; }
+.h3 { background: #CDE7E1; color: #134E44; font-weight: 600; }
+.heatHead { max-width: 74px; overflow: hidden; text-align: center !important; text-overflow: ellipsis; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 18px 12px; color: var(--color-ink-3); font-size: 11.5px; }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; border-radius: 3px; vertical-align: -2px; }
+
+/* Lift: selected with the skill vs without */
+.lift { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.up { color: #1D5D52; font-weight: 600; }
+.down { color: #B42318; font-weight: 600; }
+
+/* Empty / setup notes inside a card */
+.note { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 34px 20px; color: var(--color-ink-3); font-size: 13px; text-align: center; }
+.note b { color: var(--color-ink); font-size: 14px; font-weight: 600; }
+.note p { max-width: 520px; }
+.noteIcon { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 12px; background: var(--color-accent-row); color: var(--color-accent-ink); }
+
+/* Pager */
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--color-line); color: var(--color-ink-3); font-size: 12px; }
+.pages { display: flex; align-items: center; gap: 4px; }
+.pageButton { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 7px; }
+.pageButton:hover:not(:disabled) { background: var(--color-shell); }
+.pageButton:disabled { opacity: .35; }
+
+/* Skills by job role */
+.roleRow { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; align-items: start; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--color-line-soft); }
+.roleRow:last-child { border-bottom: 0; }
+@media (max-width: 760px) { .roleRow { grid-template-columns: minmax(0, 1fr); } }
+.roleName { display: flex; flex-direction: column; gap: 2px; padding-top: 3px; }
+.roleName b { color: var(--color-ink); font-size: 13px; font-weight: 600; }
+.roleName span { color: var(--color-ink-4); font-size: 11.5px; }
+.suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--color-ink-3); font-size: 12px; }
+.editor { display: flex; flex-direction: column; gap: 8px; }
+
+/* Drawer: a student's or drive's fit */
+.fitList { display: flex; flex-direction: column; }
+.fit { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--color-line-soft); }
+.fit:last-child { border-bottom: 0; }
+.fitHead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fitHead b { color: var(--color-ink); font-size: 13px; font-weight: 600; }
+.src { margin-left: 2px; color: var(--color-ink-4); font-size: 10.5px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } .fill { transition: none; } }
